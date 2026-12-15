@@ -50,16 +50,24 @@ const galleryCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     album: z.string(),
-    images: z.array(z.object({
-      url: z.string().url(),
-      alt: z.string().optional(),
-      description: z.string().optional(),
-    })).default([]),
-    videos: z.array(z.object({
-      url: z.string().url(),
-      cover: z.string().url().optional(),
-      title: z.string().optional(),
-    })).default([]),
+    images: z
+      .array(
+        z.object({
+          url: z.string().url(),
+          alt: z.string().optional(),
+          description: z.string().optional(),
+        }),
+      )
+      .default([]),
+    videos: z
+      .array(
+        z.object({
+          url: z.string().url(),
+          cover: z.string().url().optional(),
+          title: z.string().optional(),
+        }),
+      )
+      .default([]),
     date: z.date(),
     draft: z.boolean().default(false),
     comments: z.boolean().default(true),
@@ -70,6 +78,15 @@ const notesCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    series: z.enum(['迷思', '杂记', '漫谈', '我', '特殊']).default('杂记'),
+    issue: z.number().int().nonnegative().optional(),
+    icon: z
+      .string()
+      .regex(/^[a-z0-9-]+$/)
+      .optional(),
+    pick: z.number().int().positive().optional(),
+    quote: z.string().trim().min(1).optional(),
+    format: z.enum(['standard', 'triptych']).default('standard'),
     summary: z.string().optional(),
     tags: z.array(z.string()).default([]),
     date: z.date(),

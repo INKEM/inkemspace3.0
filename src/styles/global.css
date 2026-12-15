@@ -1,11 +1,10 @@
 @import './iconfont.css';
 @import './shiki.css';
 @import './markdown.css';
+@import './paper.css';
 @import './home.css';
 @import './notes.css';
 @import './signature.css';
-@import './swup.css';
-@import './swup-safe.css';
 
 @font-face {
   font-family: 'Atkinson';
@@ -25,36 +24,12 @@
 
 @font-face {
   font-family: 'Early Summer Serif';
-  src: url('/fonts/EarlySummerSerif-Medium.ttf') format('woff');
+  src: url('/fonts/EarlySummerSerif-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
-::selection {
-  background-color: theme('colors.accent');
-  color: theme('backgroundColor.root');
-}
-
-:focus-visible {
-  outline: 2px solid theme('colors.accent');
-  outline-offset: 3px;
-}
-
-html {
-  color: theme('textColor.primary');
-  background-color: theme('backgroundColor.root');
-  scroll-padding-top: 64px;
-}
-
-body {
-  font-family: 'Early Summer Serif', serif;
-}
-
 html.gray {
   filter: grayscale(1);
-}
-
-* {
-  scrollbar-width: thin;
 }

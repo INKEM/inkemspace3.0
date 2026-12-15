@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>起点</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 158H203M57 155L112 82M185 155L131 82M121 147V123M121 107V99M112 82H131"/>
+    <path d="M112 81V21"/>
+  </g>
+  <g fill="#d23621"><path d="M114 21l55 17-55 19z"/></g>
+  <g fill="#201e19"><circle cx="121" cy="158" r="8"/></g>
+</svg>

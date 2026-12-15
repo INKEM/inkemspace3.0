@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>一封信</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="39" y="53" width="162" height="112" rx="7"/>
+    <path d="M42 57L120 120L198 57M42 162L99 104M198 162L141 104"/>
+  </g>
+  <g fill="#d23621"><path d="M120 72L86 38C66 16 107 0 120 25C133 0 174 16 154 38Z"/></g>
+  
+</svg>

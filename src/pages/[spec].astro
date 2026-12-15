@@ -5,14 +5,11 @@ import { getCollection } from 'astro:content'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import PageLayout from '@/layouts/PageLayout.astro'
 import Highlight from '@/components/Highlight.astro'
-import SectionBlock from '@/components/SectionBlock.astro'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
 import FriendList from '@/components/FriendList.astro'
 import ProjectList from '@/components/ProjectList.astro'
-import { ReadingProgress } from '@/components/post/ReadingProgress'
-import { PostToc } from '@/components/post/PostToc'
 import { Comments } from '@/components/comment'
-import { SocialList } from '@/components/hero/SocialList'
+import { author, hero, site } from '@/config.json'
 
 export const getStaticPaths = (async () => {
   const specList = await getCollection('spec')
@@ -31,7 +28,7 @@ interface Props {
 
 const { md } = Astro.props
 
-const { headings, Content } = await md.render()
+const { Content } = await md.render()
 
 const isPageLayout = ['friends', 'projects'].includes(md.slug)
 const isMdContentEmpty = md.body.trim().length === 0
@@ -65,35 +62,38 @@ const isMdContentEmpty = md.body.trim().length === 0
       mdDescription={md.data.description}
       mdSlug={md.slug}
     >
-      <div
-        class="max-w-[1100px] mx-auto px-4 md:px-8 py-16 grid lg:grid-cols-[auto_260px] gap-8"
-        data-pagefind-body
-      >
+      <article class="profile" data-pagefind-body>
+        <div class="portrait">
+          <img alt={`${site.title}的头像`} width="180" height="180" src={author.avatar} />
+        </div>
         <div>
-          <header class="space-y-4">
-            <h1 class="text-4xl font-bold">
-              <Highlight>{md.data.title}</Highlight>
-            </h1>
-            <p>{md.data.description}</p>
-          </header>
-        </div>
-        <div class="col-start-1 min-w-0">
-          <MarkdownWrapper>
+          <h1 data-pagefind-meta="title">{site.title}</h1>
+          <p class="bio">{hero.bio}</p>
+          <div class="profile-text">
             <Content />
-          </MarkdownWrapper>
-          {md.slug === 'about' && <SocialList className="mt-8" client:idle />}
+          </div>
+          <div class="contact">
+            <p>微信公众号、知乎　@一杯为品</p>
+            <p>
+              <a href="mailto:inkemspace@foxmail.com">inkemspace@foxmail.com</a>
+            </p>
+            <nav class="flex flex-wrap gap-6 mt-4" aria-label="其他链接">
+              {hero.socials
+                .filter((s) => s.name !== 'Email')
+                .map((s) => (
+                  <a href={s.url}>{s.name}</a>
+                ))}
+              <a href="/gallery">画廊</a>
+              <a href="/projects">项目</a>
+            </nav>
+          </div>
+          {md.data.comments && (
+            <div data-pagefind-ignore class="mt-16">
+              <Comments />
+            </div>
+          )}
         </div>
-        <div class="hidden lg:block" data-pagefind-ignore>
-          <aside class="sticky top-20">
-            <SectionBlock title="目录">
-              <PostToc headings={headings} client:idle />
-              <hr class="my-2 border-primary max-w-[100px]" />
-              <ReadingProgress client:idle />
-            </SectionBlock>
-          </aside>
-        </div>
-        {md.data.comments && <Comments />}
-      </div>
+      </article>
     </MarkdownLayout>
   )
 }

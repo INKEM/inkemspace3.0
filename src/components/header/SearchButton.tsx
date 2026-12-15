@@ -15,6 +15,10 @@ export function SearchButton() {
   const { present } = useModal()
 
   const openModal = () => {
+    if (import.meta.env.DEV) {
+      window.location.href = '/notes/#search'
+      return
+    }
     present({
       content: <SearchPanel />,
     })
@@ -24,12 +28,25 @@ export function SearchButton() {
 
   return (
     <button
-      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-primary bg-white/50 dark:bg-zinc-800/50 backdrop-blur"
+      className="search-button"
       type="button"
-      aria-label="Search"
+      aria-label="全站搜索"
+      title="全站搜索"
       onClick={openModal}
     >
-      <i className="iconfont icon-search"></i>
+      <svg
+        viewBox="0 0 24 24"
+        width="21"
+        height="21"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="7.2" />
+        <path d="m15.5 15.5 6 6" />
+      </svg>
     </button>
   )
 }
@@ -42,42 +59,41 @@ function SearchPanel() {
 
   const { dismiss } = useCurrentModal()
 
-  async function search(value: string) {
-    if (!value) {
-      setResults([])
-      return
-    }
-    setIsLoading(true)
-    await loadPagefind()
-    if (pagefind) {
-      const res = await pagefind.search(value)
-      const nextResults = await Promise.all(res.results.map((r: any) => r.data()))
-      setResults(nextResults)
-    }
-    setIsLoading(false)
-  }
-
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
-    search(debouncedKeyword)
+    let cancelled = false
+    async function search() {
+      setFailed(false)
+      setResults([])
+      const query = debouncedKeyword.trim()
+      setIsLoading(Boolean(query))
+      if (!query) return
+      try {
+        await loadPagefind()
+        const res = await pagefind.search(query)
+        const matches = await Promise.all(res.results.map((r: any) => r.data()))
+        if (!cancelled) setResults(matches)
+      } catch {
+        if (!cancelled) setFailed(true)
+      } finally {
+        if (!cancelled) setIsLoading(false)
+      }
+    }
+    search()
+    return () => {
+      cancelled = true
+    }
   }, [debouncedKeyword])
 
   let resultList = null
-  if (import.meta.env.DEV) {
+  if (failed) {
     resultList = (
-      <div className="h-full flex items-center justify-center">
-        <div className="flex gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="2em" viewBox="0 0 24 24">
-            <path
-              fill="currentColor"
-              d="M4 20v-6a8 8 0 1 1 16 0v6h1v2H3v-2zm2 0h12v-6a6 6 0 0 0-12 0zm5-18h2v3h-2zm8.778 2.808l1.414 1.414l-2.12 2.121l-1.415-1.414zM2.808 6.222l1.414-1.414l2.121 2.12L4.93 8.344zM7 14a5 5 0 0 1 5-5v2a3 3 0 0 0-3 3z"
-            />
-          </svg>
-          <div>
-            <div className="font-semibold mb-1">抱歉</div>
-            <div className="text-sm">该功能基于 pagefind，请在构建后再次尝试。</div>
-          </div>
-        </div>
-      </div>
+      <p>
+        全站索引暂时无法加载。
+        <a href="/notes/" className="text-accent">
+          查看作品目录
+        </a>
+      </p>
     )
   } else if (isLoading) {
     resultList = (
@@ -116,7 +132,7 @@ function SearchPanel() {
               d="M11 11v2l-5.327 6H11v2H3v-2l5.326-6H3v-2zm10-8v2l-5.327 6H21v2h-8v-2l5.326-6H13V3z"
             />
           </svg>
-          <div>无内容</div>
+          <div>没有找到相关内容</div>
         </div>
       </div>
     )
@@ -151,13 +167,17 @@ function SearchPanel() {
       <input
         className="px-4 py-3 outline-none bg-transparent border-b border-primary"
         type="text"
-        placeholder="Search..."
+        aria-label="全站搜索"
+        placeholder="搜索作品与知识归档"
         maxLength={64}
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
       />
       <div className="px-4 py-3 overflow-y-auto grow">{resultList}</div>
-      <div className="px-3 py-2 flex justify-end">
+      <div className="px-3 py-2 flex justify-between">
+        <button type="button" className="text-sm text-accent" onClick={dismiss}>
+          关闭
+        </button>
         <a
           href="https://pagefind.app/"
           target="_blank"
@@ -177,6 +197,7 @@ function useSearchKeyboardEvents({ onOpen }: { onOpen: () => void }) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
+        if (document.querySelector('[role=dialog]')) return
         onOpen()
       }
     }

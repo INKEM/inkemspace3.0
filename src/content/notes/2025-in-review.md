@@ -1,4 +1,6 @@
 ---
+series: 特殊
+icon: calendar
 title: 【2025年度总结】只是一个简单的年度总结而已
 date: 2025-12-31
 summary: 临时起意第一次写，还不是很完善。

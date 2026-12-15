@@ -1,0 +1,256 @@
+---
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  headings: MarkdownHeading[]
+}
+
+const { headings } = Astro.props
+const base = Math.min(...headings.map((h) => h.depth))
+---
+
+<aside class="reading-toc" data-pagefind-ignore>
+  <div class="rail">
+    <nav aria-label="章节目录">
+      <div class="toc-label">章节目录</div>
+      <div class="sections">
+        {
+          headings.map((h) => (
+            <a href={`#${h.slug}`} style={{ '--level': h.depth - base }}>
+              {h.text}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </div>
+  <button type="button" class="open-toc" aria-haspopup="dialog" aria-controls="chapter-drawer">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      width="19"
+      height="19"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"></path>
+    </svg>
+    目录
+    <span></span>
+  </button>
+  <dialog id="chapter-drawer" aria-label="章节目录">
+    <button type="button" class="close-toc" aria-label="关闭目录" autofocus>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 20 20"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M3 3l14 14M3 17L17 3"></path>
+      </svg>
+    </button>
+  </dialog>
+</aside>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.reading-toc').forEach((toc) => {
+    const rail = toc.querySelector('.rail')!
+    const nav = toc.querySelector('nav')!
+    const drawer = toc.querySelector('dialog')!
+    const sectionList = nav.querySelector<HTMLElement>('.sections')!
+    const current = toc.querySelector('.open-toc span')!
+    const links = Array.from(nav.querySelectorAll('a'))
+    const headings = links.map((link) =>
+      document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    )
+    let active: HTMLAnchorElement | undefined
+
+    function reveal() {
+      if (!active || !sectionList.clientHeight) return
+      const { top, bottom } = active.getBoundingClientRect()
+      const bounds = sectionList.getBoundingClientRect()
+      if (top < bounds.top || bottom > bounds.bottom) {
+        sectionList.scrollTop += top - bounds.top - bounds.height / 3
+      }
+    }
+
+    function update() {
+      let i = headings.length - 1
+      while (
+        i > 0 &&
+        (headings[i]?.getBoundingClientRect().top ?? Infinity) > Math.max(100, innerHeight * 0.24)
+      )
+        i--
+      if (active === links[i]) return
+      active?.removeAttribute('aria-current')
+      active = links[i]
+      active.setAttribute('aria-current', 'location')
+      current.textContent = active.textContent
+      reveal()
+    }
+
+    // Use the same list for the margin and the narrow-screen drawer.
+    toc.querySelector('.open-toc')!.addEventListener('click', () => {
+      drawer.append(nav)
+      drawer.showModal()
+      reveal()
+    })
+    drawer.addEventListener('close', () => rail.append(nav))
+    drawer.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a, button')) drawer.close()
+      else if (event.clientX >= drawer.getBoundingClientRect().right) drawer.close()
+    })
+    window.addEventListener('resize', () => {
+      if (drawer.open && rail.getClientRects().length) drawer.close()
+      update()
+      reveal()
+    })
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('pageshow', update)
+    toc.classList.add('ready')
+    update()
+  })
+</script>
+
+<style>
+  .reading-toc {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .rail {
+    position: absolute;
+    inset: 0 calc(100% + 48px) 0 auto;
+    width: min(236px, 50vw - 421px);
+  }
+  nav {
+    position: sticky;
+    top: 48px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 96px);
+  }
+  .toc-label {
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    padding: 0 0 14px 16px;
+  }
+  .sections {
+    position: relative;
+    overflow-y: auto;
+    padding: 3px 10px 3px 0;
+    scrollbar-width: thin;
+  }
+  .sections a {
+    display: block;
+    position: relative;
+    color: var(--sub);
+    margin-left: 4px;
+    border-left: 1px solid var(--rule);
+    padding: 7px 0 7px calc(13px + var(--level) * 1em);
+    overflow-wrap: anywhere;
+    outline-offset: -2px;
+  }
+  .sections a:hover,
+  .sections a[aria-current],
+  .open-toc {
+    color: var(--red);
+  }
+  .sections a[aria-current]::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: calc(7px + 0.775em - 3.5px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .open-toc {
+    display: none;
+  }
+  dialog {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--ink);
+    background: var(--paper);
+    width: min(85vw, 360px);
+    height: 100dvh;
+    max-height: none;
+  }
+  dialog::backdrop {
+    background: rgb(22 18 15 / 38%);
+  }
+  :global(html:has(#chapter-drawer[open])) {
+    overflow: hidden;
+  }
+  dialog nav {
+    position: static;
+    height: 100%;
+    max-height: none;
+    padding: 26px 16px 28px;
+    font-size: 16px;
+  }
+  dialog .sections a {
+    padding-block: 10px;
+  }
+  dialog .sections a[aria-current]::before {
+    margin-top: 3px;
+  }
+  .close-toc {
+    position: absolute;
+    top: 16px;
+    right: 15px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  @media (max-width: 1150px) {
+    .rail,
+    .rail nav {
+      position: static;
+      width: auto;
+    }
+    .reading-toc.ready {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      margin: -20px 0 24px;
+      background: var(--paper);
+    }
+    .ready .rail {
+      display: none;
+    }
+    .ready .open-toc {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 46px;
+      gap: 9px;
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
+    }
+    .open-toc span {
+      margin-left: auto;
+      max-width: 73%;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      font-size: 14px;
+      color: var(--sub);
+    }
+    :global(.reading:has(.reading-toc) .copy .heading) {
+      scroll-margin-top: 40px;
+    }
+  }
+  @media print {
+    .reading-toc {
+      display: none;
+    }
+  }
+</style>

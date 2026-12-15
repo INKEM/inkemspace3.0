@@ -1,39 +1,114 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro'
 import NotesList from './NotesList.astro'
-import PostPagination from '@/components/post/PostPagination.astro'
-import Highlight from '@/components/Highlight.astro'
-import { getSortedNotesPaginated, getAllNoteTags } from '@/utils/content'
-import { notes } from '@/config.json'
+import { getSortedNotes } from '@/utils/content'
+import { series, workList } from '@/utils/works'
+import { workSummary } from '@/utils/workStats'
 
-interface Props {
-  page?: number
-}
-
-const { page = 1 } = Astro.props
-const { data, totalPages } = await getSortedNotesPaginated(page, notes.perPage)
-const popularTags = (await getAllNoteTags()).sort((a, b) => b.count - a.count).slice(0, 5)
-const getPageUrl = (page: number) => (page === 1 ? '/notes' : `/notes/page/${page}`)
+const works = await workList(await getSortedNotes())
+const total = works.reduce((sum, entry) => sum + entry.words, 0)
 ---
 
-<PageLayout title={page === 1 ? '杂记' : `杂记 · 第 ${page} 页`}>
-  <div class="max-w-[1008px] px-5 md:px-6 py-10 md:py-16 mx-auto">
-    <header class="mb-10 space-y-3 md:mb-14">
-      <h1 class="text-4xl md:text-5xl font-bold"><Highlight>杂记</Highlight></h1>
-      <p class="text-secondary">生活随笔、科研手记和个人创作。</p>
+<PageLayout title="作品目录">
+  <div class="listing">
+    <div class="tools">
+      <div>
+        <h1>作品目录</h1>
+        <p id="match" class="work-summary" role="status" aria-atomic="true">
+          {workSummary(works.length, total)}
+        </p>
+      </div>
+      <label class="search">
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+          ><circle cx="10" cy="10" r="7.2"></circle><path d="m15.5 15.5 6 6"></path></svg
+        >
+        <input
+          type="search"
+          id="search"
+          name="q"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="搜索篇名、系列或编号"
+          aria-label="搜索篇名、系列或编号"
+        />
+      </label>
+    </div>
+    <nav class="tabs" aria-label="筛选系列">
+      <a href="#all" data-filter="all">全部</a>
       {
-        popularTags.length > 0 && (
-          <nav aria-label="常用杂记标签" class="flex flex-wrap gap-2 pt-2 text-sm">
-            {popularTags.map((tag) => (
-              <a class="note-tag" href={`/notes/tags/${tag.slug}`}>
-                #{tag.name}
-              </a>
-            ))}
-          </nav>
-        )
+        Object.entries(series).map(([label, key]) => (
+          <a href={`#${key}`} data-filter={key}>
+            {label}
+          </a>
+        ))
       }
-    </header>
-    <NotesList notes={data} />
-    {totalPages > 1 && <PostPagination current={page} total={totalPages} getPageUrl={getPageUrl} />}
+    </nav>
+    <NotesList works={works} />
+    <div class="empty" hidden>
+      <p>没有找到匹配的作品。</p>
+      <button type="button">查看全部</button>
+    </div>
   </div>
 </PageLayout>
+<script>
+  import { workSummary } from '@/utils/workStats'
+
+  const input = document.querySelector<HTMLInputElement>('#search')!
+  const listing = document.querySelector('.listing')!
+  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter]'))
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-series]'), (row) => ({
+    row,
+    text: row.dataset.search!.toLowerCase().replace(/\s+/g, ''),
+    words: Number(row.dataset.words),
+  }))
+  const empty = document.querySelector<HTMLElement>('.empty')!
+  const status = document.querySelector('#match')!
+  function update() {
+    const query = input.value
+      .trim()
+      .toLowerCase()
+      .replace(/^(?:nº|no\.?|#)\s*(?=\d+$)/, '')
+      .replace(/\s+/g, '')
+    const current = tabs.find((tab) => tab.hash === location.hash) ?? tabs[0]
+    listing.classList.toggle('single-series', current.dataset.filter !== 'all')
+    tabs.forEach((tab) => {
+      if (tab === current) tab.setAttribute('aria-current', 'true')
+      else tab.removeAttribute('aria-current')
+    })
+    let count = 0
+    let words = 0
+    rows.forEach(({ row, text, words: size }) => {
+      const match =
+        current.dataset.filter === 'all' || current.dataset.filter === row.dataset.series
+      row.hidden = !match || !text.includes(query)
+      if (!row.hidden) {
+        count++
+        words += size
+      }
+    })
+    status.textContent = workSummary(count, words)
+    empty.hidden = count > 0
+  }
+  function locate() {
+    update()
+    if (location.hash === '#search') input.focus({ preventScroll: true })
+  }
+  input.addEventListener('input', update)
+  window.addEventListener('hashchange', locate)
+  window.addEventListener('pageshow', locate)
+  empty.querySelector('button')!.addEventListener('click', () => {
+    input.value = ''
+    location.hash = 'all'
+    tabs[0].focus()
+    update()
+  })
+  locate()
+</script>

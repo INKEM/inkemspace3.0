@@ -43,6 +43,7 @@ export function Modal({
         </Dialog.Overlay>
 
         <Dialog.Content
+          aria-describedby={undefined}
           className="fixed inset-0 flex items-center justify-center"
           style={{ zIndex: contentZIndex }}
           onClick={(e) => {
@@ -51,6 +52,7 @@ export function Modal({
             }
           }}
         >
+          <Dialog.Title className="sr-only">一杯为品</Dialog.Title>
           <CurrentModalContext.Provider value={{ dismiss: close }}>
             {children}
           </CurrentModalContext.Provider>

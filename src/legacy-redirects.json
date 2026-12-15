@@ -7,6 +7,9 @@
     "a-year-of-blogging": "/posts/个人随笔/千粉纪念我写博客的这一年"
   },
   "paths": {
+    "/notes/0": "/notes",
+    "/notes/1": "/notes",
+    "/notes/tags/公告": "/notes",
     "/categories/个人随笔": "/notes",
     "/page/2": "/posts/page/2",
     "/page/3": "/posts/page/3",

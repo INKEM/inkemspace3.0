@@ -1,0 +1,22 @@
+---
+import { existsSync } from 'node:fs'
+import type { CollectionEntry } from 'astro:content'
+interface Props {
+  note: CollectionEntry<'notes'>
+  small?: boolean
+}
+const { note, small } = Astro.props
+const defaults = { 迷思: 'ripple', 杂记: 'cup', 漫谈: 'pen', 我: 'mirror', 特殊: 'letter' }
+const icon = note.data.icon ?? defaults[note.data.series]
+if (!existsSync(`public/ink/${icon}.svg`)) {
+  throw new Error(`《${note.data.title}》缺少图标 /ink/${icon}.svg`)
+}
+---
+
+<img
+  class={small ? 'small' : 'illustration'}
+  alt=""
+  width="240"
+  height="200"
+  src={`/ink/${icon}.svg`}
+/>

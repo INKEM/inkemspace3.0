@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<title>墨水与问号</title>
+<g transform="rotate(34 125 93)">
+<path d="M126 163Q116 132 98 110Q110 90 108 71H144Q143 92 154 110Q136 131 126 163Z" fill="#201e19"/>
+<path d="M126 169V107" stroke="#fcfaf5" stroke-width="3"/><circle cx="126" cy="108" r="6" fill="#fcfaf5"/>
+<path d="M101 64H151" stroke="#201e19" stroke-width="5"/>
+<path d="M103 57L106 17Q126 11 146 17L149 57Z" fill="#d23621"/>
+<path d="M112 54L114 22" stroke="#fcfaf5" stroke-width="2.5"/></g>
+<path d="M84 153C20 149 44 172 82 168C165 161 192 160 209 171M65 71C57 40 107 36 106 62C105 81 79 80 79 98" stroke="#201e19" stroke-linecap="round" stroke-width="3"/>
+<circle cx="79" cy="112" r="5.4" fill="#d23621"/><path d="M186 94Q186 107 199 108Q187 109 186 122Q184 110 173 108Q185 106 186 94" fill="#201e19"/>
+</svg>

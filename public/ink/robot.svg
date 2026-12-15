@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>水边的机器人</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="55" y="48" width="130" height="78" rx="16"/><path d="M120 28V48M43 76V99M197 76V99M103 105H137"/>
+    <path d="M33 159Q52 137 72 159T111 159T150 159T189 159T228 159"/>
+  </g>
+  <g fill="#d23621"><circle cx="120" cy="25" r="11"/><circle cx="148" cy="80" r="10"/></g>
+  <g fill="#201e19"><circle cx="92" cy="80" r="10"/></g>
+</svg>

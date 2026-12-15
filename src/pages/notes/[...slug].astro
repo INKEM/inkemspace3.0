@@ -1,123 +1,106 @@
 ---
 import type { GetStaticPaths } from 'astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
-import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
-import PostNav from '@/components/post/PostNav.astro'
+import ReadingToc from '@/components/notes/ReadingToc.astro'
+import Arrow from '@/components/Arrow.astro'
+import Emblem from '@/components/notes/Emblem.astro'
 import { getLegacyEssayPath, getNoteExcerpt, getSortedNotes, slugify } from '@/utils/content'
+import { nextWork, series, workTitle, workDate, workNumber } from '@/utils/works'
+import { formatWords, readingMinutes } from '@/utils/workStats'
 import { Comments } from '@/components/comment'
 
 export const getStaticPaths = (async () => {
   const notes = await getSortedNotes()
-
-  return notes.map((note, index) => ({
+  return notes.map((note) => ({
     params: { slug: note.slug },
-    props: {
-      note,
-      prev: notes[index - 1],
-      next: notes[index + 1],
-    },
+    props: { note, next: nextWork(note, notes) },
   }))
 }) satisfies GetStaticPaths
 
-const { note, prev, next } = Astro.props
-const { headings, Content } = await note.render()
-const { title, tags, date, comments } = note.data
+const { note, next } = Astro.props
+const { headings, Content, remarkPluginFrontmatter } = await note.render()
+const words = remarkPluginFrontmatter.workWords
+const { date, comments, tags, series: label, format } = note.data
+const title = workTitle(note)
+const specialTitle = label === '特殊' && title.match(/^(【[^】]+】)(.+)$/)
 const description = getNoteExcerpt(note)
-const legacyPath = getLegacyEssayPath(note.slug)
-
-const formattedDate = date.toLocaleDateString('zh-CN', {
-  timeZone: 'Asia/Shanghai',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-})
+const key = series[label]
+const catalogue = `/notes/#${key}`
+const triptych = format === 'triptych'
+const chapters = triptych
+  ? headings
+      .filter((h) => h.depth === 1)
+      .map((h, i) => ({ ...h, text: ['第一篇', '第二篇', '第三篇'][i] ?? h.text }))
+  : headings
 ---
 
 <MarkdownLayout
   title={title}
   description={description || title}
   mdTitle={title}
-  mdDescription={tags.join(', ')}
+  mdDescription={label}
   mdSlug={`/notes/${note.slug}`}
 >
-  <div class="note-reading max-w-[768px] mx-auto px-5 md:px-7 py-10 md:py-16" data-pagefind-body>
-    <header class="mb-9 border-b border-primary pb-6 md:mb-12 md:pb-8">
-      <a
-        href="/notes"
-        class="inline-block text-sm text-accent mb-5 underline underline-offset-4"
-        data-pagefind-ignore
-      >
-        ← 返回杂记
-      </a>
-      <h1
-        class="text-[clamp(2rem,4.8vw,2.75rem)] font-bold leading-tight break-words"
-        data-pagefind-meta="title"
-      >
-        {title}
-      </h1>
-      <div
-        class="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm text-secondary"
-        data-pagefind-ignore
-      >
-        <time datetime={date.toISOString()}>{formattedDate}</time>
-        {
-          tags.length > 0 && (
-            <ul class="flex flex-wrap gap-x-3 gap-y-1">
-              {tags.map((tag) => (
-                <li>
-                  <a
-                    class="hover:underline underline-offset-4"
-                    href={`/notes/tags/${slugify(tag)}`}
-                  >
-                    #{tag}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+  <article class:list={['article', key, { triptych }]} data-pagefind-body>
+    <header class="front">
+      <div>
+        <p class="serial" data-pagefind-ignore>Nº {workNumber(note)}</p>
+        <h1 data-pagefind-meta="title">
+          {specialTitle ? <span class="work-name">{specialTitle[1]}</span> : title}
+          {specialTitle && <span class="subtitle">{specialTitle[2]}</span>}
+        </h1>
+        <div class="by" data-pagefind-ignore>
+          <span>
+            <a
+              href={catalogue}
+              aria-label={`${label}，专栏编号 ${note.seriesNumber}`}
+              title={`${label} · 专栏编号 ${note.seriesNumber}`}>{label}</a
+            >
+            ·
+            <time datetime={date.toISOString()}>{workDate(date)}</time>
+          </span>
+          <span class="reading-size"
+            >{formatWords(words)}<span>·</span>约 {readingMinutes(words)} 分钟</span
+          >
+        </div>
       </div>
-      {
-        note.data.summary && (
-          <p class="mt-4 text-lg leading-relaxed text-secondary">{note.data.summary}</p>
-        )
-      }
+      <div class="cover" aria-hidden="true" data-pagefind-ignore>
+        <span class="issue">{note.seriesNumber}</span>
+        <Emblem note={note} />
+      </div>
     </header>
-
-    {
-      headings.length >= 3 && (
-        <details
-          class="mb-7 rounded-lg border border-primary px-4 py-3 text-sm"
-          data-pagefind-ignore
-        >
-          <summary class="cursor-pointer font-bold">目录</summary>
-          <ul class="mt-3 space-y-2 break-words">
-            {headings.map((heading) => (
-              <li style={{ paddingInlineStart: `${Math.max(0, heading.depth - 2) * 0.75}rem` }}>
-                <a class="hover:underline underline-offset-4" href={`#${heading.slug}`}>
-                  {heading.text}
-                </a>
+    <div class="reading">
+      {chapters.length > 1 && <ReadingToc headings={chapters} />}
+      <div class="copy markdown" id="markdown-wrapper"><Content /></div>
+    </div>
+    <div class="end" aria-hidden="true"></div>
+    <div data-pagefind-ignore>
+      {
+        tags.length > 0 && (
+          <ul class="article-tags">
+            {tags.map((tag) => (
+              <li>
+                <a href={`/notes/tags/${slugify(tag)}`}>#{tag}</a>
               </li>
             ))}
           </ul>
-        </details>
-      )
-    }
-
-    <MarkdownWrapper class="note-body">
-      <div class="max-w-none break-words">
-        <Content />
-      </div>
-    </MarkdownWrapper>
-
-    <div class="mt-12 pt-6 border-t border-primary space-y-7" data-pagefind-ignore>
-      <nav class="space-y-5" aria-label="继续阅读杂记">
-        <a class="text-sm text-secondary hover:underline underline-offset-4" href="/notes"
-          >← 全部杂记</a
-        >
-        {(prev || next) && <PostNav prev={prev} next={next} basePath="/notes" class="gap-4" />}
+        )
+      }
+      <nav class="next" aria-label="其他作品">
+        <a href={catalogue} class="back"><Arrow /> 返回{label}目录</a>
+        {
+          next && (
+            <a href={`/notes/${next.slug}`}>
+              接着读
+              <>
+                <span>{workTitle(next)}</span>
+                <Arrow />
+              </>
+            </a>
+          )
+        }
       </nav>
-      {comments && <Comments legacyPath={legacyPath} />}
+      {comments && <Comments legacyPath={getLegacyEssayPath(note.slug)} />}
     </div>
-  </div>
+  </article>
 </MarkdownLayout>

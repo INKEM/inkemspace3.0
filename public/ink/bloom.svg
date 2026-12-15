@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<title>生长</title>
+<g stroke="#201e19" stroke-width="3" stroke-linecap="round">
+<path d="M45 171C109 170 140 115 140 68"/>
+<path d="M108 146C84 116 131 85 84 68C50 56 35 93 57 109C77 125 103 111 112 95" stroke-width="1.9"/>
+</g>
+<path d="M101 153Q69 165 51 131Q83 118 101 153M123 125Q162 80 198 112Q166 160 123 125" fill="#201e19"/>
+<path d="M104 154Q86 141 65 136M123 125Q158 116 181 115" stroke="#fcfaf5" stroke-width="1.7" stroke-linecap="round"/>
+<g transform="translate(141 61) rotate(10)" fill="#d23621">
+<ellipse rx="15" ry="46"/><ellipse transform="rotate(45)" rx="15" ry="46"/><ellipse transform="rotate(90)" rx="15" ry="46"/><ellipse transform="rotate(135)" rx="15" ry="46"/>
+<circle r="10" fill="#fcfaf5"/><circle r="5" fill="#201e19"/></g>
+<path d="M69 23Q69 33 79 34Q70 35 69 45Q67 35 59 34Q68 32 69 23M175 148Q175 155 183 156Q176 156 175 164Q174 157 167 156Q174 155 175 148" fill="#201e19"/>
+<circle cx="198" cy="34" r="3" fill="#201e19"/>
+</svg>

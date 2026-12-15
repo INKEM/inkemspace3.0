@@ -1,44 +1,22 @@
-<script>
-  import chroma from 'chroma-js'
-  import { color as themeColor } from '@/config.json'
+---
+import chroma from 'chroma-js'
+import { color } from '@/config.json'
 
-  function pickRandomAccent() {
-    const seed = (Math.random() * themeColor.accent.length) | 0
-    return themeColor.accent[seed]
+function palette(mode: 'light' | 'dark') {
+  const values = {
+    accent: color.accent[0],
+    'bg-root': color.bg.root,
+    'bg-primary': color.bg.primary,
+    'bg-secondary': color.bg.secondary,
+    'text-primary': color.text.primary,
+    'text-secondary': color.text.secondary,
+    'border-primary': color.border.primary,
   }
-
-  function getRgbVal(color: chroma.Color) {
-    return color.rgb().join(' ')
-  }
-
-  function injectColor() {
-    const accentColor = pickRandomAccent()
-
-    const $style = document.createElement('style')
-    $style.textContent = `html {
-  --color-accent: ${getRgbVal(chroma(accentColor.light))};
-  --color-bg-root: ${getRgbVal(chroma(themeColor.bg.root.light))};
-  --color-bg-primary: ${getRgbVal(chroma(themeColor.bg.primary.light))};
-  --color-bg-secondary: ${getRgbVal(chroma(themeColor.bg.secondary.light))};
-  --color-bg-feature: ${getRgbVal(chroma(themeColor.bg.feature.light))};
-  --color-text-primary: ${getRgbVal(chroma(themeColor.text.primary.light))};
-  --color-text-secondary: ${getRgbVal(chroma(themeColor.text.secondary.light))};
-  --color-border-primary: ${getRgbVal(chroma(themeColor.border.primary.light))};
+  return Object.entries(values)
+    .map(([key, value]) => '--color-' + key + ':' + chroma(value[mode]).rgb().join(' ') + ';')
+    .join('')
 }
-[data-theme='dark'] {
-  --color-accent: ${getRgbVal(chroma(accentColor.dark))};
-  --color-bg-root: ${getRgbVal(chroma(themeColor.bg.root.dark))};
-  --color-bg-primary: ${getRgbVal(chroma(themeColor.bg.primary.dark))};
-  --color-bg-secondary: ${getRgbVal(chroma(themeColor.bg.secondary.dark))};
-  --color-bg-feature: ${getRgbVal(chroma(themeColor.bg.feature.dark))};
-  --color-text-primary: ${getRgbVal(chroma(themeColor.text.primary.dark))};
-  --color-text-secondary: ${getRgbVal(chroma(themeColor.text.secondary.dark))};
-  --color-border-primary: ${getRgbVal(chroma(themeColor.border.primary.dark))};
-}`
-    document.head.appendChild($style)
-  }
+---
 
-  injectColor()
-
-  document.addEventListener('swup:content:replace', injectColor)
-</script>
+<style is:inline set:html={`html{${palette('light')}}html[data-theme=dark]{${palette('dark')}}`}
+></style>

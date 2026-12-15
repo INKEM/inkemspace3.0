@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>新页</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 68Q85 45 120 75Q154 46 193 67V162Q155 143 120 169Q84 144 47 162ZM120 75V169M60 88Q82 77 104 93M60 111Q82 100 104 116"/>
+  </g>
+  <g fill="#d23621"><path d="M145 61V121L157 108L169 119V59Z"/></g>
+  <g fill="#201e19"><path d="M96 8Q96 32 120 32Q96 33 96 56Q95 32 72 32Q95 31 96 8"/></g>
+</svg>

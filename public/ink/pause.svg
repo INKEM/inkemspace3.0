@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none" stroke="#201e19" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+<title>飞出线圈的纸飞机</title>
+<g transform="translate(-4 3) rotate(-14 94 121)">
+<ellipse cx="90" cy="118" rx="69" ry="25" transform="rotate(1 90 118)"/>
+<ellipse cx="90" cy="118" rx="68" ry="29" transform="rotate(-26 90 118)"/>
+<ellipse cx="90" cy="118" rx="64" ry="28" transform="rotate(35 90 118)"/>
+<ellipse cx="90" cy="118" rx="55" ry="29" transform="rotate(81 90 118)"/>
+<ellipse cx="90" cy="118" rx="57" ry="22" transform="rotate(-55 90 118)"/>
+</g>
+<path d="M34 144C24 166 88 181 121 159C147 140 115 77 164 65"/>
+<g fill="#d23621" stroke="none"><path d="M124 44L218 21L185 94L160 63L218 21L154 57Z"/><path d="M160 63L155 85L172 77Z" fill="#201e19"/></g>
+<path d="M91 32L110 36M108 49L115 51M184 111L181 127M197 107L196 114" stroke-width="2.6"/>
+</svg>

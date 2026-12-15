@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<title>日落与涟漪</title>
+<circle cx="120" cy="68" r="43" fill="#d23621"/>
+<path d="M38 77H206V115H38Z" fill="#fcfaf5"/>
+<g stroke="#201e19" stroke-width="2.4">
+<path d="M59 77H181"/>
+<ellipse cx="120" cy="109" rx="31" ry="6"/>
+<ellipse cx="120" cy="114" rx="59" ry="15"/>
+<ellipse cx="120" cy="124" rx="88" ry="29"/>
+<path d="M21 131C32 182 208 182 219 131"/></g>
+<path d="M120 86L126 109L120 115L114 109Z" fill="#d23621"/>
+<path d="M186 30Q186 40 197 42Q187 43 186 55Q184 44 174 42Q185 41 186 30M54 41Q54 49 62 50Q55 51 54 59Q52 51 46 50Q53 49 54 41" fill="#201e19"/>
+</svg>

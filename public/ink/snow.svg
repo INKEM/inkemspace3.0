@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>第一场霰</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 74C25 51 53 21 76 38Q102 0 142 38C186 18 209 83 167 83H64Q51 82 46 74Z"/>
+    <path d="M28 170H209M65 106L52 126M122 107L96 147M171 104L158 125"/>
+  </g>
+  <g fill="#d23621"><circle cx="186" cy="146" r="13"/><circle cx="78" cy="137" r="7"/></g>
+  <g fill="#201e19"><circle cx="149" cy="149" r="6"/><circle cx="90" cy="104" r="5"/><circle cx="193" cy="105" r="5"/></g>
+</svg>

@@ -3,7 +3,7 @@ import { visit } from 'unist-util-visit'
 
 export function rehypeLink() {
   return (tree) => {
-    visit(tree, { tagName: 'a' }, (node, index, parent) => {
+    visit(tree, { tagName: 'a' }, (node) => {
       const isExternal = node.properties.href.startsWith('http')
       if (isExternal) {
         node.properties = {

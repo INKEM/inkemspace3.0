@@ -1,4 +1,6 @@
 ---
+series: 特殊
+icon: letter
 title: 【公众号千粉纪念】我写博客的这一年
 date: 2025-10-02
 summary: 就是我写博客的这一年。

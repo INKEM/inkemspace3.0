@@ -1,8 +1,5 @@
 ---
 import Layout from './Layout.astro'
-import { HeadGradient } from '@/components/head-gradient'
-import Footer from '@/components/footer/Footer.astro'
-import { Header } from '@/components/header/Header'
 import { Provider } from '@/components/provider/Provider'
 import { MermaidRenderer } from '@/components/post/MermaidRenderer'
 
@@ -27,13 +24,6 @@ const { title, description, image, mdTitle, mdDescription, mdSlug } = Astro.prop
     client:only="react"
   />
 
-  <Header client:only="react" />
-  <main class="relative z-1 pt-16 min-h-main bg-primary">
-    <HeadGradient client:idle />
-    <div class="swup-transition-fade">
-      <slot />
-      <MermaidRenderer client:idle />
-    </div>
-  </main>
-  <Footer />
+  <slot />
+  <MermaidRenderer client:idle />
 </Layout>

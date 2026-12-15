@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 import legacy from '@/legacy-redirects.json'
+import { numberBySeries } from './works'
 
 // 获取所有文章
 async function getAllPosts() {
@@ -191,9 +192,7 @@ export async function getSortedGalleryByAlbumPaginated(
   perPage: number,
 ) {
   const allGallery = await getSortedGallery()
-  const filtered = allGallery.filter(
-    (entry) => slugify(entry.data.album) === slugify(albumSlug),
-  )
+  const filtered = allGallery.filter((entry) => slugify(entry.data.album) === slugify(albumSlug))
   const totalPages = Math.ceil(filtered.length / perPage)
   const startIdx = (page - 1) * perPage
   const endIdx = startIdx + perPage
@@ -255,53 +254,31 @@ async function getAllNotes() {
   return allNotes
 }
 
-// 获取所有杂记，发布日期降序
+// 全部作品按发布日期降序，保留专栏内的编号
 export async function getSortedNotes() {
-  const allNotes = await getAllNotes()
-
-  return allNotes.sort((a, b) => {
-    return b.data.date.valueOf() - a.data.date.valueOf()
-  })
-}
-
-// 获取分页杂记
-export async function getSortedNotesPaginated(page: number, perPage: number) {
-  const allNotes = await getSortedNotes()
-  const totalPages = Math.ceil(allNotes.length / perPage)
-  const startIdx = (page - 1) * perPage
-  const endIdx = startIdx + perPage
-
-  return {
-    data: allNotes.slice(startIdx, endIdx),
-    totalPages,
-    currentPage: page,
-    total: allNotes.length,
-  }
+  return numberBySeries(await getAllNotes())
 }
 
 // 获取所有杂记标签
 export async function getAllNoteTags() {
   const allNotes = await getAllNotes()
 
-  const allTags = allNotes.reduce<{ slug: string; name: string; count: number }[]>(
-    (acc, cur) => {
-      cur.data.tags.forEach((tag) => {
-        const slug = slugify(tag)
-        const index = acc.findIndex((tag) => tag.slug === slug)
-        if (index === -1) {
-          acc.push({
-            slug,
-            name: tag,
-            count: 1,
-          })
-        } else {
-          acc[index].count += 1
-        }
-      })
-      return acc
-    },
-    [],
-  )
+  const allTags = allNotes.reduce<{ slug: string; name: string; count: number }[]>((acc, cur) => {
+    cur.data.tags.forEach((tag) => {
+      const slug = slugify(tag)
+      const index = acc.findIndex((tag) => tag.slug === slug)
+      if (index === -1) {
+        acc.push({
+          slug,
+          name: tag,
+          count: 1,
+        })
+      } else {
+        acc[index].count += 1
+      }
+    })
+    return acc
+  }, [])
 
   return allTags
 }

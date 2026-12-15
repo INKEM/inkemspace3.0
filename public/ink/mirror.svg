@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<title>镜子</title>
+<g stroke="#201e19" stroke-width="3">
+<ellipse cx="116" cy="87" rx="57" ry="72"/>
+<ellipse cx="116" cy="87" rx="48" ry="62" stroke-width="1.8"/>
+<path d="M75 174H164M107 159L102 174M126 159L132 174"/></g>
+<circle cx="116" cy="78" r="21" fill="#d23621"/>
+<path d="M84 125Q116 83 148 125C128 151 103 151 84 125ZM183 41Q184 54 196 55Q184 56 183 69Q181 56 170 55Q181 53 183 41M53 112Q54 120 62 121Q54 122 53 131Q52 122 44 121Q52 120 53 112" fill="#201e19"/>
+</svg>

@@ -19,7 +19,6 @@ import { site } from './src/config.json'
 import { legacyPaths } from './src/legacy-redirects.mjs'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
-import swup from '@swup/astro'
 
 const encodePath = (path) => new URL(path, site.url).pathname
 const redirects = Object.fromEntries(
@@ -69,12 +68,6 @@ export default defineConfig({
         },
       },
     },
-    swup({
-      theme: false,
-      animationClass: 'swup-transition-',
-      containers: ['main'],
-      morph: ['[component-export="Provider"]'],
-    }),
   ],
   markdown: {
     syntaxHighlight: false,

@@ -1,4 +1,6 @@
 ---
+series: 特殊
+icon: moon
 title: 【三月狂想录】失眠，过载，崩塌
 date: 2026-03-27
 summary: 重建。

@@ -1,48 +1,28 @@
 ---
 import { ThemeSwitch } from './ThemeSwitch'
 import { author, footer } from '@/config.json'
-import { getTotalWordCount } from '@/utils/content'
-import { RunningDays } from './RunningDays'
-import Link from './Link.astro'
-
-const sinceYear = new Date(footer.startTime).getFullYear()
-const thisYear = new Date().getFullYear()
-const copyDate = sinceYear === thisYear ? thisYear : `${sinceYear} - ${thisYear}`
-
-const wordCount = await getTotalWordCount()
-
-const wordCountStr = (wordCount / 1000).toFixed(1) + 'k'
+import Arrow from '@/components/Arrow.astro'
 ---
 
-<footer class="relative z-1 py-8 px-4 md:px-8 border-t border-primary text-secondary text-sm">
-  <div class="text-center space-y-2">
-    <nav aria-label="站点链接" class="flex flex-wrap justify-center gap-x-4 gap-y-2 mb-4">
-      {footer.links.map(({ name, link }) => <Link href={link}>{name}</Link>)}
+<footer class="wrap foot" data-pagefind-ignore>
+  <div>
+    <a href="/about" class="signature-link" aria-label="关于一杯为品">
+      <img src={author.avatar} alt="" loading="lazy" width="32" height="32" />
+      <span>一杯为品<span class="dot">，</span>二杯三杯也无妨。</span>
+    </a>
+    <nav aria-label="站点链接">
+      <a href="/archives">知识归档</a>
+      {footer.links.map(({ name, link }) => <a href={link}>{name}</a>)}
+      <a href="/rss.xml">RSS</a>
+      <a href="#top" class="up">回到顶部 <Arrow /></a>
     </nav>
-    <div>
-      Powered by
-      <Link href="https://astro.build/">Astro</Link>
-      & Designed by
-      <Link href="https://github.com/lxchapu/astro-gyoza">Gyoza</Link>
-    </div>
-    <div class="space-x-1">
-      <span>&copy;{copyDate} <Link href="/">{author.name}</Link>.</span>
-      <Link href="/rss.xml" data-no-swup>
-        <i class="iconfont icon-rss"></i>
-        <span>RSS</span>
-      </Link>
-      <Link href="/sitemap-index.xml" data-no-swup>
-        <i class="iconfont icon-map"></i>
-        <span>站点地图</span>
-      </Link>
-    </div>
-    <div>
-      <RunningDays client:only="react" />
-      <span class="select-none opacity-50">|</span>
-      <span>共嘚嘚了 {wordCountStr} 字</span>
-    </div>
   </div>
-  <div class="mt-4 flex justify-center">
+  <div class="colophon">
+    <span
+      >© {new Date(footer.startTime).getFullYear()}–{new Date().getFullYear()} Inkem　<a
+        href="/sitemap-index.xml">站点地图</a
+      ></span
+    >
     <ThemeSwitch client:only="react" />
   </div>
 </footer>

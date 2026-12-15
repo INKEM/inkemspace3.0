@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>代码</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M79 63L33 100L79 137M161 63L207 100L161 137" stroke-width="8"/>
+  </g>
+  <g fill="#d23621"><path d="M131 30H144L108 170H95Z"/></g>
+  <g fill="#201e19"><path d="M177 18Q177 39 198 39Q177 40 177 60Q176 39 156 39Q176 38 177 18"/></g>
+</svg>

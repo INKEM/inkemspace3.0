@@ -193,12 +193,3 @@
 .markdown .mermaid svg {
   @apply max-w-full;
 }
-
-.note-reading .note-body {
-  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
-  line-height: 1.8;
-}
-
-.note-reading .note-body p {
-  margin-block-end: clamp(1.125rem, 2.4vw, 1.5rem);
-}

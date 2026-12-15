@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>方位</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="100" r="72"/><path d="M120 16V40M120 160V184M36 100H60M180 100H204"/>
+  </g>
+  <g fill="#d23621"><path d="M162 53L131 111L109 89Z"/></g>
+  <g fill="#201e19"><path d="M78 147L109 89L131 111Z"/><circle cx="120" cy="100" r="5" fill="#fcfaf5"/></g>
+</svg>

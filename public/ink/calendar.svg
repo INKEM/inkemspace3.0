@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>年末</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="46" y="40" width="148" height="124" rx="8"/><path d="M46 76H194M84 25V54M156 25V54" stroke-width="6"/>
+  </g>
+  <g fill="#d23621"><circle cx="156" cy="137" r="15"/></g>
+  <g fill="#201e19"><path d="M77 97h12v12H77zM114 97h12v12H114zM150 97h12v12H150zM77 131h12v12H77zM114 131h12v12H114z"/></g>
+</svg>

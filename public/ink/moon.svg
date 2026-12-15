@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>失眠</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 137Q79 86 119 137Q79 188 39 137ZM79 100V91M50 108L43 99M107 108L114 99"/>
+  </g>
+  <g fill="#d23621"><path d="M157 20A61 61 0 1 1 126 138A74 74 0 0 0 157 20"/></g>
+  <g fill="#201e19"><circle cx="79" cy="137" r="16"/><path d="M88 22Q88 49 114 49Q88 50 88 76Q87 49 62 49Q87 48 88 22"/></g>
+</svg>

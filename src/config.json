@@ -1,20 +1,20 @@
 {
   "site": {
     "url": "https://inkem.space",
-    "title": "一杯为品的博客",
-    "description": "一杯为品的个人博客，记录生活、科研与个人创作。",
-    "keywords": "一杯为品,个人博客,生活随笔,杂记,科研,具身智能",
+    "title": "一杯为品",
+    "description": "一杯为品的个人写作。迷思、杂记、漫谈、我与特殊专栏。",
+    "keywords": "一杯为品,个人博客,迷思,杂记,漫谈,特殊专栏,小说,生活随笔,个人创作",
     "lang": "zh-CN",
-    "favicon": "/favicon.ico",
+    "favicon": "/ink/mark.svg",
     "appleTouchIcon": "/apple-touch-icon.png"
   },
   "author": {
     "name": "Inkem",
     "twitterId": "@Inkem2020",
-    "avatar": "https://inkem-1306784622.cos.accelerate.myqcloud.com/blog/pic/1772343485734.png"
+    "avatar": "/images/avatar.webp"
   },
   "hero": {
-    "name": "一杯为品的博客",
+    "name": "一杯为品",
     "bio": "二杯三杯也无妨。",
     "description": "写生活里的事，也写科研中遇到的问题。",
     "socials": [
@@ -41,60 +41,51 @@
   "color": {
     "accent": [
       {
-        "light": "#245F53",
-        "dark": "#9AD0B6"
+        "light": "#B72E1B",
+        "dark": "#FF9482"
       }
     ],
     "bg": {
       "root": {
-        "light": "#F7F4EC",
-        "dark": "#1C231F"
+        "light": "#FCFAF5",
+        "dark": "#201E1B"
       },
       "primary": {
         "light": "#FCFAF5",
-        "dark": "#232B25"
+        "dark": "#201E1B"
       },
       "secondary": {
-        "light": "#EEE9DF",
-        "dark": "#2E3630"
-      },
-      "feature": {
-        "light": "#E3ECE6",
-        "dark": "#293C34"
+        "light": "#F4EFE6",
+        "dark": "#302D29"
       }
     },
     "text": {
       "primary": {
-        "light": "#232925",
-        "dark": "#F2EFE6"
+        "light": "#201E19",
+        "dark": "#F8F3E9"
       },
       "secondary": {
-        "light": "#515D55",
-        "dark": "#BDC8BE"
+        "light": "#706B61",
+        "dark": "#C2BCAF"
       }
     },
     "border": {
       "primary": {
-        "light": "#D4DAD1",
-        "dark": "#414B43"
+        "light": "#D9D3C9",
+        "dark": "#494640"
       }
     }
   },
   "menus": [
     {
-      "name": "首页",
+      "name": "选读",
       "link": "/",
       "icon": "icon-pantone"
     },
     {
-      "name": "杂记",
+      "name": "目录",
       "link": "/notes",
       "icon": "icon-pen"
-    },
-    {
-      "name": "归档",
-      "link": "/archives",
-      "icon": "icon-archive"
     },
     {
       "name": "关于",
@@ -104,9 +95,6 @@
   ],
   "posts": {
     "perPage": 10
-  },
-  "notes": {
-    "perPage": 15
   },
   "gallery": {
     "perPage": 12

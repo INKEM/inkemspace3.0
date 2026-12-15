@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>琴键</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="38" y="62" width="164" height="94" rx="6"/>
+    <path d="M65 63V156M93 63V156M120 63V156M147 63V156M175 63V156"/>
+  </g>
+  <g fill="#d23621"><path d="M110 62h20v53h-20zM150 14Q151 33 170 34Q151 36 150 54Q149 36 131 34Q149 33 150 14"/></g>
+  <g fill="#201e19"><path d="M56 62h18v53H56zM84 62h18v53H84zM166 62h18v53H166z"/></g>
+</svg>
