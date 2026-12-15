@@ -8,26 +8,28 @@ import {
 } from '@/components/head'
 import Masthead from '@/components/header/Masthead.astro'
 import Footer from '@/components/footer/Footer.astro'
-import { ToastContainer } from '@/components/ToastContainer'
-import { ModalStack } from '@/components/ui/modal'
 import { site } from '@/config.json'
 import '@/styles/global.css'
-import 'katex/dist/katex.min.css'
+import mathStyles from 'katex/dist/katex.min.css?url'
+import codeStyles from '@/styles/shiki.css?raw'
 import Analytics from '@vercel/analytics/astro'
 
-interface Props {
+export interface Props {
+  features?: { katex: boolean; shiki: boolean; mermaid: boolean }
   title?: string
   description?: string
   image?: string
 }
 
-const { title, description, image } = Astro.props
+const { title, description, image, features } = Astro.props
 ---
 
 <!doctype html>
 <html lang={site.lang}>
   <head>
     <CommonHead title={title} description={description} image={image} />
+    {features?.katex && <link rel="stylesheet" href={mathStyles} />}
+    {features?.shiki && <style is:inline set:html={codeStyles} />}
     <WebAnalytics />
     <ThemeLoader />
     <AccentColorInjector />
@@ -38,7 +40,5 @@ const { title, description, image } = Astro.props
     <Masthead />
     <main id="main"><slot /></main>
     <Footer />
-    <ToastContainer client:only="react" />
-    <ModalStack client:only="react" />
   </body>
 </html>

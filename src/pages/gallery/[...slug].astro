@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { entry } = Astro.props
-const { Content } = await entry.render()
+const { Content, remarkPluginFrontmatter } = await entry.render()
 const { title, album, images, videos, date, comments } = entry.data
 
 const formattedDate = new Date(date).toLocaleDateString('zh-CN', {
@@ -32,6 +32,7 @@ const formattedDate = new Date(date).toLocaleDateString('zh-CN', {
 ---
 
 <MarkdownLayout
+  features={remarkPluginFrontmatter.features}
   title={title}
   description={album}
   mdTitle={title}
@@ -55,21 +56,25 @@ const formattedDate = new Date(date).toLocaleDateString('zh-CN', {
       </p>
     </header>
 
-    {entry.body.trim().length > 0 && (
-      <div class="mb-12">
-        <MarkdownWrapper>
-          <div class="prose dark:prose-invert max-w-full">
-            <Content />
-          </div>
-        </MarkdownWrapper>
-      </div>
-    )}
+    {
+      entry.body.trim().length > 0 && (
+        <div class="mb-12">
+          <MarkdownWrapper>
+            <div class="prose dark:prose-invert max-w-full">
+              <Content />
+            </div>
+          </MarkdownWrapper>
+        </div>
+      )
+    }
 
-    {(images.length > 0 || videos.length > 0) && (
-      <div class="mb-12">
-        <GalleryGrid client:load images={images} videos={videos} title="" />
-      </div>
-    )}
+    {
+      (images.length > 0 || videos.length > 0) && (
+        <div class="mb-12">
+          <GalleryGrid client:load images={images} videos={videos} title="" />
+        </div>
+      )
+    }
 
     <div class="pt-8 border-t border-primary">
       {comments !== false && <Comments />}

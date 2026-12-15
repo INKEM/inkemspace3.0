@@ -57,10 +57,12 @@
     "@inquirer/prompts": "^5.0.2",
     "lint-staged": "^15.2.2",
     "micromark-util-symbol": "^2.0.0",
+    "parse5": "7.3.0",
     "patch-package": "^8.0.1",
     "prettier": "^3.2.5",
     "prettier-plugin-astro": "^0.13.0",
-    "simple-git-hooks": "^2.11.1"
+    "simple-git-hooks": "^2.11.1",
+    "subset-font": "2.10.0"
   },
   "simple-git-hooks": {
     "pre-commit": "sh -c 'for d in \"$HOME\"/.nvm/versions/node/*/bin; do [ -d \"$d\" ] && PATH=\"$d:$PATH\"; done; export PATH; exec pnpm exec lint-staged'"

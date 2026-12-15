@@ -35,12 +35,14 @@ const chapters = triptych
 ---
 
 <MarkdownLayout
+  features={remarkPluginFrontmatter.features}
   title={title}
   description={description || title}
   mdTitle={title}
   mdDescription={label}
   mdSlug={`/notes/${note.slug}`}
 >
+  <div class="read-progress" aria-hidden="true"></div>
   <article class:list={['article', key, { triptych }]} data-pagefind-body>
     <header class="front">
       <div>
@@ -104,3 +106,16 @@ const chapters = triptych
     </div>
   </article>
 </MarkdownLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.read-progress')!
+  const text = document.querySelector('.copy')!
+  function updateProgress() {
+    const { top, height } = text.getBoundingClientRect()
+    const progress = Math.max(0, Math.min(1, (innerHeight - top) / height))
+    bar.style.transform = `scaleX(${progress})`
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true })
+  window.addEventListener('resize', updateProgress)
+  new ResizeObserver(updateProgress).observe(text)
+</script>

@@ -1,7 +1,7 @@
 @import './iconfont.css';
-@import './shiki.css';
 @import './markdown.css';
 @import './paper.css';
+@import './masthead.css';
 @import './home.css';
 @import './notes.css';
 @import './signature.css';
@@ -18,14 +18,6 @@
   font-family: 'Atkinson';
   src: url('/fonts/atkinson-bold.woff') format('woff');
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Early Summer Serif';
-  src: url('/fonts/EarlySummerSerif-Medium.ttf') format('truetype');
-  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }

@@ -1,11 +1,6 @@
 ---
-import Layout from './Layout.astro'
+import Layout, { type Props } from './Layout.astro'
 import { Provider } from '@/components/provider/Provider'
-interface Props {
-  title?: string
-  description?: string
-  image?: string
-}
 ---
 
 <Layout {...Astro.props}>

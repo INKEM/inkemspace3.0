@@ -1,6 +1,6 @@
 {
   "site": {
-    "url": "https://inkem.space",
+    "url": "https://www.inkem.space",
     "title": "一杯为品",
     "description": "一杯为品的个人写作。迷思、杂记、漫谈、我与特殊专栏。",
     "keywords": "一杯为品,个人博客,迷思,杂记,漫谈,特殊专栏,小说,生活随笔,个人创作",
@@ -11,7 +11,8 @@
   "author": {
     "name": "Inkem",
     "twitterId": "@Inkem2020",
-    "avatar": "/images/avatar.webp"
+    "avatar": "/images/avatar.webp",
+    "avatarSmall": "/images/avatar-small.webp"
   },
   "hero": {
     "name": "一杯为品",
@@ -42,53 +43,56 @@
     "accent": [
       {
         "light": "#B72E1B",
-        "dark": "#FF9482"
+        "dark": "#FF5353"
       }
     ],
     "bg": {
       "root": {
         "light": "#FCFAF5",
-        "dark": "#201E1B"
+        "dark": "#101010"
       },
       "primary": {
         "light": "#FCFAF5",
-        "dark": "#201E1B"
+        "dark": "#101010"
       },
       "secondary": {
         "light": "#F4EFE6",
-        "dark": "#302D29"
+        "dark": "#1C1C1C"
       }
     },
     "text": {
       "primary": {
         "light": "#201E19",
-        "dark": "#F8F3E9"
+        "dark": "#F1F1F1"
       },
       "secondary": {
         "light": "#706B61",
-        "dark": "#C2BCAF"
+        "dark": "#B8B8B8"
       }
     },
     "border": {
       "primary": {
         "light": "#D9D3C9",
-        "dark": "#494640"
+        "dark": "#383838"
       }
     }
   },
   "menus": [
     {
       "name": "选读",
+      "english": "Selected",
       "link": "/",
       "icon": "icon-pantone"
     },
     {
       "name": "目录",
+      "english": "Index",
       "link": "/notes",
       "icon": "icon-pen"
     },
     {
       "name": "关于",
+      "english": "About",
       "link": "/about",
       "icon": "icon-ghost"
     }

@@ -10,9 +10,10 @@
   --issue-hover: #cdbfab;
 }
 :root[data-theme='dark'] {
-  --issue-cover: #393630;
-  --issue-list: #464138;
-  --issue-hover: #675c50;
+  --issue-cover: #232323;
+  --issue-list: #292929;
+  --issue-hover: #343434;
+  --catalog-rule: #737373;
 }
 .issue {
   position: absolute;
@@ -77,7 +78,7 @@
 .search {
   gap: 12px;
   padding: 9px 0;
-  border-bottom: 1px solid #9c968a;
+  border-bottom: 1px solid var(--catalog-rule, #9c968a);
   width: 240px;
 }
 .search input {
@@ -100,7 +101,7 @@
 .tabs {
   gap: 40px;
   padding: 24px 0 21px;
-  border-bottom: 1px solid #aaa59b;
+  border-bottom: 1px solid var(--catalog-rule, #aaa59b);
   font-size: 17px;
   font-weight: 600;
 }

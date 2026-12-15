@@ -1,13 +1,13 @@
 @font-face {
   font-family: Page;
-  src: url('/fonts/page/Regular.woff') format('woff');
+  src: url('../assets/page/Regular.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Page;
-  src: url('/fonts/page/SemiBold.woff') format('woff');
+  src: url('../assets/page/SemiBold.woff2') format('woff2');
   font-style: normal;
   font-weight: 600 900;
   font-display: swap;
@@ -22,7 +22,9 @@
   --sub: rgb(var(--color-text-secondary));
   --rule: rgb(var(--color-border-primary));
   --sans: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft Yahei', sans-serif;
-  --serif: Page, 'Noto Serif CJK SC', 'Songti SC', 'STSong', 'Early Summer Serif', SimSun, serif;
+  --serif:
+    var(--page-font, Page), 'Noto Serif CJK SC', 'Songti SC', 'STSong', 'Early Summer Serif',
+    SimSun, serif;
   --screen: min(81vw, 1176px);
   color-scheme: light;
   background: var(--paper);
@@ -50,26 +52,17 @@ main {
 }
 [data-theme='dark'] {
   color-scheme: dark;
-  --ruby: #ff8068;
-  --deep: #ffb49e;
+  --ruby: #ff3434;
+  --deep: #ff7272;
+  scrollbar-color: #686868 var(--paper);
 }
 [data-theme='dark'] :is(.illustration, .small) {
-  filter: invert(1) hue-rotate(180deg) brightness(1.18);
+  /* Map the ink illustrations' vermilion to the same red as the seal. */
+  filter: invert(1) hue-rotate(172deg) saturate(3.1) contrast(1.55) brightness(0.95);
 }
 [data-theme='dark'] ::selection {
-  background: #824433;
+  background: #921e1e;
   color: white;
-}
-.head .search-button {
-  display: grid;
-  place-items: center;
-  height: 44px;
-}
-.head .search-button:hover {
-  color: var(--red);
-}
-.head nav astro-island {
-  display: contents;
 }
 h1,
 h2,
@@ -98,7 +91,7 @@ button {
     background-color 0.17s;
 }
 
-:is(.head, .foot, .listing, .article-tags) :is(a, button):hover {
+:is(.mast, .foot, .listing, .article-tags) :is(a, button):hover {
   color: var(--red);
 }
 :focus-visible {
@@ -123,7 +116,7 @@ button {
   top: 16px;
   padding: 6px 16px;
   background: var(--paper);
-  z-index: 2;
+  z-index: 6;
 }
 .serial {
   font:
@@ -139,8 +132,6 @@ button {
   width: min(max(900px, var(--screen)), 100% - 64px);
   margin: 0 auto;
 }
-.head,
-.head nav,
 .foot > div,
 .foot nav,
 .theme-choices,
@@ -157,55 +148,14 @@ button {
   display: flex;
   align-items: center;
 }
-.head,
 .foot > div,
 .tools,
 .next {
   justify-content: space-between;
 }
-.head {
-  height: 116px;
-  border-bottom: 1.5px solid var(--ink);
-}
-.head nav {
-  gap: 44px;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  font-size: 17px;
-}
-.head nav a,
-.name {
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding: 7px 0;
-}
-.head .name {
-  width: 171px;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--paper);
-}
-.name img {
-  /* Original 598px image, framed from x=32 to x=542 around the lettering. */
-  flex: none;
-  width: calc(100% * 598 / 510);
-  margin-left: calc(-100% * 32 / 510);
-  max-width: none;
-  height: auto;
-  display: block;
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
-}
-[data-theme='dark'] .name img {
-  filter: grayscale(1) invert(1);
-  mix-blend-mode: screen;
-}
-.head [aria-current],
 .tabs [aria-current] {
   color: var(--red);
 }
-.head [aria-current]::before,
 .tabs [aria-current]::before {
   content: '';
   position: absolute;
@@ -381,12 +331,6 @@ button {
 }
 
 @media (max-width: 900px) {
-  .head {
-    height: 96px;
-  }
-  .head nav {
-    gap: 32px;
-  }
   .foot > div {
     gap: 12px;
   }
@@ -405,29 +349,6 @@ button {
   }
   .wrap {
     width: calc(100% - 40px);
-  }
-  .head {
-    height: 80px;
-  }
-  .head nav {
-    font-size: 15px;
-    letter-spacing: 0;
-    gap: clamp(16px, 5vw, 26px);
-  }
-  .head nav a {
-    min-height: 44px;
-  }
-  .head .name {
-    width: clamp(104px, 31vw, 145px);
-  }
-  .head [aria-current]::before {
-    width: 4px;
-    height: 4px;
-    left: -8px;
-    top: calc(50% - 2px);
-  }
-  .head .search-button svg {
-    width: 19px;
   }
   .foot {
     font-size: 14px;
@@ -475,16 +396,11 @@ button {
   .wrap {
     width: calc(100% - 32px);
   }
-  .head nav {
-    font-size: 14px;
-    gap: 14px;
-  }
-  .head .name {
-    width: 96px;
-  }
 }
 @media print {
-  .head nav,
+  .mast nav,
+  .mast .controls,
+  .read-progress,
   .foot,
   .next,
   .article-tags,

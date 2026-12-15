@@ -1,21 +1,19 @@
 ---
-import Layout from './Layout.astro'
+import Layout, { type Props as LayoutProps } from './Layout.astro'
 import { Provider } from '@/components/provider/Provider'
 import { MermaidRenderer } from '@/components/post/MermaidRenderer'
 
-interface Props {
+interface Props extends LayoutProps {
   title: string
-  description?: string
-  image?: string
   mdTitle: string
   mdDescription: string
   mdSlug: string
 }
 
-const { title, description, image, mdTitle, mdDescription, mdSlug } = Astro.props
+const { features, title, description, image, mdTitle, mdDescription, mdSlug } = Astro.props
 ---
 
-<Layout title={title} description={description} image={image}>
+<Layout features={features} title={title} description={description} image={image}>
   <Provider
     pathName={Astro.url.pathname}
     title={mdTitle}
@@ -25,5 +23,5 @@ const { title, description, image, mdTitle, mdDescription, mdSlug } = Astro.prop
   />
 
   <slot />
-  <MermaidRenderer client:idle />
+  {features?.mermaid && <MermaidRenderer client:idle />}
 </Layout>

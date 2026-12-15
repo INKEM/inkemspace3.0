@@ -1,3 +1,4 @@
+import { pageFonts } from './src/plugins/pageFonts'
 import { defineConfig } from 'astro/config'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { remarkReadingTime } from './src/plugins/remarkReadingTime'
@@ -6,6 +7,7 @@ import { rehypeCodeBlock } from './src/plugins/rehypeCodeBlock'
 import { rehypeTableBlock } from './src/plugins/rehypeTableBlock'
 import { rehypeCodeHighlight } from './src/plugins/rehypeCodeHighlight'
 import { rehypeImage } from './src/plugins/rehypeImage'
+import { rehypeFeatures } from './src/plugins/rehypeFeatures'
 import { rehypeLink } from './src/plugins/rehypeLink'
 import { rehypeHeading } from './src/plugins/rehypeHeading'
 import remarkDirective from 'remark-directive'
@@ -33,6 +35,7 @@ export default defineConfig({
   integrations: [
     tailwind(),
     react(),
+    pageFonts,
     sitemap({
       filter: (page) =>
         !Object.hasOwn(legacyPaths, decodeURIComponent(new URL(page).pathname).replace(/\/$/, '')),
@@ -82,6 +85,7 @@ export default defineConfig({
       rehypeMermaid,
       rehypeCodeBlock,
       rehypeCodeHighlight,
+      rehypeFeatures,
       rehypeTableBlock,
     ],
     remarkRehype: { footnoteLabel: '参考', footnoteBackLabel: '返回正文' },

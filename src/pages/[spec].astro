@@ -28,7 +28,7 @@ interface Props {
 
 const { md } = Astro.props
 
-const { Content } = await md.render()
+const { Content, remarkPluginFrontmatter } = await md.render()
 
 const isPageLayout = ['friends', 'projects'].includes(md.slug)
 const isMdContentEmpty = md.body.trim().length === 0
@@ -36,7 +36,11 @@ const isMdContentEmpty = md.body.trim().length === 0
 
 {
   isPageLayout ? (
-    <PageLayout title={md.data.title} description={md.data.description}>
+    <PageLayout
+      features={remarkPluginFrontmatter.features}
+      title={md.data.title}
+      description={md.data.description}
+    >
       <div class="max-w-[800px] mx-auto px-4 py-16 space-y-8" data-pagefind-body>
         <header class="space-y-4">
           <h1 class="text-4xl font-bold">
@@ -56,6 +60,7 @@ const isMdContentEmpty = md.body.trim().length === 0
     </PageLayout>
   ) : (
     <MarkdownLayout
+      features={remarkPluginFrontmatter.features}
       title={md.data.title}
       description={md.data.description}
       mdTitle={md.data.title}

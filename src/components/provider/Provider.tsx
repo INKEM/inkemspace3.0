@@ -1,3 +1,4 @@
+import { ModalHost } from '@/components/ui/modal/ModalHost'
 import { HeaderMetaInfoProvider } from './HeaderMetaInfoProvider'
 import { PageScrollInfoProvider } from './PageScrollInfoProvider'
 import { ThemeProvider } from './ThemeProvider'
@@ -15,6 +16,7 @@ export function Provider(props: {
       <PageScrollInfoProvider />
       <ThemeProvider />
       <ViewportProvider />
+      <ModalHost />
     </>
   )
 }
