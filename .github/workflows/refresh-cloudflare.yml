@@ -1,0 +1,48 @@
+name: Refresh Cloudflare
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    if: >-
+      github.repository == 'INKEM/inkemspace3.0' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'deployment_status' &&
+        github.event.deployment.environment == 'Production' &&
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.creator.login == 'vercel[bot]' &&
+        github.event.deployment_status.creator.login == 'vercel[bot]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: refresh-www-inkem-space
+      cancel-in-progress: false
+    steps:
+      - name: Purge www.inkem.space
+        env:
+          ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          if [[ ! "$ZONE_ID" =~ ^[a-fA-F0-9]{32}$ || -z "$API_TOKEN" ]]; then
+            echo "::error::Check CLOUDFLARE_ZONE_ID and CLOUDFLARE_API_TOKEN in Actions secrets."
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 2 --max-time 25 \
+            -H "Authorization: Bearer $API_TOKEN" -H 'Content-Type: application/json' \
+            --data '{"hosts":["www.inkem.space"]}' \
+            "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" |
+            jq -e '.success == true' >/dev/null
+      - name: Check public pages
+        shell: bash
+        run: |
+          for path in / /notes/ /about/; do
+            status=$(curl --silent --show-error --fail --retry 2 --max-time 15 \
+              -o /dev/null -w '%{http_code}' "https://www.inkem.space$path")
+            echo "$path HTTP $status"
+            test "$status" = 200
+          done

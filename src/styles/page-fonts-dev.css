@@ -1,0 +1,15 @@
+/* Only loaded by the Astro development server. Production uses generated WOFF2. */
+@font-face {
+  font-family: PageSubset;
+  src: url('@expo-google-fonts/noto-serif-sc/400Regular/NotoSerifSC_400Regular.ttf')
+    format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: PageSubset;
+  src: url('@expo-google-fonts/noto-serif-sc/600SemiBold/NotoSerifSC_600SemiBold.ttf')
+    format('truetype');
+  font-weight: 600 900;
+  font-display: swap;
+}

@@ -54,7 +54,9 @@
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
+    "@expo-google-fonts/noto-serif-sc": "0.4.4",
     "@inquirer/prompts": "^5.0.2",
+    "harfbuzzjs": "1.6.4",
     "lint-staged": "^15.2.2",
     "micromark-util-symbol": "^2.0.0",
     "parse5": "7.3.0",

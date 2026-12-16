@@ -114,9 +114,15 @@ importers:
         specifier: ^5.0.0
         version: 5.1.0
     devDependencies:
+      '@expo-google-fonts/noto-serif-sc':
+        specifier: 0.4.4
+        version: 0.4.4
       '@inquirer/prompts':
         specifier: ^5.0.2
         version: 5.5.0
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       lint-staged:
         specifier: ^15.2.2
         version: 15.5.2
@@ -952,6 +958,9 @@ packages:
     engines: {node: '>=12'}
     cpu: [x64]
     os: [win32]
+
+  '@expo-google-fonts/noto-serif-sc@0.4.4':
+    resolution: {integrity: sha512-RIPZykLmhdnqjaYuIVNA7btxvd8OwKNK1CSqLiszCOVJAIhkud9cSrOoecYiwU3HetKGaHEZWzD2jbWd43D6mA==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -6344,6 +6353,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.21.5':
     optional: true
+
+  '@expo-google-fonts/noto-serif-sc@0.4.4': {}
 
   '@iconify/types@2.0.0': {}
 
