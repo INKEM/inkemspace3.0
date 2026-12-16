@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content'
+interface Props {
+  data: CollectionEntry<'gallery'>['data']
+}
+const { period, date, images, videos } = Astro.props.data
+const day = date.toISOString().slice(0, 10)
+---
+
+{period ?? <time datetime={day}>{day.replaceAll('-', '.')}</time>}
+{
+  images.length > 0 && (
+    <>
+      <span class="sep">·</span>
+      {images.length} 幅
+    </>
+  )
+}
+{
+  videos.length > 0 && (
+    <>
+      <span class="sep">·</span>
+      {videos.length} 个视频
+    </>
+  )
+}

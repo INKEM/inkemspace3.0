@@ -37,41 +37,47 @@ const specCollection = defineCollection({
 
 const friendsCollection = defineCollection({
   type: 'data',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    avatar: z.string(),
-    link: z.string().url(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      avatar: z.string().url().or(image()),
+      link: z.string().url(),
+    }),
 })
 
 const galleryCollection = defineCollection({
   type: 'content',
-  schema: z.object({
-    title: z.string(),
-    album: z.string(),
-    images: z
-      .array(
-        z.object({
-          url: z.string().url(),
-          alt: z.string().optional(),
-          description: z.string().optional(),
-        }),
-      )
-      .default([]),
-    videos: z
-      .array(
-        z.object({
-          url: z.string().url(),
-          cover: z.string().url().optional(),
-          title: z.string().optional(),
-        }),
-      )
-      .default([]),
-    date: z.date(),
-    draft: z.boolean().default(false),
-    comments: z.boolean().default(true),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      album: z.string(),
+      period: z.string().optional(),
+      subtitle: z.string().optional(),
+      presentation: z.enum(['grid', 'sequence', 'triptych']).default('grid'),
+      images: z
+        .array(
+          z.object({
+            url: z.string().url().or(image()),
+            cover: z.boolean().optional(),
+            alt: z.string().optional(),
+            description: z.string().optional(),
+          }),
+        )
+        .default([]),
+      videos: z
+        .array(
+          z.object({
+            url: z.string().url(),
+            cover: z.string().url().optional(),
+            title: z.string().optional(),
+          }),
+        )
+        .default([]),
+      date: z.date(),
+      draft: z.boolean().default(false),
+      comments: z.boolean().default(true),
+    }),
 })
 
 const notesCollection = defineCollection({

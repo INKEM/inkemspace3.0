@@ -1,36 +1,76 @@
 ---
+import PageLayout from '@/layouts/PageLayout.astro'
 import GalleryCard from './GalleryCard.astro'
-import type { CollectionEntry } from 'astro:content'
+import FolioHeading from '@/components/FolioHeading.astro'
+import Arrow from '@/components/Arrow.astro'
+import { getSortedGalleryPaginated, slugify } from '@/utils/content'
+import { gallery } from '@/config.json'
 
 interface Props {
-  galleries: CollectionEntry<'gallery'>[]
+  albumName?: string
+  page?: number
 }
-
-const { galleries } = Astro.props
+const { albumName, page = 1 } = Astro.props
+const { data, totalPages, total, images, videos } = await getSortedGalleryPaginated(
+  page,
+  gallery.perPage,
+  albumName,
+)
+const base = albumName ? `/gallery/albums/${slugify(albumName)}` : '/gallery'
+const href = (n: number) => (n === 1 ? base + '/' : base + '/page/' + n + '/')
+const title = albumName ?? '画廊'
 ---
 
-<div class="gallery-list">
-  {galleries.map((gallery) => (
-    <GalleryCard gallery={gallery} />
-  ))}
-</div>
-
-<style is:global>
-  .gallery-list {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  }
-
-  @media (max-width: 768px) {
-    .gallery-list {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+<PageLayout title={title}>
+  <div class="folio-view">
+    {
+      albumName && (
+        <div class="upper">
+          <a href="/gallery/">
+            <Arrow />
+            画廊
+          </a>
+        </div>
+      )
     }
-  }
-
-  @media (max-width: 640px) {
-    .gallery-list {
-      grid-template-columns: 1fr;
+    <FolioHeading title={title} english="Gallery">
+      {total} 组作品<span class="sep">·</span>{images} 幅
+      {
+        videos > 0 && (
+          <>
+            <span class="sep">·</span>
+            {videos} 个视频
+          </>
+        )
+      }
+    </FolioHeading>
+    <div class="album-list">
+      {data.map((entry, i) => <GalleryCard gallery={entry} priority={i < 2} />)}
+    </div>
+    {
+      totalPages > 1 && (
+        <nav aria-label="画廊分页" class="folio-end">
+          <span>
+            {page > 1 && (
+              <a href={href(page - 1)} rel="prev">
+                <Arrow />
+                上一页
+              </a>
+            )}
+          </span>
+          <small>
+            {page} / {totalPages}
+          </small>
+          <span>
+            {page < totalPages && (
+              <a href={href(page + 1)} rel="next">
+                下一页
+                <Arrow />
+              </a>
+            )}
+          </span>
+        </nav>
+      )
     }
-  }
-</style>
+  </div>
+</PageLayout>

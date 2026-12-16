@@ -1,0 +1,164 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { galleryImage } from '@/utils/galleryImage'
+import Arrow from '@/components/Arrow.astro'
+import Plus from '@/components/Plus.astro'
+
+interface Props {
+  data: CollectionEntry<'gallery'>['data']
+}
+const { images, videos, presentation, title } = Astro.props.data
+const plates = await Promise.all(
+  images.map(async ({ url, alt, description }, index) => {
+    const caption = description || alt || `${title} · ${index + 1}`
+    const [name, date] = caption.split(/ · (?=\d{4})/)
+    return {
+      ...(await galleryImage(url)),
+      alt: alt || caption,
+      caption,
+      name,
+      date,
+    }
+  }),
+)
+const sequence = presentation === 'sequence'
+---
+
+<div class="artworks">
+  {
+    plates.map((p, i) => (
+      <figure class="plate">
+        <a
+          href={p.url}
+          class="zoom"
+          aria-label={`放大查看${p.alt}`}
+          data-note={sequence ? p.alt : p.caption}
+        >
+          <img
+            src={p.thumbnail ?? p.url}
+            width={p.width}
+            height={p.height}
+            alt={p.alt}
+            decoding="async"
+            loading={i < 2 ? 'eager' : 'lazy'}
+          />
+          <span class="zoom-plus">
+            <Plus />
+          </span>
+        </a>
+        {sequence ? (
+          <span aria-hidden="true" class="frame-number">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+        ) : (
+          <figcaption>
+            <span>{p.name}</span>
+            {p.date && <span>{p.date}</span>}
+          </figcaption>
+        )}
+      </figure>
+    ))
+  }
+  {
+    videos.map((video, index) => (
+      <figure class="plate">
+        <a href={video.url} target="_blank" rel="noopener noreferrer">
+          {video.cover && <img src={video.cover} alt="" loading="lazy" />}
+          <figcaption>
+            {video.title ?? `视频 ${index + 1}`} <Arrow />
+          </figcaption>
+        </a>
+      </figure>
+    ))
+  }
+</div>
+{
+  plates.length > 0 && (
+    <dialog class="viewer" aria-label="查看大图">
+      <div class="v-controls">
+        <span class="v-position" />
+        <button type="button" class="v-close" aria-label="关闭大图" autofocus>
+          <Plus />
+        </button>
+      </div>
+      <div class="v-stage" />
+      <div class="v-caption">
+        <button type="button" class="v-prev" aria-label="上一幅" disabled={plates.length === 1}>
+          <Arrow />
+        </button>
+        <span aria-live="polite" />
+        <button type="button" class="v-next" aria-label="下一幅" disabled={plates.length === 1}>
+          <Arrow />
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
+<script>
+  function mountViewer(dialog: HTMLDialogElement) {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.artworks .zoom'))
+    const stage = dialog.querySelector<HTMLElement>('.v-stage')!
+    const position = dialog.querySelector('.v-position')!
+    const caption = dialog.querySelector('.v-caption span')!
+    const photo = new Image()
+    stage.append(photo)
+    let index = 0
+    function show(n: number) {
+      index = (n + links.length) % links.length
+      const link = links[index]
+      const thumb = link.querySelector('img')!
+      photo.alt = thumb.alt
+      photo.onerror = () => {
+        photo.onerror = null
+        photo.src = thumb.src
+      }
+      photo.src = link.href
+      position.textContent =
+        String(index + 1).padStart(2, '0') + ' / ' + String(links.length).padStart(2, '0')
+      caption.textContent = link.dataset.note ?? photo.alt
+      if (!dialog.open) dialog.showModal()
+    }
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        show(i)
+      }),
+    )
+    dialog.querySelector('.v-prev')!.addEventListener('click', () => show(index - 1))
+    dialog.querySelector('.v-next')!.addEventListener('click', () => show(index + 1))
+    dialog.querySelector('.v-close')!.addEventListener('click', () => dialog.close())
+    dialog.addEventListener('keydown', (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (event.key === 'ArrowRight') show(index + 1)
+      else if (event.key === 'ArrowLeft') show(index - 1)
+      else return
+      event.preventDefault()
+    })
+    stage.addEventListener('click', (event) => {
+      if (event.target === stage) dialog.close()
+    })
+    let start: Touch | undefined
+    stage.addEventListener(
+      'touchstart',
+      (event) => {
+        start = event.touches.length === 1 ? event.touches[0] : undefined
+      },
+      { passive: true },
+    )
+    stage.addEventListener('touchcancel', () => {
+      start = undefined
+    })
+    stage.addEventListener('touchend', (event) => {
+      if (!start || event.touches.length) return
+      const end = event.changedTouches[0]
+      const dx = end.clientX - start.clientX
+      const dy = end.clientY - start.clientY
+      if (Math.abs(dx) > 48 && Math.abs(dx) > 1.4 * Math.abs(dy)) show(index + (dx > 0 ? -1 : 1))
+      start = undefined
+    })
+  }
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')
+  if (viewer && typeof viewer.showModal === 'function') mountViewer(viewer)
+</script>

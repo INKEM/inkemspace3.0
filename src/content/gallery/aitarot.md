@@ -1,17 +1,18 @@
 ---
-title: "人工智能塔罗牌"
-album: "绘画"
+title: '人工智能塔罗牌'
+album: '绘画'
+presentation: triptych
 date: 2026-05-12
 images:
-  - url: "https://inkem-1306784622.cos.ap-shanghai.myqcloud.com/blog/pic/gallary/the_fool.jpg"
-    alt: "愚人"
-    description: "愚人"
-  - url: "https://inkem-1306784622.cos.ap-shanghai.myqcloud.com/blog/pic/gallary/the_magician.jpg"
-    alt: "魔术师"
-    description: "魔术师"
-  - url: "https://inkem-1306784622.cos.ap-shanghai.myqcloud.com/blog/pic/gallary/the_high_priestess.jpg"
-    alt: "女祭司"
-    description: "女祭司"
+  - url: '../../assets/gallery/aitarot/the_fool.jpg'
+    alt: '愚人'
+    description: '愚人'
+  - url: '../../assets/gallery/aitarot/the_magician.jpg'
+    alt: '魔术师'
+    description: '魔术师'
+  - url: '../../assets/gallery/aitarot/the_high_priestess.jpg'
+    alt: '女祭司'
+    description: '女祭司'
 draft: false
 ---
 

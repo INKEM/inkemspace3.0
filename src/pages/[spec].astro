@@ -4,8 +4,7 @@ import type { CollectionEntry } from 'astro:content'
 import { getCollection } from 'astro:content'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import PageLayout from '@/layouts/PageLayout.astro'
-import Highlight from '@/components/Highlight.astro'
-import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
+import FolioHeading from '@/components/FolioHeading.astro'
 import FriendList from '@/components/FriendList.astro'
 import { Comments } from '@/components/comment'
 import { author, hero, site } from '@/config.json'
@@ -28,8 +27,6 @@ interface Props {
 const { md } = Astro.props
 
 const { Content, remarkPluginFrontmatter } = await md.render()
-
-const isMdContentEmpty = md.body.trim().length === 0
 ---
 
 {
@@ -39,20 +36,18 @@ const isMdContentEmpty = md.body.trim().length === 0
       title={md.data.title}
       description={md.data.description}
     >
-      <div class="max-w-[800px] mx-auto px-4 py-16 space-y-8" data-pagefind-body>
-        <header class="space-y-4">
-          <h1 class="text-4xl font-bold">
-            <Highlight>{md.data.title}</Highlight>
-          </h1>
-          <p>{md.data.description}</p>
-        </header>
-        <FriendList />
-        {!isMdContentEmpty && (
-          <MarkdownWrapper>
-            <Content />
-          </MarkdownWrapper>
+      <div class="folio-view friends-page" data-pagefind-body>
+        <FolioHeading title={md.data.title} english="Friends">
+          {md.data.description}
+        </FolioHeading>
+        <FriendList>
+          <Content />
+        </FriendList>
+        {md.data.comments && (
+          <div class="folio-comments" data-pagefind-ignore>
+            <Comments />
+          </div>
         )}
-        {md.data.comments && <Comments />}
       </div>
     </PageLayout>
   ) : (

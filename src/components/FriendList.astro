@@ -1,31 +1,92 @@
 ---
 import { getCollection } from 'astro:content'
-
+import { Image } from 'astro:assets'
+import Arrow from '@/components/Arrow.astro'
+import Plus from '@/components/Plus.astro'
 const friends = await getCollection('friends')
 ---
 
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-8">
+<ul class="companions">
   {
-    friends.map((friend) => (
-      <li>
-        <a href={friend.data.link} target="_blank" rel="noopener noreferrer external">
-          <div class="p-4 flex gap-2 bg-accent/10 rounded-lg group">
-            <img
-              class="shrink-0 size-16 object-contain rounded-full"
-              src={friend.data.avatar}
-              alt={`Friend avatar: ${friend.data.title}`}
-              loading="lazy"
-            />
-            <div class="min-w-0 grow">
-              <div class="truncate font-bold text-xl group-hover:text-accent">
-                {friend.data.title}
-              </div>
-              <div class="text-sm line-clamp-2">{friend.data.description}</div>
+    friends.map(({ data: { title, link, description, avatar } }) => {
+      const alias = title.match(/（[^（）]+）$/)?.[0]
+      return (
+        <li>
+          <a href={link} target="_blank" rel="noopener noreferrer external">
+            <div class="face">
+              {typeof avatar === 'string' ? (
+                <img src={avatar} width="128" height="128" alt="" />
+              ) : (
+                <Image
+                  src={avatar}
+                  width={256}
+                  height={256}
+                  quality={88}
+                  format="webp"
+                  loading="eager"
+                  alt=""
+                />
+              )}
             </div>
-            <i class="shrink-0 iconfont icon-external-link group-hover:text-accent" />
-          </div>
-        </a>
-      </li>
-    ))
+            <h2 aria-label={title}>
+              {alias ? title.slice(0, -alias.length) : title}
+              {alias && <span class="site-alias">{alias}</span>}
+              <svg
+                class="external"
+                width="17"
+                height="17"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path d="M3 15L15 3M4 3h11v11" />
+              </svg>
+            </h2>
+            <p>{description}</p>
+          </a>
+        </li>
+      )
+    })
   }
 </ul>
+{
+  Astro.slots.has('default') && (
+    <details class="application">
+      <summary>
+        申请友链
+        <Plus />
+      </summary>
+      <div class="apply-body">
+        <slot />
+        <button type="button" class="copy-form" data-pagefind-ignore>
+          复制申请格式
+          <Arrow />
+        </button>
+        <span role="status" />
+      </div>
+    </details>
+  )
+}
+<script>
+  const apply = document.querySelector('.apply-body')
+  const sample = apply?.querySelector<HTMLElement>('.apply-example')
+  const status = apply?.querySelector('[role=status]')
+  if (sample && status) {
+    apply?.querySelector('.copy-form')?.addEventListener('click', async () => {
+      const fields = sample.innerText.replace(/：.*/g, '：')
+      try {
+        await navigator.clipboard.writeText(fields)
+        status.textContent = '已复制'
+      } catch {
+        const selection = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(sample)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+        status.textContent = '已选中示例，请手动复制'
+      }
+    })
+  }
+</script>

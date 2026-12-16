@@ -165,8 +165,8 @@ export async function getSortedGallery() {
 }
 
 // 获取分页相册（用于相册首页分页）
-export async function getSortedGalleryPaginated(page: number, perPage: number) {
-  const allGallery = await getSortedGallery()
+export async function getSortedGalleryPaginated(page: number, perPage: number, album?: string) {
+  const allGallery = album ? await getGalleryByAlbum(album) : await getSortedGallery()
   const totalPages = Math.ceil(allGallery.length / perPage)
   const startIdx = (page - 1) * perPage
   const endIdx = startIdx + perPage
@@ -176,6 +176,8 @@ export async function getSortedGalleryPaginated(page: number, perPage: number) {
     totalPages,
     currentPage: page,
     total: allGallery.length,
+    images: allGallery.reduce((n, g) => n + g.data.images.length, 0),
+    videos: allGallery.reduce((n, g) => n + g.data.videos.length, 0),
   }
 }
 
@@ -183,26 +185,6 @@ export async function getSortedGalleryPaginated(page: number, perPage: number) {
 export async function getGalleryEntry(slug: string) {
   const allGallery = await getAllGallery()
   return allGallery.find((entry) => entry.slug === slug)
-}
-
-// 按相册分页获取图片
-export async function getSortedGalleryByAlbumPaginated(
-  albumSlug: string,
-  page: number,
-  perPage: number,
-) {
-  const allGallery = await getSortedGallery()
-  const filtered = allGallery.filter((entry) => slugify(entry.data.album) === slugify(albumSlug))
-  const totalPages = Math.ceil(filtered.length / perPage)
-  const startIdx = (page - 1) * perPage
-  const endIdx = startIdx + perPage
-
-  return {
-    data: filtered.slice(startIdx, endIdx),
-    totalPages,
-    currentPage: page,
-    total: filtered.length,
-  }
 }
 
 // 获取所有相册分类（album）

@@ -1,4 +1,5 @@
 title: Nian's Blog
 description: 一念起，万水千山
 link: 'https://alannian.top'
-avatar: 'https://alannian.top/assets/avatar.jpg'
+# https://alannian.top/assets/avatar.jpg
+avatar: ../../assets/friends/nian.png

@@ -12,7 +12,16 @@ import Arrow from '@/components/Arrow.astro'
     </a>
     <nav aria-label="站点链接">
       <a href="/archives">知识归档</a>
-      {footer.links.map(({ name, link }) => <a href={link}>{name}</a>)}
+      {
+        footer.links.map(({ name, link }) => (
+          <a
+            href={link}
+            aria-current={Astro.url.pathname.replace(/\/$/, '') === link ? 'page' : undefined}
+          >
+            {name}
+          </a>
+        ))
+      }
       <a href="/rss.xml">RSS</a>
       <a href="#top" class="up">回到顶部 <Arrow /></a>
     </nav>

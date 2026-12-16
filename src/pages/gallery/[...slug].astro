@@ -2,33 +2,32 @@
 import type { GetStaticPaths } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
-import GalleryGrid from '@/components/gallery/GalleryGrid'
-import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
+import GalleryGrid from '@/components/gallery/GalleryGrid.astro'
+import GalleryMeta from '@/components/gallery/GalleryMeta.astro'
+import Arrow from '@/components/Arrow.astro'
 import { Comments } from '@/components/comment'
 import { getSortedGallery, slugify } from '@/utils/content'
+import '@/styles/folio.css'
 
 export const getStaticPaths = (async () => {
-  const allGallery = await getSortedGallery()
-
-  return allGallery.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }))
+  const galleries = await getSortedGallery()
+  return galleries.map((entry, index) => {
+    const next = galleries[(index + 1) % galleries.length]
+    return {
+      params: { slug: entry.slug },
+      props: { entry, next: next === entry ? null : { slug: next.slug, title: next.data.title } },
+    }
+  })
 }) satisfies GetStaticPaths
 
 interface Props {
   entry: CollectionEntry<'gallery'>
+  next: { slug: string; title: string } | null
 }
 
-const { entry } = Astro.props
+const { entry, next } = Astro.props
 const { Content, remarkPluginFrontmatter } = await entry.render()
-const { title, album, images, videos, date, comments } = entry.data
-
-const formattedDate = new Date(date).toLocaleDateString('zh-CN', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-})
+const { title, album, subtitle, comments, presentation } = entry.data
 ---
 
 <MarkdownLayout
@@ -39,45 +38,44 @@ const formattedDate = new Date(date).toLocaleDateString('zh-CN', {
   mdDescription={album}
   mdSlug={`/gallery/${entry.slug}`}
 >
-  <div class="max-w-[1000px] mx-auto px-4 md:px-8 py-16">
-    <header class="mb-8">
-      <a href="/gallery" class="inline-flex items-center text-accent hover:underline mb-4">
-        ← 返回画廊
-      </a>
-      <h1 class="text-4xl font-bold text-primary mb-2">{title}</h1>
-      <p class="text-gray-600 dark:text-gray-400">
-        <a href={`/gallery/albums/${slugify(album)}`} class="hover:text-accent">
-          {album}
-        </a>
-        <span class="mx-2">·</span>
-        <span>{images.length} 张图片{videos.length > 0 && ` · ${videos.length} 个视频`}</span>
-        <span class="mx-2">·</span>
-        <time>{formattedDate}</time>
-      </p>
-    </header>
-
-    {
-      entry.body.trim().length > 0 && (
-        <div class="mb-12">
-          <MarkdownWrapper>
-            <div class="prose dark:prose-invert max-w-full">
-              <Content />
-            </div>
-          </MarkdownWrapper>
-        </div>
-      )
-    }
-
-    {
-      (images.length > 0 || videos.length > 0) && (
-        <div class="mb-12">
-          <GalleryGrid client:load images={images} videos={videos} title="" />
-        </div>
-      )
-    }
-
-    <div class="pt-8 border-t border-primary">
-      {comments !== false && <Comments />}
+  <div class="folio-view">
+    <div
+      class:list={[
+        'folio-detail',
+        presentation === 'sequence' && 'sequence',
+        presentation === 'triptych' && 'triptych',
+      ]}
+    >
+      <nav class="upper" aria-label="画集导航">
+        <a href="/gallery/"><Arrow />画廊</a>
+        <span><GalleryMeta data={entry.data} /></span>
+      </nav>
+      <header class="album-title">
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
+        {entry.body.trim() && <Content />}
+      </header>
+      <GalleryGrid data={entry.data} />
+      <nav class="folio-end" aria-label="继续看画">
+        <a href="/gallery/"><Arrow />全部画集</a>
+        <a class="album-filter" href={`/gallery/albums/${slugify(album)}/`}>{album}</a>
+        {
+          next && (
+            <a rel="next" href={`/gallery/${next.slug}`}>
+              <small>下一组</small>
+              {next.title}
+              <Arrow />
+            </a>
+          )
+        }
+      </nav>
     </div>
+    {
+      comments && (
+        <div class="folio-comments" data-pagefind-ignore>
+          <Comments />
+        </div>
+      )
+    }
   </div>
 </MarkdownLayout>

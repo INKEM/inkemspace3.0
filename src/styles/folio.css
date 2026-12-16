@@ -1,0 +1,767 @@
+.folio-view {
+  width: min(1100px, 77vw);
+  margin: clamp(50px, 7vh, 78px) auto 102px;
+  --muted: var(--sub);
+  --numbers: 'Bodoni Moda', Georgia, serif;
+  --print: clamp(318px, min(32vw, 46vh), 470px);
+}
+.folio-view h1 {
+  font-size: 41px;
+  letter-spacing: 0.045em;
+}
+.folio-title,
+.folio-title h1,
+.upper,
+.folio-end,
+.upper a,
+.folio-end a,
+.album-link h2,
+.plate figcaption,
+.application summary,
+.companions h2 {
+  display: flex;
+  align-items: center;
+}
+.folio-title,
+.upper,
+.folio-end,
+.plate figcaption,
+.application summary {
+  justify-content: space-between;
+}
+.folio-title {
+  align-items: baseline;
+  margin-bottom: clamp(34px, 5.2vh, 64px);
+}
+.folio-title h1 {
+  align-items: baseline;
+  gap: 20px;
+}
+.folio-title i {
+  font: italic 22px/1.4 var(--numbers);
+  color: var(--red);
+  letter-spacing: 0.01em;
+}
+.folio-title p,
+.album-link figcaption p,
+.plate figcaption span + span,
+.upper,
+.folio-end small,
+.album-link h2 small {
+  font: 400 15px/1.7 var(--sans);
+  letter-spacing: 0.045em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.folio-view .sep {
+  margin: 0 0.65em;
+}
+.album-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+  row-gap: clamp(70px, 7.6vw, 110px);
+  align-items: end;
+}
+.album-link {
+  display: block;
+  justify-self: center;
+  max-width: 100%;
+}
+.album-link figure,
+.plate {
+  margin: 0;
+}
+.art-mount {
+  height: var(--print);
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art-mount img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.album-link figcaption {
+  margin-top: 24px;
+  text-align: center;
+}
+.album-link h2 {
+  font-size: clamp(22px, 1.85vw, 27px);
+  line-height: 1.55;
+  letter-spacing: 0.045em;
+  justify-content: center;
+  gap: 16px;
+}
+.album-link .arrow,
+.folio-end .arrow,
+.upper .arrow,
+.copy-form .arrow {
+  color: var(--red);
+  transition: transform 0.22s ease;
+}
+.album-link figcaption p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.album-link:is(:hover, :focus-visible),
+.upper a:is(:hover, :focus-visible),
+.folio-end a:is(:hover, :focus-visible),
+.application summary:is(:hover, :focus-visible),
+.companions a:is(:hover, :focus-visible),
+.apply-body a,
+.copy-form {
+  color: var(--red);
+}
+.album-link:is(:hover, :focus-visible) .arrow,
+.folio-end a:last-child:hover .arrow,
+.copy-form:hover .arrow {
+  transform: translateX(6px);
+}
+.album-sequence {
+  grid-column: 1/-1;
+  width: min(82%, 875px);
+}
+.album-sequence .art-mount {
+  height: auto;
+}
+.album-sequence img {
+  width: 100%;
+  height: auto;
+}
+.album-compact .art-mount {
+  height: min(24vw, 348px);
+}
+
+.folio-detail .upper {
+  margin-top: -22px;
+}
+.upper a,
+.folio-end a {
+  gap: 14px;
+  min-height: 44px;
+}
+.upper .arrow,
+.folio-end a:first-child .arrow,
+.v-prev .arrow {
+  transform: rotate(180deg);
+}
+.upper a:hover .arrow,
+.folio-end a:first-child:hover .arrow {
+  transform: translateX(-5px) rotate(180deg);
+}
+.upper .arrow {
+  color: currentColor;
+  width: 19px;
+}
+.album-title {
+  text-align: center;
+  margin: 32px 0 52px;
+}
+.album-title p {
+  margin: 13px auto 0;
+  color: var(--sub);
+  font-size: 16px;
+  letter-spacing: 0.07em;
+}
+.artworks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 70px clamp(46px, 6.8vw, 106px);
+  align-items: center;
+  margin: auto;
+  max-width: 990px;
+}
+.plate {
+  position: relative;
+}
+.zoom {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  width: fit-content;
+  margin: auto;
+  max-width: 100%;
+}
+.zoom img {
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  max-height: 75vh;
+  max-width: 100%;
+  display: block;
+}
+.zoom-plus {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  color: var(--ink);
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.zoom:is(:hover, :focus-visible) .zoom-plus {
+  opacity: 1;
+}
+.plate figcaption {
+  margin: 17px auto 0;
+  gap: 8px 22px;
+  align-items: baseline;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  flex-wrap: wrap;
+}
+.plate figcaption span + span {
+  font-size: 14px;
+}
+.plate:has(.zoom:hover) figcaption {
+  color: var(--red);
+}
+.plate {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+}
+.folio-end {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  margin: 92px 0 -28px;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.folio-end small {
+  font-size: 14px;
+}
+.sequence .artworks {
+  grid-template-columns: 1fr;
+  gap: clamp(54px, 8vh, 96px);
+  width: min(78%, 800px);
+}
+.sequence .plate,
+.sequence .zoom,
+.sequence .zoom img {
+  width: 100%;
+  max-height: none;
+}
+.frame-number {
+  position: absolute;
+  right: calc(100% + 36px);
+  top: -8px;
+  font: 400 clamp(45px, 4.5vw, 66px)/1 var(--numbers);
+  color: var(--issue-list);
+  letter-spacing: -0.035em;
+}
+.triptych .artworks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  max-width: none;
+}
+.triptych figcaption {
+  justify-content: center;
+}
+.friends-page .folio-title {
+  margin-bottom: clamp(62px, 9vh, 110px);
+}
+.friends-page .folio-title p {
+  font: 400 17px/1.9 var(--serif);
+}
+.companions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 38px;
+}
+.companions a {
+  display: block;
+  text-align: center;
+  height: 100%;
+}
+.face {
+  position: relative;
+  margin: auto;
+  width: 140px;
+  max-width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+.face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+}
+.companions h2 {
+  justify-content: center;
+  gap: 9px;
+  margin: 27px auto 12px;
+  line-height: 1.45;
+  font-size: clamp(19px, 1.6vw, 23px);
+  letter-spacing: 0.025em;
+}
+.companions p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  text-wrap: pretty;
+  max-width: 15em;
+  margin: auto;
+}
+.external {
+  flex: none;
+  color: var(--red);
+  transition: transform 0.25s ease;
+}
+.companions a:is(:hover, :focus-visible) .face {
+  border-color: var(--ruby);
+}
+.companions a:is(:hover, :focus-visible) .external,
+.apply-body a:hover::after {
+  transform: translate(3px, -3px);
+}
+.companions .site-alias {
+  font-size: 0.72em;
+  letter-spacing: 0;
+  margin: 0 -9px;
+}
+.application {
+  margin: clamp(70px, 11vh, 130px) 0 -32px;
+  border-top: 1px solid var(--rule);
+}
+.application summary {
+  list-style: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 21px;
+  padding: 28px 0 12px;
+  letter-spacing: 0.07em;
+}
+.application summary::-webkit-details-marker {
+  display: none;
+}
+.application summary svg {
+  color: var(--red);
+  transition: transform 0.25s;
+}
+.application[open] summary svg {
+  transform: rotate(45deg);
+}
+.apply-body {
+  padding: 22px 0;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.apply-example {
+  margin: 26px 0;
+  font-size: 16px;
+  color: var(--sub);
+}
+.copy-form {
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.apply-body [role='status'] {
+  font-size: 14px;
+  color: var(--sub);
+  margin: 0 0 0 20px;
+}
+.foot nav a[aria-current] {
+  color: var(--red);
+}
+body:has(.viewer[open]) {
+  overflow: hidden;
+}
+.viewer[open] {
+  padding: 0;
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  display: grid;
+  grid-template-rows: 68px minmax(0, 1fr) 80px;
+  background: #101010;
+  color: #fcfaf5;
+}
+.viewer::backdrop {
+  background: #101010;
+}
+.v-controls,
+.v-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 0 clamp(12px, 4vw, 68px);
+}
+.v-position {
+  font: 18px/1.4 var(--numbers);
+  letter-spacing: 0.1em;
+  padding-left: 10px;
+}
+.v-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  grid-template-rows: 100%;
+  padding: 0 3vw;
+  touch-action: pan-y pinch-zoom;
+}
+.v-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+  object-fit: contain;
+  min-height: 0;
+}
+.v-caption span {
+  font-size: 17px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.viewer button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  color: inherit;
+}
+.v-close svg {
+  transform: rotate(45deg);
+  width: 31px;
+  height: 31px;
+}
+.viewer button:hover {
+  color: #ff5353;
+}
+.viewer .arrow {
+  width: 30px;
+  stroke-width: 1.2;
+}
+@media (max-width: 1130px) {
+  .folio-view {
+    width: calc(100% - 100px);
+  }
+  .companions {
+    gap: 26px;
+  }
+  .companions p {
+    font-size: 15px;
+  }
+  .face {
+    width: 130px;
+  }
+  .frame-number {
+    right: calc(100% + 24px);
+  }
+  .album-compact .art-mount {
+    height: 27vw;
+  }
+}
+@media (max-width: 930px) {
+  .companions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 52px 40px;
+  }
+  .folio-view {
+    width: calc(100% - 72px);
+  }
+  .folio-view h1 {
+    font-size: 36px;
+  }
+  .folio-title i {
+    font-size: 20px;
+  }
+  .sequence .artworks {
+    width: 80%;
+  }
+  .frame-number {
+    right: calc(100% + 15px);
+    font-size: 40px;
+  }
+  .friends-page .folio-title {
+    margin-bottom: 46px;
+  }
+  .artworks {
+    gap: 55px 42px;
+  }
+  .album-link h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 690px) {
+  .folio-view {
+    width: calc(100% - 44px);
+    margin: 39px auto 76px;
+    --print: auto;
+  }
+  .folio-title {
+    margin-bottom: 36px;
+  }
+  .folio-view h1 {
+    font-size: 32px;
+  }
+  .folio-title h1 {
+    gap: 12px;
+  }
+  .folio-title i {
+    font-size: 17px;
+  }
+  .folio-title p,
+  .upper {
+    font-size: 13px;
+  }
+  .folio-title .sep {
+    margin: 0 0.3em;
+  }
+  .album-list,
+  .artworks,
+  .triptych .artworks {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .album-link {
+    width: 100%;
+  }
+  .art-mount,
+  .album-compact .art-mount {
+    height: auto;
+  }
+  .art-mount img {
+    max-height: 58vh;
+    max-width: 94%;
+    height: auto;
+  }
+  .album-sequence img {
+    max-width: 100%;
+  }
+  .album-link figcaption {
+    margin-top: 17px;
+  }
+  .album-link figcaption p {
+    margin-top: 4px;
+  }
+  .album-link h2 {
+    gap: 12px;
+    font-size: 21px;
+  }
+  .album-link h2 small {
+    font-size: 13px;
+  }
+  .album-link .arrow,
+  .upper .arrow,
+  .folio-end .arrow {
+    width: 18px;
+  }
+  .upper a,
+  .folio-end a {
+    gap: 9px;
+  }
+  .folio-detail .upper {
+    margin-top: -22px;
+  }
+  .album-title {
+    margin: 25px auto 38px;
+  }
+  .album-title p {
+    font-size: 15px;
+  }
+  .sequence .artworks {
+    width: 100%;
+    gap: 44px;
+  }
+  .sequence .plate {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .frame-number {
+    position: static;
+    font-size: 34px;
+    color: var(--sub);
+  }
+  .plate figcaption {
+    font-size: 17px;
+    margin-top: 12px;
+    gap: 2px 10px;
+  }
+  .plate figcaption span + span {
+    font-size: 13px;
+  }
+  .folio-end {
+    font-size: 15px;
+    gap: 18px;
+    margin-top: 55px;
+    padding-top: 19px;
+  }
+  .folio-end a:first-child {
+    white-space: nowrap;
+  }
+  .folio-end small {
+    display: none;
+  }
+  .folio-end a:last-child {
+    text-align: right;
+  }
+  .friends-page .folio-title {
+    display: block;
+    margin-bottom: 38px;
+  }
+  .friends-page .folio-title p {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .companions {
+    gap: 44px 24px;
+  }
+  .companions p {
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: 0.015em;
+  }
+  .companions h2 {
+    font-size: 18px;
+    gap: 6px;
+    margin: 17px auto 8px;
+  }
+  .companions .site-alias {
+    display: none;
+  }
+  .companions .external {
+    width: 14px;
+  }
+  .face {
+    width: clamp(95px, 28vw, 128px);
+    padding: 5px;
+  }
+  .application {
+    margin-top: 58px;
+  }
+  .application summary {
+    padding: 19px 0;
+    font-size: 18px;
+  }
+  .apply-body {
+    font-size: 16px;
+    padding: 6px 0;
+  }
+  .apply-example {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .viewer[open] {
+    grid-template-rows: 62px minmax(0, 1fr) minmax(82px, auto);
+  }
+  .v-stage {
+    padding: 0;
+  }
+  .v-caption {
+    padding: 8px 6px;
+    gap: 5px;
+  }
+  .v-caption span {
+    font-size: 15px;
+  }
+  .viewer .arrow {
+    width: 24px;
+  }
+}
+@media (max-width: 365px) {
+  .folio-view {
+    width: calc(100% - 36px);
+  }
+  .folio-title h1 {
+    gap: 8px;
+  }
+  .folio-view h1 {
+    font-size: 28px;
+  }
+  .folio-title i {
+    font-size: 16px;
+  }
+  .companions {
+    gap: 36px 17px;
+  }
+  .companions h2 {
+    font-size: 16px;
+  }
+  .album-link h2 {
+    gap: 8px;
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-view * {
+    transition: none !important;
+  }
+}
+@media (max-width: 1239px) {
+  .companions .site-alias {
+    display: none;
+  }
+}
+@media (min-width: 691px) and (max-width: 930px) {
+  .companions .site-alias {
+    display: inline;
+  }
+}
+@media (max-width: 365px) {
+  body:has(.folio-view) .mast .slogan {
+    font-size: 11px;
+    letter-spacing: 0.11em;
+  }
+}
+.folio-end .album-filter {
+  color: var(--sub);
+  font-size: 15px;
+}
+.folio-comments {
+  max-width: 800px;
+  margin: 100px auto 0;
+}
+.viewer button:disabled {
+  visibility: hidden;
+}
+.apply-body a[href^='mailto:']::after {
+  display: inline-block;
+  content: '';
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-start: 0.3em;
+  background: currentColor;
+  transition: transform 0.25s ease;
+  clip-path: polygon(0 10%, 100% 10%, 100% 100%, 89% 100%, 89% 28%, 8% 100%, 0 92%, 80% 21%, 0 21%);
+}
+@media (max-width: 690px) {
+  .folio-comments {
+    margin-top: 80px;
+  }
+  .folio-end {
+    flex-wrap: wrap;
+  }
+  .folio-end .album-filter {
+    font-size: 13px;
+  }
+  .album-title p {
+    line-height: 1.85;
+  }
+}

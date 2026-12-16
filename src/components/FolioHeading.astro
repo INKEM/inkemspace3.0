@@ -1,0 +1,13 @@
+---
+import '@/styles/folio.css'
+interface Props {
+  title: string
+  english: string
+}
+const { title, english } = Astro.props
+---
+
+<header class="folio-title">
+  <h1 data-pagefind-meta="title">{title}<i lang="en" data-pagefind-ignore>{english}</i></h1>
+  <p><slot /></p>
+</header>
