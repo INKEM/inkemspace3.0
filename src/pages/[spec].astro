@@ -7,7 +7,6 @@ import PageLayout from '@/layouts/PageLayout.astro'
 import Highlight from '@/components/Highlight.astro'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
 import FriendList from '@/components/FriendList.astro'
-import ProjectList from '@/components/ProjectList.astro'
 import { Comments } from '@/components/comment'
 import { author, hero, site } from '@/config.json'
 
@@ -30,12 +29,11 @@ const { md } = Astro.props
 
 const { Content, remarkPluginFrontmatter } = await md.render()
 
-const isPageLayout = ['friends', 'projects'].includes(md.slug)
 const isMdContentEmpty = md.body.trim().length === 0
 ---
 
 {
-  isPageLayout ? (
+  md.slug === 'friends' ? (
     <PageLayout
       features={remarkPluginFrontmatter.features}
       title={md.data.title}
@@ -48,8 +46,7 @@ const isMdContentEmpty = md.body.trim().length === 0
           </h1>
           <p>{md.data.description}</p>
         </header>
-        {md.slug === 'friends' && <FriendList />}
-        {md.slug === 'projects' && <ProjectList />}
+        <FriendList />
         {!isMdContentEmpty && (
           <MarkdownWrapper>
             <Content />
@@ -89,7 +86,7 @@ const isMdContentEmpty = md.body.trim().length === 0
                   <a href={s.url}>{s.name}</a>
                 ))}
               <a href="/gallery">画廊</a>
-              <a href="/projects">项目</a>
+              <a href="/friends">友链</a>
             </nav>
           </div>
           {md.data.comments && (
