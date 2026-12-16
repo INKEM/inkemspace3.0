@@ -453,7 +453,7 @@ button {
   .foot,
   .next,
   .article-tags,
-  .giscus {
+  #comments {
     display: none;
   }
   :root {

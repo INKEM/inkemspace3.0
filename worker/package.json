@@ -1,0 +1,14 @@
+{
+  "name": "inkem-comments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "miniflare": "^4.20260730.0",
+    "sirv": "^3.0.2",
+    "wrangler": "^4.174.0"
+  }
+}

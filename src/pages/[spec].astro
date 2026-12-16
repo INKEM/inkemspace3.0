@@ -48,7 +48,7 @@ const profiles = hero.socials.filter((social) => social !== email)
         </FriendList>
         {md.data.comments && (
           <div class="folio-comments" data-pagefind-ignore>
-            <Comments />
+            <Comments thread={`page:${md.slug}`} title={md.data.title} />
           </div>
         )}
       </div>
@@ -113,7 +113,7 @@ const profiles = hero.socials.filter((social) => social !== email)
           </div>
           {md.data.comments && (
             <div data-pagefind-ignore class="mt-16">
-              <Comments />
+              <Comments thread={`page:${md.slug}`} title={md.data.title} />
             </div>
           )}
         </div>

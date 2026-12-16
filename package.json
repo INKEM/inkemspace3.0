@@ -14,7 +14,11 @@
     "new-gallery": "node scripts/new-gallery.js",
     "new-note": "node scripts/new-note.js",
     "new-post": "node scripts/new-post.js",
-    "new-project": "node scripts/new-project.js"
+    "new-project": "node scripts/new-project.js",
+    "comments:build": "PUBLIC_LOCAL_COMMENTS=1 astro build --outDir .comments/site && pagefind --site .comments/site",
+    "comments:serve": "node worker/local.js",
+    "comments:preview": "pnpm comments:build && pnpm comments:serve",
+    "comments:test": "node --test worker/test/*.test.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.5.10",
@@ -30,7 +34,6 @@
     "@types/react": "^18.2.78",
     "@types/react-dom": "^18.2.25",
     "@vercel/analytics": "^2.0.1",
-    "@waline/client": "^3.1.3",
     "astro": "^4.16.19",
     "chroma-js": "^2.4.2",
     "clsx": "^2.1.0",

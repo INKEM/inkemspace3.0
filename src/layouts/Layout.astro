@@ -31,11 +31,11 @@ const { title, author, description, image, features } = Astro.props
     <CommonHead byline={author} title={title} description={description} image={image} />
     {features?.katex && <link rel="stylesheet" href={mathStyles} />}
     {features?.shiki && <style is:inline set:html={codeStyles} />}
-    <WebAnalytics />
+    {import.meta.env.PUBLIC_LOCAL_COMMENTS !== '1' && <WebAnalytics />}
     <ThemeLoader />
     <AccentColorInjector />
     <PrintVersion />
-    <Analytics />
+    {import.meta.env.PUBLIC_LOCAL_COMMENTS !== '1' && <Analytics />}
   </head>
   <body id="top">
     <Masthead />

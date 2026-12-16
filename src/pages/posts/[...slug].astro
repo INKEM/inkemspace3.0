@@ -111,7 +111,14 @@ const lastMod = current.data.lastMod || current.data.date
             client:visible
           />
           <PostNav prev={prev} next={next} />
-          {current.data.comments && <Comments />}
+          {
+            current.data.comments && (
+              <Comments
+                thread={`archive:${current.data.commentId ?? current.slug}`}
+                title={current.data.title}
+              />
+            )
+          }
         </section>
       </div>
     </div>

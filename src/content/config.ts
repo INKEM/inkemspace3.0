@@ -6,6 +6,7 @@ const postsCollection = defineCollection({
     title: z.string(),
     date: z.date(),
     lastMod: z.date().optional(),
+    commentId: z.string().min(1).optional(),
     summary: z.string().optional(),
     cover: z.string().optional(),
     category: z.string().optional(),

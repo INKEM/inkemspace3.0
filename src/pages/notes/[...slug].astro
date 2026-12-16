@@ -5,7 +5,7 @@ import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import ReadingToc from '@/components/notes/ReadingToc.astro'
 import Arrow from '@/components/Arrow.astro'
 import Emblem from '@/components/notes/Emblem.astro'
-import { getLegacyEssayPath, getNoteExcerpt, getSortedNotes, slugify } from '@/utils/content'
+import { getNoteExcerpt, getSortedNotes, slugify } from '@/utils/content'
 import { nextWork, series, workTitle, workDate, workNumber } from '@/utils/works'
 import { formatWords, readingMinutes } from '@/utils/workStats'
 import { Comments } from '@/components/comment'
@@ -103,7 +103,7 @@ const chapters = triptych
           )
         }
       </nav>
-      {comments && <Comments legacyPath={getLegacyEssayPath(note.slug)} />}
+      {comments && <Comments thread={`work:${workNumber(note)}`} title={title} />}
     </div>
   </article>
 </MarkdownLayout>

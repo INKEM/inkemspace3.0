@@ -73,7 +73,7 @@ const { title, album, subtitle, comments, presentation } = entry.data
     {
       comments && (
         <div class="folio-comments" data-pagefind-ignore>
-          <Comments />
+          <Comments thread={`gallery:${entry.slug}`} title={title} />
         </div>
       )
     }

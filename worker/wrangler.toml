@@ -1,0 +1,25 @@
+name = "inkem-comments"
+main = "src/production.js"
+compatibility_date = "2026-03-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "comments.inkem.space", custom_domain = true }]
+
+[vars]
+BLOG = "https://www.inkem.space"
+SERVICE = "https://comments.inkem.space"
+ADMIN_EMAIL = "inkemspace@foxmail.com"
+FROM = "一杯为品 <reply@notify.inkem.space>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inkem-comments"
+database_id = "d74b9b7f-9e0b-47f8-af7f-3570ddfdc940"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1732602"
+simple = { limit = 10, period = 60 }
+
+[triggers]
+crons = ["*/15 * * * *"]

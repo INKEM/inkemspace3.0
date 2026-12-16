@@ -1,0 +1,17 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import { Admin, Unsubscribe } from '@/components/comment/Admin'
+
+export function getStaticPaths() {
+  return import.meta.env.PUBLIC_LOCAL_COMMENTS === '1'
+    ? ['admin', 'unsubscribe'].map((view) => ({ params: { view } }))
+    : []
+}
+const admin = Astro.params.view === 'admin'
+---
+
+<PageLayout title={admin ? '留言管理' : '取消回复提醒'}>
+  <div data-pagefind-ignore>
+    {admin ? <Admin client:load /> : <Unsubscribe client:load />}
+  </div>
+</PageLayout>

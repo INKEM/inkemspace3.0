@@ -28,3 +28,6 @@ IK.md
 
 # local writing-dna distillation (generated, keep out of the repo)
 /draft/
+
+# Local comment preview, persistent D1 data and simulated mail
+/.comments/

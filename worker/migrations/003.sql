@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS login_challenges (
+  id TEXT PRIMARY KEY,
+  proof TEXT NOT NULL,
+  issued INTEGER NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  used INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  digest TEXT PRIMARY KEY,
+  expires INTEGER NOT NULL
+);

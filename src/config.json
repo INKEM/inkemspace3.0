@@ -126,9 +126,6 @@
       }
     ]
   },
-  "waline": {
-    "serverURL": "https://waline.inkem.space"
-  },
   "sponsor": {
     "wechat": "https://inkem-1306784622.cos.accelerate.myqcloud.com/blog/pic/%E5%85%AC%E5%91%8A.png"
   },
