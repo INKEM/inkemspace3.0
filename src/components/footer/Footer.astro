@@ -1,4 +1,5 @@
 ---
+import SiteStats from '@/components/stats/SiteStats.astro'
 import { ThemeSwitch } from './ThemeSwitch'
 import { author, footer } from '@/config.json'
 import Arrow from '@/components/Arrow.astro'
@@ -32,6 +33,7 @@ import Arrow from '@/components/Arrow.astro'
         href="/sitemap-index.xml">站点地图</a
       ></span
     >
+    <SiteStats />
     <ThemeSwitch client:only="react" />
   </div>
 </footer>

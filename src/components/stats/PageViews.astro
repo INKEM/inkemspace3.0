@@ -1,0 +1,16 @@
+<span class="page-views" data-pagefind-ignore hidden>
+  <span data-page-views></span> 次浏览
+</span>
+<style>
+  .page-views {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .page-views[hidden] {
+    display: none;
+  }
+  :global(.by) .page-views::before {
+    content: '·';
+    margin-right: 9px;
+  }
+</style>

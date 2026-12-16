@@ -272,7 +272,9 @@
   gap: 9px;
   align-items: baseline;
 }
-.reading-size {
+.by .reading-size {
+  flex-wrap: wrap;
+  row-gap: 2px;
   white-space: nowrap;
   letter-spacing: 0.025em;
 }

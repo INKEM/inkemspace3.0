@@ -1,4 +1,5 @@
 ---
+import PageViews from '@/components/stats/PageViews.astro'
 import type { GetStaticPaths } from 'astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import ReadingToc from '@/components/notes/ReadingToc.astro'
@@ -62,7 +63,7 @@ const chapters = triptych
             <time datetime={date.toISOString()}>{workDate(date)}</time>
           </span>
           <span class="reading-size"
-            >{formatWords(words)}<span>·</span>约 {readingMinutes(words)} 分钟</span
+            >{formatWords(words)}<span>·</span>约 {readingMinutes(words)} 分钟<PageViews /></span
           >
         </div>
       </div>

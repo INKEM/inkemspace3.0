@@ -138,7 +138,7 @@
       "measurementId": ""
     },
     "umami": {
-      "serverUrl": "https://api.umami.is",
+      "serverUrl": "https://cloud.umami.is",
       "websiteId": "2336e06b-0952-4662-94be-7a28de5e7b4e"
     },
     "microsoftClarity": {

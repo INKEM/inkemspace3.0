@@ -1,4 +1,5 @@
 ---
+import PageViews from '@/components/stats/PageViews.astro'
 import { RelativeDate } from './RelativeDate'
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
   words: number
   readingMinutes: number
   class?: string
+  showViews?: boolean
 }
 
 const { date, lastMod, words, readingMinutes, class: className } = Astro.props
@@ -26,4 +28,5 @@ const { date, lastMod, words, readingMinutes, class: className } = Astro.props
     <i class="iconfont icon-timer"></i>
     <span>{Math.ceil(readingMinutes)} 分钟</span>
   </div>
+  {Astro.props.showViews && <PageViews />}
 </div>

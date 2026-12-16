@@ -1,0 +1,49 @@
+---
+import { analytics } from '@/config.json'
+const enabled =
+  analytics.enable && !import.meta.env.DEV && import.meta.env.PUBLIC_LOCAL_COMMENTS !== '1'
+---
+
+{
+  enabled && (
+    <span
+      class="site-stats"
+      data-site-stats
+      hidden
+      title="按浏览器去重，清除浏览器数据后会重新计算"
+    >
+      <span>
+        <span data-visitors /> 位访客
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>
+        <span data-views /> 次浏览
+      </span>
+    </span>
+  )
+}
+<style>
+  .site-stats:not([hidden]) {
+    display: inline-flex;
+    gap: 0.7em;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+<script>
+  import { countVisit } from './visits'
+  const target = document.querySelector<HTMLElement>('[data-site-stats]')
+  if (
+    target &&
+    location.origin === 'https://www.inkem.space' &&
+    !document.querySelector('.missing')
+  ) {
+    const run = () => {
+      if (document.visibilityState !== 'visible') return
+      document.removeEventListener('visibilitychange', run)
+      void countVisit(target)
+    }
+    document.addEventListener('visibilitychange', run)
+    run()
+  }
+</script>

@@ -1,0 +1,16 @@
+name = "inkem-visits"
+main = "index.js"
+compatibility_date = "2026-03-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "www.inkem.space/api/visits", zone_name = "inkem.space" }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inkem-visits"
+database_id = "8d87ec48-f885-42a9-9bd3-0aba9c5b98b0"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1732601"
+simple = { limit = 60, period = 60 }

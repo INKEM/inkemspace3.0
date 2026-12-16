@@ -1,4 +1,5 @@
 ---
+import PageViews from '@/components/stats/PageViews.astro'
 import BookLayout from '@/layouts/BookLayout.astro'
 import BookDate from '@/components/lanshan/Date.astro'
 import ChapterNav from '@/components/lanshan/ChapterNav.astro'
@@ -14,6 +15,7 @@ import { manuscript } from '@/utils/lanshan'
       <header>
         <a href="/lanshan/gleanings/" class="overline">阑珊处　／　拾遗</a>
         <h1 data-pagefind-meta="title">戏作</h1>
+        <div class="dated"><PageViews /></div>
         <svg
           viewBox="0 0 160 85"
           width="136"
