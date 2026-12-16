@@ -242,7 +242,8 @@ button {
   width: min(100%, 224px);
   font-size: 16px;
 }
-.profile-links a {
+.profile-links a,
+.profile-socials span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -301,11 +302,11 @@ button {
   font-size: 23px;
   color: var(--red);
 }
-.profile .contact {
-  font-size: 16px;
-  margin-top: 48px;
-  padding-top: 26px;
-  border-top: 1px solid var(--rule);
+.profile-handle {
+  text-align: center;
+  color: var(--sub);
+  font-size: 14px;
+  user-select: all;
 }
 .profile p a {
   color: var(--red);
@@ -438,9 +439,6 @@ button {
   .profile-pages {
     margin-top: 6px;
     padding-top: 6px;
-  }
-  .profile .contact {
-    margin-top: 28px;
   }
 }
 @media (max-width: 370px) {

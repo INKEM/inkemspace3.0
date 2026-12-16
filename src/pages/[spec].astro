@@ -86,6 +86,17 @@ const profiles = hero.socials.filter((social) => social !== email)
                 </a>
               ))}
             </div>
+            <div class="profile-socials">
+              <span>
+                <i class="iconfont icon-wechat" aria-hidden="true" />
+                微信公众号
+              </span>
+              <span>
+                <i class="iconfont icon-zhihu" aria-hidden="true" />
+                知乎
+              </span>
+            </div>
+            <span class="profile-handle">@{hero.name}</span>
             <div class="profile-pages">
               <a href="/gallery">
                 画廊 <Arrow />
@@ -100,7 +111,6 @@ const profiles = hero.socials.filter((social) => social !== email)
           <div class="profile-text">
             <Content />
           </div>
-          <p class="contact">微信公众号、知乎　@一杯为品</p>
           {md.data.comments && (
             <div data-pagefind-ignore class="mt-16">
               <Comments />
