@@ -12,8 +12,11 @@ const bookWorks = entries.map((entry) => ({
   title: entry.title,
   serial: entry.number,
   series: '阑珊处 · ' + sections[entry.part],
-  credit: [entry.author, dateLabel(entry.date), entry.hint].filter(Boolean).join('　'),
+  credit: [entry.slug === 'wuti' ? '' : entry.author, dateLabel(entry.date), entry.hint]
+    .filter(Boolean)
+    .join('　'),
   keywords: [
+    entry.author,
     entry.part === 'unfinished' || entry.part === 'playful' ? '拾遗' : '',
     entry.kind === 'fiction' ? '微小说' : '',
     entry.date,

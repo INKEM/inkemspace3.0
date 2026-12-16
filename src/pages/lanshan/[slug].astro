@@ -58,7 +58,7 @@ const description = `${author} · ${label} · ${text.slice(0, 85)}`
         <div class="dated">
           {isGift && <span class="credit">{author} 赠</span>}
           {kind === 'fiction' && <span class="credit">微小说</span>}
-          {((title === '无题' && !isGift) || part === 'preface') && <span>{author}</span>}
+          {part === 'preface' && <span>{author}</span>}
           <BookDate date={date} />
           {
             date.includes('?') && !date.includes('/') && (

@@ -9,7 +9,7 @@ const { entry } = Astro.props
 const { title, number, part, kind, author } = entry
 const gift = part === 'gifts'
 const prefix = gift ? '赠' + ['一', '二', '三'][Number(number) - 1] : number || '○'
-const hint = gift || title === '无题' ? author : kind === 'fiction' ? '微小说' : entry.hint
+const hint = gift ? author : kind === 'fiction' ? '微小说' : entry.hint
 ---
 
 <a class:list={['lineitem', { gift }]} id={'item-' + entry.slug} href={entry.href}>
