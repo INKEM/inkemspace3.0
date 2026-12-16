@@ -1,0 +1,110 @@
+name: Comments
+on:
+  deployment_status:
+  schedule:
+    - cron: '27 19 * * 6'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        required: true
+        default: backup
+        options: [backup, deploy]
+
+permissions:
+  contents: read
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  CLOUDFLARE_ACCOUNT_ID: ${{ vars.COMMENTS_CF_ACCOUNT_ID }}
+
+jobs:
+  deploy:
+    if: >-
+      github.repository == 'INKEM/inkemspace3.0' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'deploy') ||
+       (github.event_name == 'deployment_status' &&
+        github.event.deployment.environment == 'Production' &&
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.creator.login == 'vercel[bot]' &&
+        github.event.deployment_status.creator.login == 'vercel[bot]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: inkem-comments-deploy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Only publish the current main revision
+        id: revision
+        env:
+          EXPECTED: ${{ github.event.deployment.sha || github.sha }}
+        run: |
+          if [[ "$(git rev-parse HEAD)" == "$EXPECTED" ]]; then echo 'current=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.revision.outputs.current == 'true'
+        with:
+          node-version: '22'
+      - name: Test and generate the page registry
+        if: steps.revision.outputs.current == 'true'
+        run: |
+          npm install --global pnpm@9.15.9
+          pnpm install --frozen-lockfile
+          npm ci --prefix worker
+          pnpm comments:test
+          pnpm exec astro build
+          node worker/build.js
+      - name: Migrate D1 and deploy a tagged Worker version
+        if: steps.revision.outputs.current == 'true'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.COMMENTS_CF_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          wrangler=node_modules/.bin/wrangler
+          "$wrangler" versions upload --keep-vars --tag "$tag"
+          "$wrangler" d1 migrations apply inkem-comments --remote
+          "$wrangler" d1 execute inkem-comments --remote --file generated/pages.sql -y
+          "$wrangler" versions deploy --version-tag "$tag@100" --yes
+      - name: Check public access and admin isolation
+        if: steps.revision.outputs.current == 'true'
+        run: |
+          base=https://comments.inkem.space
+          curl -fsS --retry 3 "$base/api/comments?thread=collection%3Alanshan" | jq -e '.items | type == "array"'
+          test "$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' "$base/admin/api/admin/inbox")" = 401
+
+  backup:
+    if: >-
+      github.repository == 'INKEM/inkemspace3.0' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'backup'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: inkem-comments-backup
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix worker --ignore-scripts
+      - name: Export discussions and encrypt locally on the runner
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.COMMENTS_CF_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          plain="$(mktemp)"
+          trap 'rm -f "$plain"' EXIT
+          node_modules/.bin/wrangler d1 export inkem-comments --remote --table threads --table comments --output "$plain" -y
+          grep -q 'CREATE TABLE' "$plain"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$plain" -outform DER -out comments.cms \
+            -recip backup-public.pem -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comments-${{ github.run_id }}
+          path: worker/comments.cms
+          if-no-files-found: error
+          retention-days: 56
