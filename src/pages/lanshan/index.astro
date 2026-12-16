@@ -1,0 +1,26 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import Lantern from '@/components/lanshan/Lantern.astro'
+import Arrow from '@/components/Arrow.astro'
+import { preface } from '@/data/lanshan'
+import { manuscript } from '@/utils/lanshan'
+
+const quote = manuscript(preface[0]).split('\n').slice(-2)
+---
+
+<BookLayout>
+  <section class="jacket">
+    <div class="jacket-left">
+      <div class="bookno"><span>文集</span> <i lang="en">Collection</i> <b>01</b></div>
+      <div class="inscription"><h1>阑珊处</h1><span>一杯为品<span>著</span></span></div>
+      <div class="span-years" aria-label="2017 至 2025 年">2017 <span></span> 2025</div>
+    </div>
+    <figure><Lantern /><figcaption>{quote[0]}<br />{quote[1]}</figcaption></figure>
+  </section>
+  <nav class="entry" aria-label="文集入口">
+    <a href={preface[0].href}>开始阅读 <Arrow /></a>
+    <a href="/lanshan/contents/">编年目录 <Arrow /></a>
+    <a href="/lanshan/gleanings/">拾遗 <Arrow /></a>
+    <a href="/lanshan/contents/#friends">友人赠作 <Arrow /></a>
+  </nav>
+</BookLayout>

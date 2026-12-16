@@ -91,6 +91,12 @@
       "icon": "icon-pen"
     },
     {
+      "name": "文集",
+      "english": "Collections",
+      "link": "/lanshan",
+      "icon": "icon-pen"
+    },
+    {
       "name": "关于",
       "english": "About",
       "link": "/about",

@@ -1,0 +1,20 @@
+---
+import type { Entry } from '@/data/lanshan'
+import BookDate from './Date.astro'
+import Arrow from '@/components/Arrow.astro'
+interface Props {
+  entry: Entry
+}
+const { entry } = Astro.props
+const { title, number, part, kind, author } = entry
+const gift = part === 'gifts'
+const prefix = gift ? '赠' + ['一', '二', '三'][Number(number) - 1] : number || '○'
+const hint = gift || title === '无题' ? author : kind === 'fiction' ? '微小说' : entry.hint
+---
+
+<a class:list={['lineitem', { gift }]} id={'item-' + entry.slug} href={entry.href}>
+  <span class="rn">{prefix}</span>
+  <span class="itemname">{part === 'preface' ? '序' : title}{hint && <em>{hint}</em>}</span>
+  <BookDate date={entry.date} compact={part === 'main'} />
+  <Arrow />
+</a>

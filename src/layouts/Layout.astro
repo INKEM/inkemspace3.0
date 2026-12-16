@@ -17,17 +17,18 @@ import Analytics from '@vercel/analytics/astro'
 export interface Props {
   features?: { katex: boolean; shiki: boolean; mermaid: boolean }
   title?: string
+  author?: string
   description?: string
   image?: string
 }
 
-const { title, description, image, features } = Astro.props
+const { title, author, description, image, features } = Astro.props
 ---
 
 <!doctype html>
 <html lang={site.lang}>
   <head>
-    <CommonHead title={title} description={description} image={image} />
+    <CommonHead byline={author} title={title} description={description} image={image} />
     {features?.katex && <link rel="stylesheet" href={mathStyles} />}
     {features?.shiki && <style is:inline set:html={codeStyles} />}
     <WebAnalytics />

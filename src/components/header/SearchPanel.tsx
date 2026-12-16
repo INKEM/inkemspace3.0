@@ -4,6 +4,22 @@ import { useEffect, useState } from 'react'
 import { useDebounceValue } from '@/hooks/useDebounceValue'
 import type { SearchWork } from './SearchButton'
 
+import { entries, sections, dateLabel } from '@/data/lanshan'
+
+// 和搜索面板一起按需加载篇目，正文由 Pagefind 建索引。
+const bookWorks = entries.map((entry) => ({
+  href: entry.href,
+  title: entry.title,
+  serial: entry.number,
+  series: '阑珊处 · ' + sections[entry.part],
+  credit: [entry.author, dateLabel(entry.date), entry.hint].filter(Boolean).join('　'),
+  keywords: [
+    entry.part === 'unfinished' || entry.part === 'playful' ? '拾遗' : '',
+    entry.kind === 'fiction' ? '微小说' : '',
+    entry.date,
+  ].join(' '),
+}))
+
 type Match = { url: string; meta: { title: string }; excerpt: string }
 type Pagefind = {
   search: (query: string) => Promise<{ results: { data: () => Promise<Match> }[] }>
@@ -43,7 +59,15 @@ export default function SearchPanel({
     async function search() {
       try {
         const index = await loadPagefind()
-        const res = await index.search(query)
+        // 已命中文集篇名或署名时，避免把正文里零散的同字误作整句命中。
+        const exact =
+          /^[\p{Script=Han}]{2,}$/u.test(query) &&
+          bookWorks.some((work) =>
+            [work.title, work.credit, work.series, work.keywords].some((field) =>
+              field.includes(query),
+            ),
+          )
+        const res = await index.search(exact ? `"${query}"` : query)
         const matches = await Promise.all(res.results.map((r) => r.data()))
         if (!cancelled) setResponse({ query, matches })
       } catch {
@@ -58,13 +82,25 @@ export default function SearchPanel({
 
   // 先在作品目录里匹配编号、专栏和标题，再补充正文及知识归档的结果。
   const key = term.replace(/^(?:nº|no\.?|#)\s*(?=\d+$)/, '').replace(/\s+/g, '')
-  const direct = works.filter((work) =>
-    `${work.serial} ${work.series} ${work.title}`.toLowerCase().replace(/\s+/g, '').includes(key),
-  )
-  const shown = new Set(direct.map((work) => work.href))
+  const terms = term.split(/\s+/)
+  const all: (SearchWork | (typeof bookWorks)[number])[] = [...works, ...bookWorks]
+  const direct = all.filter((work) => {
+    if ('credit' in work) {
+      const text = [work.series, work.serial, work.title, work.credit, work.keywords]
+        .join(' ')
+        .toLowerCase()
+      return terms.every((token) => text.includes(token))
+    }
+    return `${work.serial} ${work.series} ${work.title}`
+      .toLowerCase()
+      .replace(/\s+/g, '')
+      .includes(key)
+  })
+  const normalize = (href: string) => decodeURI(href.split('#')[0]).replace(/\/$/, '')
+  const shown = new Set(direct.map((work) => normalize(work.href)))
   const matches = response?.query === term ? response.matches : undefined
   const pending = import.meta.env.PROD && term && matches === undefined
-  const extra = matches?.filter((item) => !shown.has(decodeURI(item.url).replace(/\/$/, ''))) ?? []
+  const extra = matches?.filter((item) => !shown.has(normalize(item.url))) ?? []
   return (
     <motion.div
       className="work-search"
@@ -77,7 +113,7 @@ export default function SearchPanel({
         <input
           type="search"
           aria-label="全站搜索"
-          placeholder={import.meta.env.DEV ? '搜索篇名、专栏或编号' : '搜索作品与知识归档'}
+          placeholder={import.meta.env.DEV ? '搜索篇名、作者、专栏或编号' : '搜索作品与知识归档'}
           maxLength={64}
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
@@ -99,10 +135,21 @@ export default function SearchPanel({
       <div className="search-results" key={term}>
         {direct.map((work) => (
           <a href={work.href} key={work.href} onClick={dismiss}>
-            <small>
-              Nº {work.serial}　{work.series}
-            </small>
-            <span>{work.title}</span>
+            {'credit' in work ? (
+              <span>
+                <small className="book-result">
+                  {work.series} {work.serial}　{work.credit}
+                </small>
+                {work.title}
+              </span>
+            ) : (
+              <>
+                <small>
+                  Nº {work.serial}　{work.series}
+                </small>
+                <span>{work.title}</span>
+              </>
+            )}
           </a>
         ))}
         {extra.map((item) => (

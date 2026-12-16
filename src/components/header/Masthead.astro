@@ -2,9 +2,14 @@
 import { hero, menus, site } from '@/config.json'
 import { getSortedNotes } from '@/utils/content'
 import { workNumber, workTitle } from '@/utils/works'
+import { main } from '@/data/lanshan'
 import { ReadingTools } from './ReadingTools'
 
 const path = decodeURI(Astro.url.pathname).replace(/\/$/, '') || '/'
+const bookLinks =
+  path === '/lanshan' || path.startsWith('/lanshan/')
+    ? main.map((entry) => entry.href).filter((href) => href !== path + '/')
+    : undefined
 const works = (await getSortedNotes()).map((note) => ({
   href: `/notes/${note.slug}`,
   title: workTitle(note),
@@ -57,5 +62,5 @@ const works = (await getSortedNotes()).map((note) => ({
       ))
     }
   </nav>
-  <ReadingTools client:load works={works} path={path} />
+  <ReadingTools client:load works={works} path={path} bookLinks={bookLinks} />
 </header>

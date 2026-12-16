@@ -1,0 +1,106 @@
+---
+import type { GetStaticPaths } from 'astro'
+import BookLayout from '@/layouts/BookLayout.astro'
+import BookDate from '@/components/lanshan/Date.astro'
+import ChapterNav from '@/components/lanshan/ChapterNav.astro'
+import Lines from '@/components/lanshan/Lines.astro'
+import Turns from '@/components/lanshan/Turns.astro'
+import { entries, sections } from '@/data/lanshan'
+import { manuscript, chapters } from '@/utils/lanshan'
+
+export const getStaticPaths = (() =>
+  entries
+    .filter((work) => work.part !== 'playful')
+    .map((work) => ({
+      params: { slug: work.slug },
+      props: { work },
+    }))) satisfies GetStaticPaths
+
+const { work } = Astro.props
+const { part, author, number, title, kind, slug, date } = work
+const isDraft = part === 'unfinished'
+const isGift = part === 'gifts'
+const label = part === 'main' ? '阑珊处' : sections[part]
+const category = part === 'preface' ? '文集 01　／　卷首' : `${label}　／　${number}`
+const source = manuscript(work)
+const note = isDraft ? source.match(/^（.+?）\n/)?.[0] : undefined
+const text = source
+  .slice(note?.length ?? 0)
+  .replace(/\n（未完篇）$/, '')
+  .trim()
+const parts = chapters(work, text)
+const prose = ['prose', 'fiction', 'suite'].includes(kind)
+const lines = text.split('\n')
+const wide = kind === 'ci' && lines.some((line) => line.length > 22)
+const stanzas =
+  kind === 'ci' && !text.includes('\n\n') && lines.length % 2 === 0
+    ? [lines.slice(0, lines.length / 2), lines.slice(lines.length / 2)]
+    : text.split(/\n{2,}/).map((p) => p.split('\n'))
+const description = `${author} · ${label} · ${text.slice(0, 85)}`
+---
+
+<BookLayout title={title} description={description} author={author} item={slug}>
+  <div class:list={['sheet', kind, { prose, 'wide-ci': wide }]}>
+    {
+      number && (
+        <div class="folio" aria-hidden="true">
+          <>
+            <span>{isGift ? '附录' : isDraft ? '拾遗' : '阑珊处'}</span>
+            <b>{number}</b>
+          </>
+        </div>
+      )
+    }
+    <article data-pagefind-body>
+      <header>
+        <div class="overline" data-pagefind-ignore>{category}</div>
+        <h1 data-pagefind-meta="title">{title}</h1>
+        <div class="dated">
+          {isGift && <span class="credit">{author} 赠</span>}
+          {kind === 'fiction' && <span class="credit">微小说</span>}
+          {((title === '无题' && !isGift) || part === 'preface') && <span>{author}</span>}
+          <BookDate date={date} />
+          {
+            date.includes('?') && !date.includes('/') && (
+              <span>{date.endsWith('??.??') ? '月日未详' : '日未详'}</span>
+            )
+          }
+        </div>
+      </header>
+      {note && <p class="manuscript-note">{note.trim()}</p>}
+      {parts.length > 0 && <ChapterNav chapters={parts} />}
+      <div class="poem">
+        {
+          parts.length
+            ? parts.map((chapter) => (
+                <section id={chapter.id}>
+                  <h2>{chapter.title}</h2>
+                  <Lines lines={chapter.lines} />
+                </section>
+              ))
+            : stanzas.map((stanza) =>
+                kind === 'drama' ? (
+                  <section class="speech">
+                    <>
+                      <h2>{stanza[0]}</h2>
+                      <Lines lines={stanza.slice(1)} />
+                    </>
+                  </section>
+                ) : prose ? (
+                  <div class="paragraphs">
+                    {stanza.map((line) => (
+                      <p>{line.trim()}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <Lines lines={stanza} />
+                ),
+              )
+        }
+      </div>
+      <div class:list={['period', { hollow: isDraft }]} aria-hidden="true"></div>
+      {isDraft && <div class="unfinished">（未完篇）</div>}
+    </article>
+  </div>
+  <Turns slug={slug} />
+</BookLayout>

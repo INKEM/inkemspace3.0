@@ -1,0 +1,46 @@
+---
+import Arrow from '@/components/Arrow.astro'
+import { preface, main, unfinished, gifts } from '@/data/lanshan'
+
+interface Props {
+  slug: string
+}
+const { slug } = Astro.props
+const pages = [
+  { slug: 'cover', title: '封面', href: '/lanshan/' },
+  ...preface,
+  ...main,
+  { slug: 'gleanings', title: '拾遗', href: '/lanshan/gleanings/' },
+  ...unfinished,
+  { slug: 'playful', title: '戏作', href: '/lanshan/playful/' },
+  ...gifts,
+  { slug: 'letters', title: '卷末留言', href: '/lanshan/letters/' },
+  { slug: 'home', title: '回到选读', href: '/' },
+]
+const index = pages.findIndex((page) => page.slug === slug)
+const previous = pages[index - 1]
+const next = pages[index + 1]
+---
+
+<nav class="turn" aria-label="翻页">
+  <a href={previous.href} class="back" rel="prev"><Arrow />{previous.title}</a>
+  <a href={next.href} rel="next">{next.title}<Arrow /></a>
+</nav>
+<script>
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.defaultPrevented ||
+      event.repeat ||
+      event.metaKey ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      document.querySelector('[role=dialog],dialog[open]') ||
+      (event.target instanceof HTMLElement &&
+        event.target.closest('input,textarea,select,button,[contenteditable]'))
+    )
+      return
+    const rel = event.key === 'ArrowLeft' ? 'prev' : event.key === 'ArrowRight' ? 'next' : null
+    if (rel) document.querySelector<HTMLAnchorElement>(`.turn a[rel=${rel}]`)?.click()
+  })
+</script>

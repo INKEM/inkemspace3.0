@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro'
+import { stories } from '@/data/lanshan'
 import NotesList from './NotesList.astro'
 import { getSortedNotes } from '@/utils/content'
 import { series, workList } from '@/utils/works'
@@ -52,6 +53,13 @@ const total = works.reduce((sum, entry) => sum + entry.words, 0)
       }
     </nav>
     <NotesList works={works} />
+    <aside class="early-fiction" hidden>
+      <h2>早期虚构作品</h2>
+      <p>收录于<a href="/lanshan/contents/#y2021">《阑珊处》</a> · 2021 年</p>
+      <nav aria-label="早期虚构作品">
+        {stories.map((story) => <a href={story.href}>{story.title} ↗</a>)}
+      </nav>
+    </aside>
     <div class="empty" hidden>
       <p>没有找到匹配的作品。</p>
       <button type="button">查看全部</button>
@@ -78,6 +86,8 @@ const total = works.reduce((sum, entry) => sum + entry.words, 0)
       .replace(/^(?:nº|no\.?|#)\s*(?=\d+$)/, '')
       .replace(/\s+/g, '')
     const current = tabs.find((tab) => tab.hash === location.hash) ?? tabs[0]
+    document.querySelector<HTMLElement>('.early-fiction')!.hidden =
+      current.dataset.filter !== 'fiction' || !!query
     listing.classList.toggle('single-series', current.dataset.filter !== 'all')
     tabs.forEach((tab) => {
       if (tab === current) tab.setAttribute('aria-current', 'true')
@@ -112,3 +122,30 @@ const total = works.reduce((sum, entry) => sum + entry.words, 0)
   })
   locate()
 </script>
+
+<style>
+  .early-fiction {
+    margin-top: 56px;
+  }
+  .early-fiction h2 {
+    font-size: 21px;
+    letter-spacing: 0.08em;
+  }
+  .early-fiction p {
+    margin-block: 8px 15px;
+    color: var(--sub);
+    font-size: 15px;
+  }
+  .early-fiction nav {
+    display: flex;
+    gap: 12px 32px;
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+  .early-fiction a {
+    color: var(--red);
+  }
+  .early-fiction a:hover {
+    color: var(--deep);
+  }
+</style>

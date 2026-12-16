@@ -1,0 +1,55 @@
+---
+import PageLayout from './PageLayout.astro'
+import Arrow from '@/components/Arrow.astro'
+import '@/styles/lanshan.css'
+
+interface Props {
+  title?: string
+  description?: string
+  author?: string
+  item?: string
+  directory?: boolean
+}
+
+const { title, description, author, item, directory } = Astro.props
+const pageTitle = !title ? '阑珊处' : title.includes('阑珊处') ? title : `${title} · 阑珊处`
+---
+
+<PageLayout
+  title={pageTitle}
+  author={author}
+  description={description ??
+    '一杯为品的文集《阑珊处》，收录 2017 至 2025 年的诗词、辞赋、微小说与友人赠作。'}
+>
+  <div class="bookwrap">
+    {
+      title && (
+        <nav class="booknav" aria-label="文集导航">
+          <a class="back" href="/lanshan/">
+            <Arrow />
+            阑珊处
+          </a>
+          <a
+            href={
+              directory ? '/lanshan/letters/' : '/lanshan/contents/' + (item ? '#item-' + item : '')
+            }
+          >
+            <svg
+              viewBox="0 0 18 18"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              aria-hidden="true"
+            >
+              <path d="M1 3h2m2 0h12M1 9h2m2 0h12M1 15h2m2 0h12" />
+            </svg>
+            {directory ? '卷末留言' : '文集目录'}
+          </a>
+        </nav>
+      )
+    }
+    <slot />
+  </div>
+</PageLayout>

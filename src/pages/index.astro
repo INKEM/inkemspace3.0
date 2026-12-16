@@ -1,5 +1,7 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro'
+import Lantern from '@/components/lanshan/Lantern.astro'
+import { excerpt } from '@/utils/lanshan'
 import Emblem from '@/components/notes/Emblem.astro'
 import Arrow from '@/components/Arrow.astro'
 import { getSortedNotes, getNoteExcerpt } from '@/utils/content'
@@ -7,34 +9,51 @@ import { workTitle, workNumber } from '@/utils/works'
 
 const notes = await getSortedNotes()
 const picks = notes.filter(({ data }) => data.pick).sort((a, b) => a.data.pick! - b.data.pick!)
-const featured = picks.length ? picks : notes.slice(0, 6)
+const selections = (picks.length ? picks : notes.slice(0, 6)).map((note) => ({
+  note,
+  href: `/notes/${note.slug}`,
+  title: workTitle(note),
+  quote: note.data.quote ?? getNoteExcerpt(note),
+}))
+const featured = [
+  ...selections.slice(0, 1),
+  excerpt('zuigaolou', '也无妨，灯下影，镜中身。'),
+  ...selections.slice(1),
+  excerpt('years', '我却接不出下一句诗\n关于描写丰收的诗\n关于描写你我的诗'),
+]
 ---
 
 <PageLayout>
   <h1 class="sr-only">一杯为品 · 作品选读</h1>
   <ul class="picks">
     {
-      featured.map((note) => (
+      featured.map((item) => (
         <li>
-          <a href={`/notes/${note.slug}`} class="pick">
+          <a href={item.href} class="pick">
             <div class="words">
               <svg class="quote-open" aria-hidden="true" viewBox="0 0 50 40" fill="currentColor">
                 <path d="M20 0Q0 11 0 26C0 44 21 42 21 29Q21 19 10 19Q10 12 23 3ZM47 0Q27 11 27 26C27 44 48 42 48 29Q48 19 37 19Q37 12 50 3Z" />
               </svg>
               <blockquote>
-                {(note.data.quote ?? getNoteExcerpt(note)).split('\n').map((line) => (
+                {item.quote.split('\n').map((line) => (
                   <span>{line.replace(/([a-z]) (?=[a-z])/gi, '$1\u00a0')}</span>
                 ))}
               </blockquote>
               <div class="source">
-                <span class="serial">Nº {workNumber(note)}</span>
-                <span>{note.data.series}</span>
+                {'note' in item ? (
+                  <>
+                    <span class="serial">Nº {workNumber(item.note)}</span>
+                    <span>{item.note.data.series}</span>
+                  </>
+                ) : (
+                  <span>阑珊处</span>
+                )}
                 <span>·</span>
-                <span>{workTitle(note)}</span>
+                <span>{item.title}</span>
                 <Arrow />
               </div>
             </div>
-            <Emblem note={note} />
+            {'note' in item ? <Emblem note={item.note} /> : <Lantern />}
           </a>
         </li>
       ))

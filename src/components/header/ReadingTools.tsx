@@ -3,12 +3,21 @@ import { useSetAtom } from 'jotai'
 import { themeAtom } from '@/store/theme'
 import { SearchButton, type SearchWork } from './SearchButton'
 
-export function ReadingTools({ works, path }: { works: SearchWork[]; path: string }) {
+export function ReadingTools({
+  works,
+  path,
+  bookLinks,
+}: {
+  works: SearchWork[]
+  path: string
+  bookLinks?: string[]
+}) {
   const [open, setOpen] = useState(false)
   const controls = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const setTheme = useSetAtom(themeAtom)
-  const candidates = works.filter((work) => work.href !== path)
+  const candidates =
+    bookLinks ?? works.filter((work) => work.href !== path).map((work) => work.href)
 
   function closeMenu() {
     if (!open) return
@@ -31,7 +40,7 @@ export function ReadingTools({ works, path }: { works: SearchWork[]; path: strin
 
   function randomWork() {
     closeMenu()
-    location.assign(candidates[Math.floor(Math.random() * candidates.length)].href)
+    location.assign(candidates[Math.floor(Math.random() * candidates.length)])
   }
 
   function toggleTheme() {

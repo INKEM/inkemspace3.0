@@ -1,0 +1,67 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import BookDate from '@/components/lanshan/Date.astro'
+import ChapterNav from '@/components/lanshan/ChapterNav.astro'
+import Lines from '@/components/lanshan/Lines.astro'
+import Turns from '@/components/lanshan/Turns.astro'
+import { playful } from '@/data/lanshan'
+import { manuscript } from '@/utils/lanshan'
+---
+
+<BookLayout title="戏作" item={playful[0].slug} author="一杯为品">
+  <div class="sheet playful">
+    <article data-pagefind-body>
+      <header>
+        <a href="/lanshan/gleanings/" class="overline">阑珊处　／　拾遗</a>
+        <h1 data-pagefind-meta="title">戏作</h1>
+        <svg
+          viewBox="0 0 160 85"
+          width="136"
+          fill="none"
+          stroke="var(--ink)"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          class="coffee"
+        >
+          <path d="M18 72h102m6 0h18"></path>
+          <g transform="rotate(24 59 50)">
+            <path d="M49 24v-7c0-13 26-13 26 0v7"></path>
+            <path d="M38 28Q19 46 38 68h51V28z" fill="var(--ink)"></path>
+            <ellipse cx="89" cy="48" rx="8" ry="20" fill="var(--paper)"></ellipse>
+            <path d="M40 35h35" stroke="var(--paper)"></path>
+          </g>
+          <g stroke="none" fill="var(--ruby)">
+            <path d="M79 68Q88 53 107 56Q94 58 96 65z"></path>
+            <ellipse cx="111" cy="69" rx="23" ry="2.7"></ellipse>
+            <circle cx="118" cy="47" r="4"></circle><circle cx="132" cy="56" r="2.5"></circle>
+          </g>
+        </svg>
+      </header>
+      <ChapterNav chapters={playful.map((work) => ({ id: work.slug, title: work.title }))} />
+      <div class="poem">
+        {
+          playful.map((work) => (
+            <section id={work.slug}>
+              <h2>
+                <a href={'#' + work.slug}>{work.title}</a>
+              </h2>
+              <div class="dated">
+                <BookDate date={work.date} />
+              </div>
+              <div class="joke">
+                {manuscript(work)
+                  .split('\n\n')
+                  .map((stanza) => (
+                    <Lines lines={stanza.split('\n')} />
+                  ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+      <div class="period" aria-hidden="true"></div>
+    </article>
+  </div>
+  <Turns slug="playful" />
+</BookLayout>

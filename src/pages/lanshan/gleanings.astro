@@ -1,0 +1,19 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import Turns from '@/components/lanshan/Turns.astro'
+import Arrow from '@/components/Arrow.astro'
+import { unfinished, playful } from '@/data/lanshan'
+---
+
+<BookLayout title="拾遗" item={unfinished[0].slug}>
+  <section class="half-title">
+    <div class="overline">阑珊处　／　2017 — 2022</div>
+    <h1>拾遗</h1>
+    <p>一些没写完的，和一些不该写完的。</p>
+    <nav aria-label="拾遗分辑">
+      <a href={unfinished[0].href}>未竟 · {unfinished.length} 篇 <Arrow /></a>
+      <a href="/lanshan/playful/">戏作 · {playful.length} 篇 <Arrow /></a>
+    </nav>
+  </section>
+  <Turns slug="gleanings" />
+</BookLayout>

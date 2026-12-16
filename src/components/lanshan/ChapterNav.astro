@@ -1,0 +1,28 @@
+---
+interface Props {
+  chapters: { id: string; title: string }[]
+}
+const { chapters } = Astro.props
+---
+
+<nav class="subtoc" aria-label="篇内目录" data-pagefind-ignore>
+  {chapters.map((chapter) => <a href={'#' + chapter.id}>{chapter.title}</a>)}
+</nav>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.subtoc a'))
+  const chapters = links.map((link) => document.getElementById(link.hash.slice(1))!)
+  let current = -1
+  function highlight() {
+    let index = chapters.length - 1
+    while (index > 0 && chapters[index].getBoundingClientRect().top > innerHeight * 0.3) index--
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+      index = chapters.length - 1
+    if (index === current) return
+    links[current]?.removeAttribute('aria-current')
+    links[index]?.setAttribute('aria-current', 'location')
+    current = index
+  }
+  addEventListener('scroll', highlight, { passive: true })
+  addEventListener('resize', highlight)
+  highlight()
+</script>

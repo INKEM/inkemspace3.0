@@ -1,0 +1,73 @@
+<svg
+  class="night"
+  viewBox="0 0 600 480"
+  fill="none"
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <circle cx="289" cy="221" r="180" fill="var(--moon)"></circle>
+  <g stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round">
+    <path d="M57 325Q139 312 201 279T335 310T533 318" stroke-dasharray="1 6" opacity=".38"></path>
+    <path d="M179 145l17 5 9-11m-63 33 11 3 6-7m59-65 10 3 6-7"></path>
+  </g>
+  <g fill="var(--ink)">
+    <path d="M451 347l4-273 4 273zM283 100l212-27v5L283 103zm100-10 72 30v4l-76-34z"></path>
+    <path
+      d="M455 66l5 6-5 6-5-6zM449 92h13v3h-13zm0 5h13v2h-13zm-2 228h18v19h-18zM443 343h26v4h-26z"
+    ></path>
+    <path
+      d="M115 239q10 0 10-13 0 13 10 13-10 0-10 13 0-13-10-13m286-95q6 0 6-9 0 9 6 9-6 0-6 9 0-9-6-9M523 230q8 0 8-11 0 11 8 11-8 0-8 11 0-11-8-11"
+    ></path>
+    <circle cx="210" cy="218" r="2.1"></circle><circle cx="420" cy="44" r="2.4"></circle><circle
+      cx="518"
+      cy="167"
+      r="2"></circle>
+  </g>
+  <g stroke="var(--ink)" stroke-width="1.7">
+    <path d="M301 100v29m-16 16 16-17 16 17m-15 75v26"></path>
+    <path d="M290 142h22m-20 80h19" stroke-width="6"></path>
+  </g>
+  <path fill="var(--ruby)" d="M288 145h26c39 0 39 74 0 74h-26c-39 0-39-74 0-74z"></path>
+  <g stroke="var(--paper)" stroke-width="1.3" opacity=".75">
+    <path d="M294 145c-23 6-23 67 0 74m14-74c23 6 23 67 0 74M301 145v74"></path>
+  </g>
+  <path fill="var(--ruby)" d="M302 236q6 0 3 6l3 29-9-1 1-29q-3-5 2-5"></path>
+  <circle cx="302" cy="232" r="3.6" fill="var(--ruby)"></circle>
+  <path d="M351 336q25-4 45-1t30-1q9-3 22-1l21 6 38-7 43 14H324z" fill="var(--ink)"></path>
+  <g stroke="var(--ink)" stroke-linecap="round">
+    <path
+      d="M26 346h168m18 0h39m104 0h217m-189 16h111m15 0h21m-149 22h73m-57 23h31M79 375h104m14 0h24m-65 27h99M49 331h46m37-14h48"
+      stroke-width="1.65"></path>
+    <path
+      d="M64 359h52m44-6h43m-15 34h51m-103 21h12m68 23h18m114-59h88m-1 21h54m-98 33h-36m-55 18h15m-92-83h15m106 37h28"
+    ></path>
+  </g>
+  <g stroke="var(--ruby)" stroke-linecap="round">
+    <path
+      d="M267 346h63m-54 11h34m5 0h32m-81 10h30m-8 13h34m-27 10h18m-43 10h36m-12 10h12"
+      stroke-width="2.8"></path>
+    <path d="M253 373h89m-68 22h61m-44 24h26m-35 8h11m4 8h8" stroke-width="1.3"></path>
+  </g>
+  <circle cx="531" cy="207" r="2.7" fill="var(--ruby)"></circle>
+</svg>
+
+<style>
+  .night {
+    --moon: #f1ebe0;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  :global([data-theme='dark']) .night {
+    --moon: #1d1d1d;
+  }
+  :global(.pick) .night {
+    max-width: 225px;
+  }
+  @media (max-width: 690px) {
+    :global(.pick) .night {
+      max-width: 126px;
+      margin-left: auto;
+    }
+  }
+</style>

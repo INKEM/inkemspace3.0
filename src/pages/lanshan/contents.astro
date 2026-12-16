@@ -1,0 +1,59 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import Row from '@/components/lanshan/ContentsRow.astro'
+import Arrow from '@/components/Arrow.astro'
+import { entries, preface, main, playful, unfinished, gifts } from '@/data/lanshan'
+import { wordCount } from '@/utils/lanshan'
+import { formatWords } from '@/utils/workStats'
+
+const years = [...new Set(main.map((work) => work.date.slice(0, 4)))]
+---
+
+<BookLayout title="编年目录" directory>
+  <div class="toc-title">
+    <div><div class="overline">文集 01　 /　 阑珊处</div><h1>编年目录</h1></div>
+    <p>
+      序一篇　正编 {main.length} 篇　拾遗 {unfinished.length + playful.length} 篇　赠作 {
+        gifts.length
+      } 组
+      <span class="book-stat">全卷 {formatWords(wordCount(entries))}（含序及赠作）</span>
+    </p>
+  </div>
+  <nav class="years" aria-label="按年份或分卷查找">
+    {years.map((year) => <a href={'#y' + year}>{year}</a>)}
+    <a href="#gleanings">拾遗</a><a href="#friends">友人赠作</a>
+  </nav>
+  <section class="ygroup intro"><h2>卷首</h2><div><Row entry={preface[0]} /></div></section>
+  {
+    years.map((year) => (
+      <section class="ygroup" id={'y' + year}>
+        <h2>{year}</h2>
+        <div>
+          {main
+            .filter((work) => work.date.startsWith(year))
+            .map((entry) => (
+              <Row entry={entry} />
+            ))}
+        </div>
+      </section>
+    ))
+  }
+  <section class="ygroup friends" id="gleanings">
+    <h2><a href="/lanshan/gleanings/">拾遗 <Arrow /></a></h2>
+    <div>
+      <h3>未竟</h3>
+      {unfinished.map((entry) => <Row entry={entry} />)}
+      <h3>戏作</h3>
+      {playful.map((entry) => <Row entry={entry} />)}
+    </div>
+  </section>
+  <section class="ygroup friends" id="friends">
+    <h2>友人赠作<small>徐陌筱</small></h2>
+    <div>{gifts.map((entry) => <Row entry={entry} />)}</div>
+  </section>
+  <nav class="turn">
+    <a href="/lanshan/" class="back"><Arrow />返回封面</a><a href="/lanshan/letters/"
+      >卷末留言 <Arrow /></a
+    >
+  </nav>
+</BookLayout>

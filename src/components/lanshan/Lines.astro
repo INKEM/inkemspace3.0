@@ -1,0 +1,17 @@
+---
+interface Props {
+  lines: string[]
+}
+const { lines } = Astro.props
+---
+
+<p>
+  {
+    lines.map((line, i) => (
+      <>
+        {i > 0 && <br />}
+        {line}
+      </>
+    ))
+  }
+</p>

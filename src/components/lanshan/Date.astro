@@ -1,0 +1,24 @@
+---
+import { dateLabel } from '@/data/lanshan'
+interface Props {
+  date: string
+  compact?: boolean
+}
+const { date, compact } = Astro.props
+const label = dateLabel(date)
+const partial = date.includes('?')
+const yearOnly = date.endsWith('??.??')
+const short = yearOnly ? '月日未详' : label.slice(5) + (partial ? ' 月' : '')
+---
+
+{
+  date.includes('/') ? (
+    <span class="date-range" title={date}>
+      {label}
+    </span>
+  ) : (
+    <time datetime={label.replaceAll('.', '-')} title={date}>
+      {compact ? short : label}
+    </time>
+  )
+}

@@ -1,0 +1,1037 @@
+.bookwrap {
+  --pale: #e6dfd3;
+  --latin: 'Bodoni Moda', Georgia, serif;
+}
+[data-theme='dark'] .bookwrap {
+  --pale: #333;
+}
+.bookwrap {
+  width: min(1100px, 100% - 112px);
+  margin: auto;
+}
+.bookwrap .arrow {
+  width: 25px;
+  transition: transform 0.2s;
+}
+.bookwrap .back .arrow {
+  transform: rotate(180deg);
+}
+.bookwrap a:hover,
+.bookwrap button:hover,
+.bookwrap a:focus-visible {
+  color: var(--red);
+}
+.bookwrap a:hover .arrow {
+  transform: translateX(4px);
+}
+.bookwrap .back:hover .arrow {
+  transform: rotate(180deg) translateX(4px);
+}
+.jacket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(40px, 6vh, 88px) 6% clamp(44px, 6vh, 90px) 10%;
+  min-height: clamp(520px, 100svh - 270px, 875px);
+}
+.jacket-left {
+  display: grid;
+  gap: clamp(28px, 4vh, 62px);
+  width: 28%;
+}
+.bookno {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
+  color: var(--red);
+}
+.bookno > span {
+  font-size: 16px;
+  letter-spacing: 0.25em;
+  font-weight: 600;
+}
+.bookno i {
+  font: italic 18px var(--latin);
+}
+.bookno b {
+  font: 400 23px var(--latin);
+}
+.inscription {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+.inscription h1 {
+  font-size: clamp(72px, min(8.5vw, 11vh), 116px);
+  writing-mode: vertical-rl;
+  line-height: 1.09;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.inscription > span {
+  writing-mode: vertical-rl;
+  font-size: 17px;
+  letter-spacing: 0.28em;
+  margin-bottom: 1.2em;
+}
+.inscription > span span {
+  margin-top: 1em;
+  color: var(--sub);
+}
+.span-years {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 22px var(--latin);
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums;
+}
+.span-years span {
+  border-top: 1px solid var(--sub);
+  width: 42px;
+}
+.jacket figure {
+  margin: 0;
+  width: 60%;
+  display: grid;
+  justify-items: center;
+}
+.jacket .night {
+  max-height: clamp(350px, 48vh, 620px);
+  margin-top: -25px;
+}
+.jacket figcaption {
+  font-size: clamp(16px, 1.38vw, 20px);
+  letter-spacing: 0.13em;
+  line-height: 2.1;
+  text-align: center;
+  margin-top: 8px;
+}
+.entry,
+.booknav,
+.turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entry {
+  border-top: 1px solid var(--rule);
+  padding: 27px 1% 45px;
+  margin-bottom: 46px;
+  gap: 54px;
+}
+.entry a,
+.turn a,
+.booknav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: 0.12em;
+}
+.entry a {
+  font-weight: 600;
+}
+.entry a:first-child {
+  margin-right: auto;
+  color: var(--red);
+  font-size: 21px;
+}
+.entry a:first-child .arrow {
+  width: 31px;
+}
+.booknav {
+  font-size: 15px;
+  color: var(--sub);
+  padding: 30px 0;
+}
+.booknav .arrow {
+  width: 20px;
+}
+.booknav a {
+  gap: 10px;
+  min-height: 33px;
+}
+.turn {
+  margin: 0 0 64px;
+  padding: 26px 0 0;
+  gap: 30px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+}
+.turn a:last-child {
+  text-align: right;
+  color: var(--red);
+}
+.turn a {
+  max-width: 47%;
+}
+.overline {
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+}
+.toc-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 28px 0 36px;
+}
+.toc-title h1,
+.letters h1 {
+  font-size: 45px;
+  letter-spacing: 0.1em;
+  margin: 8px 0 0;
+}
+.toc-title p {
+  color: var(--sub);
+  font: 15px var(--sans);
+  margin: 0 0 7px;
+}
+.years {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(21px, 4vw, 70px);
+  padding: 16px 0;
+  border-block: 1px solid var(--rule);
+  font: 400 21px var(--latin);
+}
+.years a:last-child {
+  font: 600 16px var(--serif);
+  letter-spacing: 0.08em;
+  color: var(--red);
+  margin-left: auto;
+}
+.ygroup {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  gap: 10px;
+  align-items: start;
+  margin: 62px 0 90px;
+}
+.ygroup h2 {
+  font: 400 clamp(60px, 6.6vw, 92px)/1 var(--latin);
+  letter-spacing: -0.055em;
+  color: var(--pale);
+  margin-left: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+.ygroup.intro {
+  margin: 23px 0 48px;
+}
+.intro h2,
+.friends h2 {
+  font: 600 21px/1.5 var(--serif);
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  padding-top: 20px;
+  margin: 0;
+}
+.friends h2 small {
+  display: block;
+  font: 400 16px var(--serif);
+  color: var(--red);
+  margin: 13px 0;
+}
+.lineitem {
+  display: grid;
+  grid-template-columns: 55px 1fr max-content 25px;
+  min-height: 73px;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 10px 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.lineitem:hover,
+.lineitem:focus-visible {
+  background: var(--shade);
+}
+.lineitem .rn {
+  font: 400 19px var(--latin);
+  color: var(--red);
+  text-align: center;
+}
+.gift .rn {
+  font: 400 15px var(--serif);
+}
+.lineitem .itemname {
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.lineitem em {
+  font: 14px var(--serif);
+  color: var(--sub);
+  white-space: nowrap;
+  margin-left: 19px;
+}
+.lineitem time {
+  color: var(--sub);
+  font: 14px var(--sans);
+  letter-spacing: 0.07em;
+  font-variant-numeric: tabular-nums;
+}
+.lineitem .arrow {
+  color: var(--red);
+  width: 21px;
+}
+.lineitem:target .rn {
+  font-weight: 600;
+}
+.lineitem {
+  scroll-margin-top: 24vh;
+}
+.sheet {
+  position: relative;
+  margin: clamp(25px, 5vh, 64px) auto 0;
+  min-height: 420px;
+  padding-bottom: 78px;
+}
+.folio {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--pale);
+  z-index: 0;
+}
+.folio b {
+  font: 400 clamp(94px, 10.4vw, 148px)/0.95 var(--latin);
+  letter-spacing: -0.08em;
+  font-variant-numeric: lining-nums;
+}
+.folio span {
+  font-size: 14px;
+  line-height: 1.1;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.28em;
+  color: var(--sub);
+  margin-top: 9px;
+}
+.sheet article {
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+}
+.sheet header {
+  margin-bottom: 48px;
+}
+.sheet header h1 {
+  font-size: clamp(32px, 3.15vw, 43px);
+  letter-spacing: 0.07em;
+  text-indent: 0.07em;
+  margin: 14px auto;
+  max-width: 690px;
+  text-wrap: balance;
+}
+.dated {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font: 14px/1.7 var(--sans);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.dated .credit {
+  font: 600 17px var(--serif);
+  color: var(--red);
+  letter-spacing: 0.18em;
+}
+.poem {
+  font-size: 21px;
+  line-height: 2.12;
+  letter-spacing: 0.048em;
+  margin: auto;
+  width: fit-content;
+  max-width: min(100%, 620px);
+  text-align: left;
+}
+.poem p {
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+.poem p + p,
+.poem section + section {
+  margin-top: 1.62em;
+}
+.ci .poem,
+.shi .poem,
+.group .poem {
+  font-size: 22px;
+  letter-spacing: 0.075em;
+  line-height: 2.25;
+}
+.ci .poem p + p {
+  margin-top: 1.05em;
+}
+.wide-ci .poem {
+  max-width: min(100%, 23em);
+}
+.prose .poem {
+  max-width: min(100%, 655px);
+  font-size: 19px;
+  line-height: 2.08;
+  text-align: justify;
+}
+.prose .poem p + p {
+  margin-top: 1em;
+}
+.poem h2 {
+  font-size: 22px;
+  margin-bottom: 22px;
+  text-align: center;
+  letter-spacing: 0.22em;
+  color: var(--red);
+}
+.poem section + section {
+  margin-top: 3.2em;
+}
+.group .poem {
+  text-align: center;
+  width: 560px;
+  max-width: 100%;
+}
+.group .poem p {
+  text-wrap: balance;
+}
+.group .poem h2 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.subtoc {
+  position: sticky;
+  top: 36px;
+  width: 116px;
+  float: right;
+  margin-left: -116px;
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  max-height: 86vh;
+  overflow: auto;
+  padding: 9px;
+}
+.subtoc a {
+  font-size: 15px;
+  color: var(--sub);
+  padding: 2px 0 2px 12px;
+  letter-spacing: 0.13em;
+}
+.subtoc a[aria-current],
+.subtoc a:hover {
+  color: var(--red);
+}
+.subtoc a[aria-current]:before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  vertical-align: middle;
+  margin: 0 8px 4px 0;
+  border-radius: 50%;
+  background: var(--ruby);
+}
+.period {
+  width: 8px;
+  height: 8px;
+  background: var(--ruby);
+  margin: 60px auto 0;
+  border-radius: 50%;
+}
+.letters {
+  max-width: 620px;
+  margin: 24px auto 105px;
+}
+@media (max-width: 1050px) {
+  .bookwrap {
+    width: calc(100% - 76px);
+  }
+  .jacket {
+    padding-inline: 6% 2%;
+  }
+  .sheet header h1 {
+    max-width: 64%;
+  }
+  .folio b {
+    font-size: 90px;
+  }
+  .folio {
+    gap: 4px;
+  }
+  .sheet .poem {
+    max-width: min(100%, 610px);
+  }
+  .subtoc {
+    position: static;
+    float: none;
+    width: auto;
+    margin: -22px 0 23px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .subtoc a {
+    padding: 0;
+  }
+}
+@media (max-width: 880px) {
+  .jacket {
+    min-height: 490px;
+  }
+  .jacket .night {
+    margin-top: 0;
+  }
+  .toc-title h1 {
+    font-size: 39px;
+  }
+  .lineitem {
+    gap: 11px;
+    grid-template-columns: 38px 1fr max-content 18px;
+  }
+  .lineitem .itemname {
+    font-size: 18px;
+  }
+  .ygroup {
+    grid-template-columns: 23% 1fr;
+  }
+  .ygroup h2 {
+    font-size: 48px;
+  }
+  .friends h2,
+  .intro h2 {
+    font-size: 18px;
+  }
+  .sheet header h1 {
+    max-width: 60%;
+  }
+  .folio b {
+    font-size: 69px;
+  }
+}
+@media (max-width: 690px) {
+  .bookwrap {
+    width: calc(100% - 44px);
+  }
+  .jacket {
+    position: relative;
+    display: block;
+    min-height: 0;
+    padding: 0;
+    height: clamp(440px, 66svh, 589px);
+  }
+  .jacket-left {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+  }
+  .bookno {
+    position: absolute;
+    top: 7%;
+    left: 2%;
+    gap: 8px;
+  }
+  .bookno i {
+    font-size: 16px;
+  }
+  .bookno b {
+    font-size: 19px;
+  }
+  .bookno > span {
+    font-size: 14px;
+  }
+  .inscription {
+    position: absolute;
+    top: 18%;
+    left: 2%;
+    gap: 10px;
+  }
+  .inscription h1 {
+    font-size: clamp(44px, min(13vw, 10vh), 70px);
+  }
+  .inscription > span {
+    font-size: 13px;
+  }
+  .span-years {
+    position: absolute;
+    top: 64%;
+    left: 2%;
+    font-size: 15px;
+    gap: 6px;
+  }
+  .span-years span {
+    width: 19px;
+  }
+  .jacket figure {
+    display: contents;
+  }
+  .jacket .night {
+    position: absolute;
+    top: 12%;
+    right: -4%;
+    width: 74%;
+    height: 56%;
+  }
+  .jacket figcaption {
+    position: absolute;
+    bottom: 7%;
+    width: 100%;
+    font-size: 16px;
+  }
+  .entry {
+    padding: 24px 0 34px;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+  .entry a,
+  .entry a:first-child {
+    gap: 5px;
+    font-size: 15px;
+    letter-spacing: 0.025em;
+  }
+  .entry a:first-child {
+    margin-right: 0;
+  }
+  .entry .arrow,
+  .entry a:first-child .arrow {
+    width: 16px;
+  }
+  .booknav {
+    padding: 17px 0;
+    font-size: 14px;
+  }
+  .toc-title {
+    display: block;
+    margin: 20px 0;
+  }
+  .toc-title p {
+    font-size: 13px;
+    margin: 10px 0 0;
+  }
+  .toc-title h1,
+  .letters h1 {
+    font-size: 34px;
+  }
+  .years {
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    font-size: 17px;
+  }
+  .years a:last-child {
+    margin-left: 0;
+    font-size: 14px;
+  }
+  .ygroup,
+  .ygroup.intro {
+    display: block;
+    margin: 28px 0 44px;
+  }
+  .ygroup h2 {
+    font-size: 55px;
+  }
+  .intro h2,
+  .friends h2 {
+    font-size: 18px;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+  .friends h2 small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .lineitem {
+    min-height: 62px;
+    gap: 9px;
+    grid-template-columns: 27px auto max-content 16px;
+    padding-right: 0;
+  }
+  .lineitem .rn {
+    font-size: 16px;
+    text-align: left;
+  }
+  .lineitem .itemname {
+    font-size: 17px;
+    letter-spacing: 0.025em;
+  }
+  .lineitem time {
+    font-size: 12px;
+  }
+  .lineitem em {
+    font-size: 12px;
+    margin-left: 9px;
+  }
+  .lineitem .arrow {
+    width: 16px;
+  }
+  .lineitem.gift .rn {
+    font-size: 12px;
+  }
+  .gift .itemname em {
+    display: block;
+    margin-left: 0;
+  }
+  .sheet {
+    margin: 19px auto 0;
+    padding-bottom: 52px;
+    min-height: 0;
+  }
+  .folio {
+    top: -10px;
+  }
+  .folio span {
+    display: none;
+  }
+  .folio b {
+    font-size: 60px;
+  }
+  .sheet header {
+    margin-bottom: 32px;
+  }
+  .sheet header h1 {
+    max-width: 100%;
+    font-size: 28px;
+    margin: 12px auto;
+  }
+  .sheet header .overline {
+    font-size: 13px;
+    min-height: 31px;
+  }
+  .sheet .poem {
+    font-size: clamp(16px, 4.6vw, 19px);
+    line-height: 2;
+    letter-spacing: 0.025em;
+  }
+  .sheet.prose .poem {
+    text-align: left;
+    font-size: 17px;
+  }
+  .sheet .poem p {
+    word-break: normal;
+  }
+  .dated {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .dated .credit {
+    font-size: 15px;
+  }
+  .period {
+    margin-top: 45px;
+  }
+  .turn {
+    font-size: 14px;
+    gap: 10px;
+    margin-bottom: 42px;
+  }
+  .turn a {
+    gap: 7px;
+    letter-spacing: 0.03em;
+  }
+  .turn .arrow {
+    width: 17px;
+  }
+  .subtoc {
+    gap: 5px 12px;
+    margin-top: -14px;
+  }
+  .subtoc a {
+    font-size: 14px;
+  }
+  .subtoc a[aria-current]:before {
+    display: none;
+  }
+}
+
+@media (max-width: 375px) {
+  .bookwrap {
+    width: calc(100% - 34px);
+  }
+  .entry a,
+  .entry a:first-child {
+    font-size: 14px;
+  }
+  .inscription h1 {
+    font-size: 44px;
+  }
+  .jacket figcaption {
+    font-size: 14px;
+  }
+  .folio b {
+    font-size: 48px;
+  }
+  .sheet .poem {
+    font-size: 16px;
+  }
+  .lineitem .itemname {
+    font-size: 16px;
+  }
+}
+@media (max-width: 690px) {
+  .dated {
+    flex-wrap: wrap;
+    gap: 5px 12px;
+  }
+  .group .poem p {
+    line-break: strict;
+    word-break: normal;
+  }
+}
+@media (max-width: 356px) {
+  .group .poem,
+  .shi .poem,
+  .ci .poem {
+    font-size: clamp(15px, 4.8vw, 16.5px);
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 440px) {
+  .jacket .night {
+    right: -3.5%;
+  }
+}
+@media (min-width: 691px) and (max-height: 800px) {
+  .jacket {
+    min-height: 460px;
+    padding-block: 35px;
+  }
+  .jacket-left {
+    gap: 25px;
+  }
+  .jacket .night {
+    max-height: 350px;
+  }
+  .entry {
+    padding-top: 20px;
+  }
+}
+.book-stat {
+  display: block;
+  text-align: right;
+  margin: 8px 0 0;
+  font: 14px var(--sans);
+}
+@media (max-width: 690px) {
+  .book-stat {
+    text-align: left;
+    font-size: 13px;
+  }
+}
+.years a:nth-last-child(-n + 2) {
+  font: 600 16px var(--serif);
+  letter-spacing: 0.08em;
+  color: var(--red);
+  white-space: nowrap;
+}
+.years a:nth-last-child(2) {
+  margin-left: auto;
+}
+.years a:last-child {
+  margin-left: 0;
+}
+.ygroup h3 {
+  font: 600 17px var(--serif);
+  letter-spacing: 0.15em;
+  color: var(--red);
+  margin: 22px 0 4px 8px;
+}
+.ygroup h3:not(:first-child) {
+  margin-top: 45px;
+}
+.lineitem .date-range {
+  color: var(--sub);
+  font: 14px var(--sans);
+}
+.lineitem:target {
+  background: var(--shade);
+}
+.half-title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  margin: 5vh auto 12vh;
+  gap: 40px;
+}
+.half-title h1 {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.16em;
+  font-size: clamp(56px, 6vw, 80px);
+  line-height: 1.15;
+}
+.half-title p {
+  font-size: 20px;
+  letter-spacing: 0.09em;
+}
+.half-title nav {
+  display: flex;
+  gap: 44px;
+  font-size: 17px;
+  color: var(--red);
+}
+.half-title nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.period.hollow {
+  width: 11px;
+  height: 11px;
+  background: transparent;
+  border: 1.6px solid var(--ruby);
+}
+.unfinished,
+.manuscript-note {
+  color: var(--sub);
+  letter-spacing: 0.05em;
+  font-size: 16px;
+  margin-top: 18px;
+}
+.manuscript-note {
+  margin: -14px 0 36px;
+}
+.poem .speech h2 {
+  text-align: left;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+.speech p {
+  padding-left: 1.5em;
+}
+.fiction .poem {
+  width: 698px;
+  max-width: 100%;
+  font-size: 18.5px;
+  line-height: 2.02;
+  letter-spacing: 0.025em;
+}
+.fiction .poem p + p {
+  margin-top: 1.04em;
+}
+.paragraphs + .paragraphs {
+  margin-top: 2.24em;
+}
+.playful .poem {
+  width: 620px;
+  max-width: 100%;
+}
+.playful .poem h2 {
+  font-size: 27px;
+  color: var(--ink);
+  letter-spacing: 0.07em;
+  margin-bottom: 12px;
+}
+.playful .poem h2 a:hover {
+  color: var(--red);
+}
+.playful .poem section + section::before {
+  content: '✦';
+  display: block;
+  text-align: center;
+  font-size: 19px;
+  color: var(--ruby);
+  margin-bottom: 55px;
+}
+.playful .subtoc {
+  width: 182px;
+  margin-left: -182px;
+}
+.coffee {
+  margin: 24px auto 0;
+}
+.joke {
+  width: fit-content;
+  margin: 30px auto 0;
+}
+.letters h1 {
+  margin-bottom: 48px;
+}
+@media (max-width: 1050px) {
+  .playful .subtoc {
+    width: auto;
+    margin-left: 0;
+  }
+  .entry {
+    gap: 26px;
+  }
+  .years {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .years a:nth-last-child(2) {
+    margin-left: 0;
+  }
+  .entry {
+    gap: 12px;
+  }
+  .entry a {
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-width: 690px) {
+  .years a:nth-last-child(-n + 2) {
+    font-size: 14px;
+  }
+  .half-title p {
+    font-size: 16px;
+  }
+  .half-title nav {
+    gap: 24px;
+    font-size: 16px;
+  }
+  .sheet.fiction .poem {
+    font-size: 17px;
+    line-height: 1.92;
+  }
+  .manuscript-note {
+    font-size: 14px;
+  }
+  .lineitem .date-range {
+    font-size: 12px;
+  }
+  .lineitem em {
+    display: block;
+    margin: 3px 0 0;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+  .entry a {
+    min-height: 40px;
+    justify-content: space-between;
+    width: 105px;
+  }
+  .playful .poem h2 {
+    font-size: 23px;
+  }
+  .playful .poem section + section::before {
+    margin-bottom: 42px;
+  }
+  .subtoc a {
+    min-height: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookwrap .arrow {
+    transition: none;
+  }
+}
+@media print {
+  .booknav,
+  .turn,
+  .subtoc,
+  .entry {
+    display: none;
+  }
+}

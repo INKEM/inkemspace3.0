@@ -1,0 +1,14 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import Turns from '@/components/lanshan/Turns.astro'
+import { Comments } from '@/components/comment'
+---
+
+<BookLayout title="卷末留言">
+  <section class="letters">
+    <div class="overline">阑珊处　／　卷末</div>
+    <h1>卷末留言</h1>
+    <Comments />
+  </section>
+  <Turns slug="letters" />
+</BookLayout>
