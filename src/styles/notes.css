@@ -286,7 +286,7 @@
 .by a:hover,
 .next a:hover,
 .more a:hover,
-.contact a:hover,
+.profile-links a:hover,
 .profile p a:hover {
   color: var(--deep);
   background: var(--shade);

@@ -6,6 +6,7 @@ import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import PageLayout from '@/layouts/PageLayout.astro'
 import FolioHeading from '@/components/FolioHeading.astro'
 import FriendList from '@/components/FriendList.astro'
+import Arrow from '@/components/Arrow.astro'
 import { Comments } from '@/components/comment'
 import { author, hero, site } from '@/config.json'
 
@@ -27,6 +28,8 @@ interface Props {
 const { md } = Astro.props
 
 const { Content, remarkPluginFrontmatter } = await md.render()
+const email = hero.socials.find(({ url }) => url.startsWith('mailto:'))
+const profiles = hero.socials.filter((social) => social !== email)
 ---
 
 {
@@ -60,30 +63,44 @@ const { Content, remarkPluginFrontmatter } = await md.render()
       mdSlug={md.slug}
     >
       <article class="profile" data-pagefind-body>
-        <div class="portrait">
-          <img alt={`${site.title}的头像`} width="180" height="180" src={author.avatar} />
-        </div>
-        <div>
+        <header class="profile-intro">
           <h1 data-pagefind-meta="title">{site.title}</h1>
           <p class="bio">{hero.bio}</p>
+        </header>
+        <div class="profile-side">
+          <div class="portrait">
+            <img alt={`${site.title}的头像`} width="180" height="180" src={author.avatar} />
+          </div>
+          <nav class="profile-links" aria-label="联系方式与站内链接">
+            {email && (
+              <a class="profile-email" href={email.url}>
+                <i class:list={['iconfont', email.icon]} aria-hidden="true" />
+                {email.url.slice('mailto:'.length)}
+              </a>
+            )}
+            <div class="profile-socials">
+              {profiles.map(({ url, icon, name }) => (
+                <a href={url}>
+                  <i class:list={['iconfont', icon]} aria-hidden="true" />
+                  {name}
+                </a>
+              ))}
+            </div>
+            <div class="profile-pages">
+              <a href="/gallery">
+                画廊 <Arrow />
+              </a>
+              <a href="/friends">
+                友链 <Arrow />
+              </a>
+            </div>
+          </nav>
+        </div>
+        <div class="profile-body">
           <div class="profile-text">
             <Content />
           </div>
-          <div class="contact">
-            <p>微信公众号、知乎　@一杯为品</p>
-            <p>
-              <a href="mailto:inkemspace@foxmail.com">inkemspace@foxmail.com</a>
-            </p>
-            <nav class="flex flex-wrap gap-6 mt-4" aria-label="其他链接">
-              {hero.socials
-                .filter((s) => s.name !== 'Email')
-                .map((s) => (
-                  <a href={s.url}>{s.name}</a>
-                ))}
-              <a href="/gallery">画廊</a>
-              <a href="/friends">友链</a>
-            </nav>
-          </div>
+          <p class="contact">微信公众号、知乎　@一杯为品</p>
           {md.data.comments && (
             <div data-pagefind-ignore class="mt-16">
               <Comments />
