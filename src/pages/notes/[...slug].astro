@@ -1,5 +1,6 @@
 ---
 import PageViews from '@/components/stats/PageViews.astro'
+import BackToTop from '@/components/BackToTop.astro'
 import type { GetStaticPaths } from 'astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
 import ReadingToc from '@/components/notes/ReadingToc.astro'
@@ -106,6 +107,7 @@ const chapters = triptych
       {comments && <Comments thread={`work:${workNumber(note)}`} title={title} />}
     </div>
   </article>
+  <BackToTop />
 </MarkdownLayout>
 
 <script>

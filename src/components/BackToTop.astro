@@ -1,0 +1,97 @@
+<a
+  class="back-to-top"
+  href="#top"
+  aria-label="回到顶部"
+  title="回到顶部"
+  data-pagefind-ignore
+  hidden
+>
+  <span>
+    <svg
+      viewBox="0 0 20 24"
+      width="20"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 3h14M4 13l6-6 6 6M10 7v14"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+  </span>
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('.back-to-top')
+  const header = document.querySelector('.mast')
+  const footerLink = document.querySelector('.foot .up')
+
+  if (link && header && footerLink) {
+    // Keep the first few paragraphs clear and defer to the existing footer link.
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target)
+          else visible.delete(entry.target)
+        }
+        link.hidden = visible.size > 0
+      },
+      { rootMargin: '320px 0px 0px' },
+    )
+    observer.observe(header)
+    observer.observe(footerLink)
+  }
+</script>
+
+<style>
+  .back-to-top:not([hidden]) {
+    position: fixed;
+    z-index: 2;
+    right: max(24px, (100vw - 1320px) / 2);
+    bottom: 32px;
+    display: flex;
+    justify-content: flex-end;
+    width: 44px;
+    height: 44px;
+    color: var(--ink);
+  }
+  span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
+  }
+  .back-to-top:is(:hover, :focus-visible) span {
+    color: var(--red);
+    border-color: currentColor;
+  }
+  @media (max-width: 1199px) {
+    .back-to-top:not([hidden]) {
+      right: env(safe-area-inset-right);
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      width: 28px;
+      height: 48px;
+    }
+    span {
+      width: 18px;
+      border-right: 0;
+      border-radius: 10px 0 0 10px;
+      color: var(--red);
+    }
+    svg {
+      width: 16px;
+    }
+  }
+  @media print {
+    .back-to-top:not([hidden]) {
+      display: none;
+    }
+  }
+</style>

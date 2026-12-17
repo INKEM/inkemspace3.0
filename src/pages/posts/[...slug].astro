@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
 import MarkdownLayout from '@/layouts/MarkdownLayout.astro'
+import BackToTop from '@/components/BackToTop.astro'
 import { getSortedPosts } from '@/utils/content'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
 import SectionBlock from '@/components/SectionBlock.astro'
@@ -135,4 +136,5 @@ const lastMod = current.data.lastMod || current.data.date
       </aside>
     </div>
   </div>
+  <BackToTop />
 </MarkdownLayout>

@@ -2,6 +2,7 @@
 import PageViews from '@/components/stats/PageViews.astro'
 import type { GetStaticPaths } from 'astro'
 import BookLayout from '@/layouts/BookLayout.astro'
+import BackToTop from '@/components/BackToTop.astro'
 import BookDate from '@/components/lanshan/Date.astro'
 import ChapterNav from '@/components/lanshan/ChapterNav.astro'
 import Lines from '@/components/lanshan/Lines.astro'
@@ -105,4 +106,5 @@ const description = `${author} · ${label} · ${text.slice(0, 85)}`
     </article>
   </div>
   <Turns slug={slug} />
+  <BackToTop />
 </BookLayout>
