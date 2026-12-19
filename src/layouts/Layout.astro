@@ -31,11 +31,28 @@ const { title, author, description, image, features } = Astro.props
     <CommonHead byline={author} title={title} description={description} image={image} />
     {features?.katex && <link rel="stylesheet" href={mathStyles} />}
     {features?.shiki && <style is:inline set:html={codeStyles} />}
-    {import.meta.env.PUBLIC_LOCAL_COMMENTS !== '1' && <WebAnalytics />}
     <ThemeLoader />
     <AccentColorInjector />
     <PrintVersion />
-    {import.meta.env.PUBLIC_LOCAL_COMMENTS !== '1' && <Analytics />}
+    {
+      import.meta.env.PUBLIC_LOCAL_COMMENTS !== '1' && (
+        <template id="site-analytics">
+          <WebAnalytics />
+          <Analytics />
+        </template>
+      )
+    }
+    <script>
+      import { isExcluded } from '@/components/stats/visits'
+      const analytics = document.querySelector<HTMLTemplateElement>('#site-analytics')
+      try {
+        if (analytics && !isExcluded()) {
+          document.head.append(document.importNode(analytics.content, true))
+        }
+      } catch {
+        // Leave the trackers inactive if the preference is unavailable.
+      }
+    </script>
   </head>
   <body id="top">
     <Masthead />

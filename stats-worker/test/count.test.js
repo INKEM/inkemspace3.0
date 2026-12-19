@@ -10,7 +10,10 @@ function fixture() {
   db.exec(schema)
   const env = {
     DB: {
-      prepare: (sql) => ({ sql, bind: (...params) => ({ sql, params }) }),
+      prepare: (sql) => ({
+        sql,
+        bind: (...params) => ({ sql, params, first: () => db.prepare(sql).get(...params) }),
+      }),
       batch(statements) {
         db.exec('BEGIN')
         try {
@@ -27,8 +30,8 @@ function fixture() {
     },
     LIMIT: { limit: async () => ({ success: true }) },
   }
-  const hit = (visitor = null, page = null, headers = {}) => {
-    const body = JSON.stringify({ visitor, page })
+  const send = (payload, headers = {}) => {
+    const body = JSON.stringify(payload)
     const origin = 'https://www.inkem.space'
     return worker.fetch(
       new Request(origin + '/api/visits', {
@@ -45,8 +48,36 @@ function fixture() {
       env,
     )
   }
-  return { db, hit, env, schema }
+  const hit = (visitor = null, page = null, headers = {}) => send({ visitor, page }, headers)
+  return { db, hit, send, env, schema }
 }
+
+test('excluded browser can read totals repeatedly without writing, even for unread pages', async () => {
+  const { db, hit, send, env } = fixture()
+  const page = '/notes/7/'
+  const read = { readOnly: true, page }
+  await hit(crypto.randomUUID(), page)
+  db.exec('PRAGMA query_only=ON')
+  for (const [path, pageViews] of [
+    [page, 1],
+    ['/notes/7', 1],
+    ['/notes/new/', 0],
+    [null, null],
+  ]) {
+    const response = await send({ ...read, page: path })
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    assert.deepEqual(await response.json(), { visitors: 1, views: 1, pageViews })
+  }
+  assert.equal((await send({ ...read, visitor: null })).status, 400)
+  assert.equal((await send({ page, readOnly: false, visitor: null })).status, 400)
+  assert.equal((await send({ page })).status, 400)
+  assert.equal((await send({ ...read, page: '/admin' })).status, 400)
+  assert.equal((await send(read, { Origin: 'https://example.org' })).status, 403)
+  assert.equal((await send(read, { DNT: '1' })).status, 204)
+  env.LIMIT.limit = async () => ({ success: false })
+  assert.equal((await send(read)).status, 429)
+  db.close()
+})
 
 test('one visitor, repeated visits, independent pages and unavailable storage', async () => {
   const { db, hit, schema } = fixture()

@@ -31,6 +31,14 @@ async function digest(text) {
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
+function totals(db, page) {
+  return db
+    .prepare(
+      'SELECT visitors, views, (SELECT views FROM pages WHERE path = ?) AS pageViews FROM totals WHERE id = 1',
+    )
+    .bind(page)
+}
+
 export async function record(db, visitor, page) {
   const batch = []
   if (visitor) {
@@ -48,13 +56,7 @@ export async function record(db, visitor, page) {
         .bind(page),
     )
   }
-  batch.push(
-    db
-      .prepare(
-        'SELECT visitors, views, (SELECT views FROM pages WHERE path = ?) AS pageViews FROM totals WHERE id = 1',
-      )
-      .bind(page),
-  )
+  batch.push(totals(db, page))
   // D1 executes the batch atomically, including the new-visitor trigger.
   return (await db.batch(batch)).at(-1).results[0]
 }
@@ -99,11 +101,18 @@ export default {
     const size = Number(h.get('Content-Length'))
     if (size > 2048) return empty(413)
     const data = await readBody(request).catch(() => null)
-    if (
-      !data ||
-      (data.visitor !== null && (typeof data.visitor !== 'string' || !uuid.test(data.visitor)))
-    )
+    if (!data || typeof data !== 'object') return empty(400)
+    const readOnly = data.readOnly === true
+    if ('readOnly' in data && !readOnly) return empty(400)
+    if (readOnly) {
+      // Omit visitor entirely so older Workers reject this request instead of counting a view.
+      if ('visitor' in data) return empty(400)
+    } else if (
+      data.visitor !== null &&
+      (typeof data.visitor !== 'string' || !uuid.test(data.visitor))
+    ) {
       return empty(400)
+    }
     const page = pageKey(data.page)
     if (data.page !== null && !page) return empty(400)
     try {
@@ -112,6 +121,11 @@ export default {
       if (ip) {
         const key = await digest(Math.floor(Date.now() / 60000) + '/' + ip)
         if (!(await env.LIMIT.limit({ key })).success) return empty(429)
+      }
+      if (readOnly) {
+        const counts = await totals(env.DB, page).first()
+        if (page && counts.pageViews === null) counts.pageViews = 0
+        return Response.json(counts, { headers })
       }
       const counts = await record(env.DB, data.visitor?.toLowerCase(), page)
       return Response.json(counts, { headers })

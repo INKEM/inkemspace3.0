@@ -1,5 +1,11 @@
 const key = 'inkem.visitor.v1'
 
+export const exclusionKey = 'umami.disabled'
+
+export function isExcluded() {
+  return localStorage.getItem(exclusionKey) === '1'
+}
+
 function visitorId() {
   try {
     const existing = localStorage.getItem(key)
@@ -28,6 +34,13 @@ export async function countVisit(target: HTMLElement) {
   )
     return
   const article = document.querySelector<HTMLElement>('[data-page-views]')
+  const page = article ? location.pathname : null
+  let readOnly = true
+  try {
+    readOnly = isExcluded()
+  } catch {
+    // Never count a visit when the saved preference cannot be read.
+  }
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 5000)
   try {
@@ -37,7 +50,7 @@ export async function countVisit(target: HTMLElement) {
       credentials: 'omit',
       referrerPolicy: 'origin',
       redirect: 'error',
-      body: JSON.stringify({ visitor: visitorId(), page: article ? location.pathname : null }),
+      body: JSON.stringify(readOnly ? { readOnly, page } : { visitor: visitorId(), page }),
       signal: controller.signal,
     })
     if (response.status !== 200) return

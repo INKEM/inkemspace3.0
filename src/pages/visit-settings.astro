@@ -1,0 +1,116 @@
+---
+import { AccentColorInjector, ThemeLoader } from '@/components/head'
+import { site } from '@/config.json'
+import '@/styles/global.css'
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={site.favicon} />
+    <title>访问统计设置 · {site.title}</title>
+    <AccentColorInjector />
+    <ThemeLoader />
+  </head>
+  <body data-pagefind-ignore="all">
+    <main>
+      <a href="/">{site.title}</a>
+      <h1>访问统计设置</h1>
+      <p>排除后，你仍能看到全站和文章的浏览量。用这个浏览器打开或刷新页面，数字不会因你增加。</p>
+      <section>
+        <div role="status">
+          <span id="included" hidden>当前浏览器尚未排除</span>
+          <span id="excluded" hidden>已排除当前浏览器</span>
+          <span id="error" hidden>无法保存设置，请允许本站使用本地存储后重试。</span>
+          <noscript>请启用 JavaScript 后再设置。</noscript>
+        </div>
+        <button type="button" hidden>
+          <span id="exclude">排除我的访问</span>
+          <span id="restore" hidden>恢复统计</span>
+        </button>
+      </section>
+      <p class="note">
+        设置从下次打开页面起生效，不修改历史数据。换设备、换浏览器或清除网站数据后，需要重新设置。浏览器的隐私保护设置仍然有效。
+      </p>
+      <a href="/">返回首页 →</a>
+    </main>
+    <script>
+      import { exclusionKey, isExcluded } from '@/components/stats/visits'
+
+      const button = document.querySelector<HTMLButtonElement>('main button')!
+      const error = document.getElementById('error')!
+      const excluded = document.getElementById('excluded')!
+      const included = document.getElementById('included')!
+
+      function update(preference?: boolean) {
+        try {
+          if (preference === true) localStorage.setItem(exclusionKey, '1')
+          if (preference === false) localStorage.removeItem(exclusionKey)
+          const active = isExcluded()
+          if (preference !== undefined && active !== preference)
+            throw new Error('Preference not saved')
+          excluded.hidden = document.getElementById('restore')!.hidden = !active
+          included.hidden = document.getElementById('exclude')!.hidden = active
+          button.hidden = false
+          error.hidden = true
+        } catch {
+          included.hidden = excluded.hidden = button.hidden = true
+          error.hidden = false
+        }
+      }
+
+      button.addEventListener('click', () => update(excluded.hidden))
+      window.addEventListener('storage', () => update())
+      window.addEventListener('pageshow', () => update())
+      update()
+    </script>
+
+    <style>
+      main {
+        width: min(32em, 100% - 44px);
+        margin: clamp(44px, 12vh, 140px) auto;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 38px);
+        margin: 32px 0 18px;
+      }
+      a,
+      .note {
+        font-size: 16px;
+      }
+      a,
+      #excluded {
+        color: var(--red);
+      }
+      section {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 0;
+        border-block: 1px solid var(--rule);
+        margin: 24px 0;
+      }
+      button {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 8px 18px;
+        min-height: 44px;
+        font-size: 16px;
+        border-radius: 4px;
+      }
+      button:hover {
+        background: var(--deep);
+        color: var(--paper);
+      }
+      .note {
+        color: var(--sub);
+        margin-bottom: 36px;
+      }
+    </style>
+  </body>
+</html>

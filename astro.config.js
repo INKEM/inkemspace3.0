@@ -37,8 +37,10 @@ export default defineConfig({
     react(),
     pageFonts,
     sitemap({
-      filter: (page) =>
-        !Object.hasOwn(legacyPaths, decodeURIComponent(new URL(page).pathname).replace(/\/$/, '')),
+      filter: (page) => {
+        const path = decodeURIComponent(new URL(page).pathname).replace(/\/$/, '')
+        return path !== '/visit-settings' && !Object.hasOwn(legacyPaths, path)
+      },
     }),
     {
       name: 'legacy-redirects',
