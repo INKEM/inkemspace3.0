@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <title>两扇半开的门与一封回信</title>
+  <g stroke="#201e19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 126V86H35V164H78V150M162 52V36H205V114H162V74"/>
+    <path d="M35 86L61 73V177L35 164ZM205 36L179 23V127L205 114Z" fill="#201e19"/>
+  </g>
+  <g fill="#fcfaf5">
+    <circle cx="53" cy="125" r="3.2"/>
+    <circle cx="187" cy="75" r="3.2"/>
+  </g>
+  <path d="M68 134C88 153 126 157 126 134C126 117 103 119 104 136C106 168 157 159 150 126C146 107 113 106 117 85C123 57 149 51 172 64" stroke="#201e19" stroke-width="2.55" stroke-linecap="round"/>
+  <g transform="translate(117 88) rotate(-25)">
+    <rect x="-28" y="-19" width="56" height="38" rx="3" fill="#d23621"/>
+    <path d="M-28 -16L0 5L28 -16M-28 17L-8 -1M28 17L8 -1" stroke="#fcfaf5" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+  <path d="M82 26Q83 41 96 42Q83 43 82 58Q81 43 68 42Q81 41 82 26M184 145Q185 156 195 157Q185 158 184 169Q183 158 173 157Q183 156 184 145" fill="#201e19"/>
+  <circle cx="102" cy="31" r="3" fill="#d23621"/>
+</svg>
