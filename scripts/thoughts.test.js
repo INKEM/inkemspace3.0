@@ -111,3 +111,25 @@ test('新作线索可独立入图，危险标识或重复节点阻止构建', ()
     assert.throws(() => arrangeThoughts(bad, [work], trails), /标识/)
   }
 })
+
+test('科研与大创纪实保留作品入口，技术问句不自动补成节点', () => {
+  const paragraphs = [{ id: 'p', text: '为什么电机在相同的指令下会突然停止？' }]
+  const project = { note: note('amphibious-robot-project'), serial: '002', paragraphs }
+  const research = {
+    note: { slug: 'research', data: { tags: ['科研'] } },
+    serial: '018',
+    paragraphs,
+  }
+  assert.ok(inAtlas(project.note) && inAtlas(research.note))
+  assert.deepEqual(indexThoughts([project, research]), [])
+  assert.equal(indexThoughts([{ ...research, note: note('new') }]).length, 1)
+  const entries = fields.flatMap((field) => field.entries).filter(([, slug]) => slug === '5')
+  const article = {
+    note: { slug: '5', data: { tags: ['科研'] } },
+    serial: '009',
+    paragraphs: entries.flatMap((entry) => entry.slice(4)).map((text) => ({ text })),
+  }
+  const ids = indexThoughts([article]).map((idea) => idea.id)
+  assert.ok(ids.includes('scale') && ids.includes('agent'))
+  assert.ok(!ids.includes('test'))
+})

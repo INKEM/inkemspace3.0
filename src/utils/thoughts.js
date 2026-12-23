@@ -14,6 +14,9 @@ function evidence(paragraphs, cues) {
 // 没有精读的新文章只提供原文线索，不根据词频替作者推断结论。
 function candidates(work) {
   if (work.note.data.series === '迷思') return []
+  // 科研文章与大创纪实只用精读条目，避免把局部技术问题自动补回地图。
+  if (work.note.data.tags?.includes('科研') || work.note.slug === 'amphibious-robot-project')
+    return []
   const result = []
   for (const p of work.paragraphs) {
     for (const s of p.text.split(/(?<=[。！？])/u)) {

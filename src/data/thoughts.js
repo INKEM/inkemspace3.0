@@ -6,7 +6,6 @@ const intro = '0-前言'
 const writing = 'my-writing'
 const year = 'a-year-of-blogging'
 const march = 'march-rhapsody'
-const robot = 'amphibious-robot-project'
 
 export const fields = [
   {
@@ -224,6 +223,7 @@ export const fields = [
     ],
   },
   {
+    // 科研只收录跨项目仍有意义的思考，设备排障与具体评测实现留在原文。
     name: '学习与科研',
     terms: ['学习', '知识', '科研', '研究', '实验', '机器人', 'Agent', '学术', '毕设'],
     entries: [
@@ -254,16 +254,7 @@ export const fields = [
       ],
       ['baseline', '2', '取舍', '先练习论证，再追求新方向', '培养学术经验为首要目标'],
       ['context', '2', '设计', '多场 Agent 对话怎样既独立又共享信息？', '它们之间需要有效共享信息'],
-      ['test', '5', '设计', '冻结评测核心，把研究变量留给可插拔模块', '冻结的评测器内部职责'],
       ['agent', '5', '判断', '和 Agent 协作，大量工夫花在厘清边界', '厘清自己需要什么边界'],
-      [
-        'motor',
-        robot,
-        '推断',
-        '电机扭矩足够，动静摩擦的落差仍会妨碍控制',
-        '最大静摩擦和滑动摩擦之间',
-      ],
-      ['screen', robot, '推测', '外设通信阻塞，可能耽误电机指令', '想必是OLED的I2C通信堵住了程序'],
     ],
   },
 ]
@@ -334,10 +325,8 @@ export const trails = [
   ['creator', 'software', '一个来不及展开就被模型写成文章的想法，引出了对创作分工的疑问。'],
   ['creator', 'process', '当 AI 能代写答案，提出想法和亲自完成各有什么价值？'],
   ['scale', 'baseline', '一处在寻找可行性，另一处追问为它付出的代价。'],
-  ['test', 'scale', '同一个评测设计，既面对变量的复杂性，也面对问题的取舍。'],
   ['agent', 'cost-ai', '协作中的边界需要频繁澄清，节省执行并不保证节省精力。'],
   ['agent', 'context', '希望通过会话分工保留边界，同时维持信息流通。'],
-  ['motor', 'screen', '两次排查电机异常，一次看负载特性，一次追到外设通信。'],
 ]
 
 // 题字只在地图上用。完整标题、出处与原文仍由作品索引提供。
@@ -402,8 +391,5 @@ export const inscriptions = {
   project: '项目与读者',
   baseline: '练习论证',
   context: '共享信息',
-  test: '冻结评测',
   agent: '协作的边界',
-  motor: '动静摩擦',
-  screen: '外设阻塞',
 }
