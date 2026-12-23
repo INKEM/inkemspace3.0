@@ -947,3 +947,12 @@
     width: calc(100% - 36px);
   }
 }
+
+/* 从思想空间回到原段，给前文留一点位置。 */
+.article .copy [id^='passage-']:target {
+  scroll-margin-top: 24vh;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+}

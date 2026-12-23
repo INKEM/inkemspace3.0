@@ -1,0 +1,240 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import Arrow from '@/components/Arrow.astro'
+import { getSortedNotes } from '@/utils/content'
+import { workDate, workNumber, workTitle } from '@/utils/works'
+import { inAtlas, indexThoughts } from '@/utils/thoughts'
+import { arrangeThoughts } from '@/utils/thoughtLayout'
+import { trails, inscriptions } from '@/data/thoughts'
+import '@/styles/thoughts.css'
+
+const works = await Promise.all(
+  (await getSortedNotes()).filter(inAtlas).map(async (note) => {
+    const { remarkPluginFrontmatter } = await note.render()
+    const paragraphs = remarkPluginFrontmatter.thoughtParagraphs
+    if (!paragraphs) throw new Error('作品缺少段落索引：' + note.slug)
+    return {
+      note,
+      title: workTitle(note),
+      date: workDate(note.data.date),
+      serial: workNumber(note),
+      url: '/notes/' + note.slug + '/',
+      paragraphs,
+    }
+  }),
+)
+const ideas = indexThoughts(works)
+const layout = arrangeThoughts(ideas, works, trails)
+const matrices: Record<string, string[][]> = {
+  boredom: [
+    ['', '独处时感到有趣', '独处时感到无聊'],
+    ['别人觉得我有趣', '既能自得其乐，也能让别人觉得有趣', '别人觉得我有趣，我独处却会无聊'],
+    ['别人觉得我无趣', '我能自得其乐，别人却觉得我无趣', '我独处时无聊，别人和我相处也无聊'],
+  ],
+  sincerity: [
+    ['', '表达准确', '表达不准确'],
+    ['动机真诚', '恰当有效的自我表达', '真诚却未能达意'],
+    ['动机不真诚', '功利或冰冷的表达', '矫揉造作'],
+  ],
+}
+const labels: Record<string, string> = inscriptions
+const caption = (id: string, title: string) =>
+  labels[id] ?? (title.length > 10 ? title.slice(0, 9) + '…' : title)
+---
+
+<PageLayout
+  title="思想空间"
+  description="沿着作品中的思想与联系漫游，从无聊的四个象限到爱情中的目的性，回到每一处原文。"
+>
+  <section id="map" class="wrap" data-pagefind-ignore data-layout={JSON.stringify(layout)}>
+    <div class="bar">
+      <div class="heading">
+        <div class="mast miniature" aria-hidden="true"></div><h1>思想空间</h1>
+      </div>
+      <div class="maptools" hidden>
+        <button id="night" aria-label="切换亮暗" title="切换亮暗"
+          ><svg viewBox="0 0 24 24"
+            ><circle cx="12" cy="12" r="9"></circle><path
+              d="M12 3a9 9 0 0 1 0 18Z"
+              fill="currentColor"
+              stroke="none"></path></svg
+          ></button
+        >
+        <button id="full" aria-label="浏览器全屏" title="浏览器全屏" hidden
+          ><svg viewBox="0 0 24 24"
+            ><path class="expand" d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"></path><path
+              class="shrink"
+              d="M3 9H9V3 M15 3V9H21 M21 15H15V21 M9 21V15H3"></path></svg
+          ></button
+        >
+        <button id="mode" aria-pressed="true">
+          <svg viewBox="0 0 24 24" class="enter"
+            ><path d="M3 10V4H9 M15 20H21V14 M3 4L10 11 M14 13L21 20"></path></svg
+          >
+          <svg viewBox="0 0 24 24" class="leave"
+            ><path d="M10 4V11H3 M21 13H14V20 M3 4L10 11 M14 13L21 20"></path></svg
+          >
+          <span class="enter">沉浸看图</span><span class="leave">返回页面</span>
+        </button>
+      </div>
+    </div>
+    <div id="spread" hidden>
+      <div id="scroll">
+        <div
+          id="sheet"
+          tabindex="0"
+          role="group"
+          aria-label="思想地图，方向键移动，加减键缩放，Home 回到全图，回车阅读中心附近的思想"
+        >
+          <svg preserveAspectRatio="none" id="art" viewBox="0 0 1440 620" aria-hidden="true"
+          ></svg><svg id="marks" viewBox="0 0 1440 620" aria-hidden="true"></svg><svg
+            id="words"
+            viewBox="0 0 1440 620"></svg>
+        </div>
+      </div>
+      <div class="roam">
+        <div class="zoom" aria-label="缩放">
+          <button id="minus" aria-label="缩小"
+            ><svg viewBox="0 0 20 20"><path d="M3 10H17"></path></svg></button
+          ><output id="scale">1.0×</output>
+          <button id="plus" aria-label="放大"
+            ><svg viewBox="0 0 20 20"><path d="M3 10H17M10 3V17"></path></svg></button
+          >
+          <button id="home" title="回到全图"
+            ><svg viewBox="0 0 20 20"
+              ><path d="M2 3H18V17H2Z M6 12L9 8 12 12 14 10 16 13"></path></svg
+            >全图</button
+          >
+        </div>
+        <div id="guide">
+          <span class="desktop">滚轮缩放，拖动平移</span><span class="touch"
+            >双指缩放，单指拖动</span
+          ><span class="hint">点题字读原文，点虚线看联系</span>
+        </div>
+      </div>
+      <aside id="detail" aria-label="图中选读" hidden>
+        <button id="dismiss" title="收起详情" aria-label="收起详情"
+          ><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"></path></svg></button
+        >
+        <div id="reading" tabindex="0" aria-live="polite">
+          <div id="story" hidden></div>
+          <div id="read" hidden></div>
+        </div>
+      </aside>
+    </div>
+
+    <details id="years">
+      <summary>按作品查阅</summary>
+      <div class="lookup" hidden>
+        <input
+          id="find-idea"
+          type="search"
+          placeholder="搜索思想、原文与作品"
+          aria-label="搜索思想、原文与作品"
+        />
+        <button id="wander">随读一则</button>
+      </div>
+      <p id="no-result" hidden>没有找到相应的思想或原句。</p>
+      {
+        works.map((w) => {
+          const items = ideas.filter((i) => i.work === w)
+          return (
+            <section class="origin" id={'work-' + w.serial}>
+              <h2>
+                <>
+                  <time>{w.date}</time>
+                  <a href={w.url}>
+                    Nº {w.serial}　{w.title} <Arrow />
+                  </a>
+                </>
+              </h2>
+              {items.map((idea) => (
+                <article
+                  class="entry"
+                  id={'idea-' + idea.id}
+                  data-idea={idea.id}
+                  data-kind={idea.kind}
+                  data-short={caption(idea.id, idea.title)}
+                >
+                  <h3>
+                    <a href={'#idea-' + idea.id} data-ref={idea.id}>
+                      {idea.title}
+                    </a>
+                    <small>{idea.kind}</small>
+                  </h3>
+                  <p class="excerpt">{idea.sources[0].text}</p>
+                  <a
+                    class="source-link"
+                    href={w.url + '#' + idea.sources[0].id}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <em>Nº {w.serial}</em>
+                    <span>{w.title}</span>
+                    <Arrow />
+                  </a>
+                  {(matrices[idea.id] || idea.id === 'purpose' || idea.sources.length > 1) && (
+                    <details class="supplement">
+                      <summary>
+                        {matrices[idea.id]
+                          ? '查看四象限与原文'
+                          : idea.id === 'purpose'
+                            ? '查看解读与原文'
+                            : '更多原文'}
+                      </summary>
+                      {matrices[idea.id] && (
+                        <figure>
+                          <table aria-label={idea.title}>
+                            <tbody>
+                              {matrices[idea.id].map((row, r) => (
+                                <tr>
+                                  {row.map((cell, c) =>
+                                    r === 0 || c === 0 ? (
+                                      <th scope={r ? 'row' : 'col'}>{cell}</th>
+                                    ) : (
+                                      <td>{cell}</td>
+                                    ),
+                                  )}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                          <figcaption>据正文整理，格内文字为概括</figcaption>
+                        </figure>
+                      )}
+                      {idea.id === 'purpose' && (
+                        <p class="digest">
+                          文中担心，在小而固定的社交圈里，想找伴侣的人可能还没来得及认识对方，就先问起两件事。她适合我吗？我要怎样表现，才能让她也觉得我合适？前一个问题改变了观察对方的眼光，后一个问题改变了呈现自己的方式。
+                        </p>
+                      )}
+
+                      {idea.sources.slice(1).map((p: { id: string; text: string }) => (
+                        <a href={w.url + '#' + p.id} target="_blank" rel="noopener noreferrer">
+                          {p.text} <Arrow />
+                        </a>
+                      ))}
+                    </details>
+                  )}
+                  <div class="links">
+                    {idea.related.map(({ target, why }: { target: typeof idea; why: string }) => (
+                      <a href={'#idea-' + target.id} data-ref={target.id}>
+                        <strong>
+                          {target.title}
+                          <Arrow />
+                        </strong>
+                        <small>{why}</small>
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </section>
+          )
+        })
+      }
+    </details>
+  </section>
+</PageLayout>
+<script>
+  import '@/utils/thoughtMap.js'
+</script>

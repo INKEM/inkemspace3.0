@@ -501,3 +501,22 @@
   margin-bottom: 4px;
   font-size: 13px;
 }
+
+/* 五个栏目在小屏保留一行，给阅读工具留出点击区域。 */
+@media (max-width: 435px) {
+  .mast .sections-nav {
+    gap: clamp(9px, 3vw, 13px);
+  }
+  .mast.wrap {
+    width: calc(100% - 26px);
+  }
+  .mast .slogan {
+    letter-spacing: 0.05em;
+  }
+  .mast .name {
+    width: clamp(77px, 23vw, 100px);
+  }
+  .mast .sections-nav span {
+    font-size: clamp(12px, 3.5vw, 14px);
+  }
+}

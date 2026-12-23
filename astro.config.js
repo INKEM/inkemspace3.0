@@ -2,6 +2,7 @@ import { pageFonts } from './src/plugins/pageFonts'
 import { defineConfig } from 'astro/config'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { remarkReadingTime } from './src/plugins/remarkReadingTime'
+import { remarkThoughts } from './src/plugins/remarkThoughts'
 import { rehypeMermaid } from './src/plugins/rehypeMermaid'
 import { rehypeCodeBlock } from './src/plugins/rehypeCodeBlock'
 import { rehypeTableBlock } from './src/plugins/rehypeTableBlock'
@@ -77,7 +78,14 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     smartypants: false,
-    remarkPlugins: [remarkMath, remarkDirective, remarkEmbed, remarkSpoiler, remarkReadingTime],
+    remarkPlugins: [
+      remarkMath,
+      remarkDirective,
+      remarkEmbed,
+      remarkSpoiler,
+      remarkReadingTime,
+      remarkThoughts,
+    ],
     rehypePlugins: [
       rehypeHeadingIds,
       rehypeKatex,

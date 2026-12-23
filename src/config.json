@@ -91,6 +91,12 @@
       "icon": "icon-pen"
     },
     {
+      "name": "思想",
+      "english": "Atlas",
+      "link": "/thoughts",
+      "icon": "icon-pantone"
+    },
+    {
       "name": "文集",
       "english": "Collections",
       "link": "/lanshan",
