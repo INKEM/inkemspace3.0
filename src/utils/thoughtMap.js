@@ -1,24 +1,16 @@
 import { surveyTerrain } from './terrain'
-import { getDefaultStore } from 'jotai/vanilla'
-import { themeAtom } from '@/store/theme'
-import { changePageTheme } from '@/utils/theme'
 
-// 正文只渲染一次，旁注复制已转义的文章节点。SVG 里的题字单独转义。
+// 从每条思想的详情中读取原文与旁证，地图节点和虚线对读复用同一份内容。
 const $ = (selector) => document.querySelector(selector)
 const root = document.documentElement,
   atlas = $('#map'),
   detail = $('#detail'),
-  reader = $('#reading'),
-  years = $('#years')
+  reader = $('#reading')
 const { positions, edges } = JSON.parse(atlas.dataset.layout)
 const n = Object.create(null)
-for (const entry of years.querySelectorAll('[data-idea]')) {
-  n[entry.dataset.idea] = {
-    entry,
-    short: entry.dataset.short,
-    title: entry.querySelector('h3 a').textContent.trim(),
-    k: entry.dataset.kind,
-  }
+for (const entry of atlas.querySelectorAll('[data-idea]')) {
+  const { idea, short, title, kind } = entry.dataset
+  n[idea] = { entry, short, title, k: kind }
 }
 const escapeText = (s) =>
   s
@@ -39,7 +31,6 @@ function color() {
   ink = dark ? '#f6efdf' : '#272722'
   gold = dark ? '#a59986' : '#8c785f'
   leaf = dark ? '#b1b5ac' : '#505a51'
-  $('#night').setAttribute('aria-pressed', dark)
 }
 const F = (s, x, y, z = 1, a = 0) =>
   '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + z + ')">' + s + '</g>'
@@ -887,7 +878,6 @@ function select(id) {
   fixed = id
   readNode()
   draw()
-  revealExcerpt()
   const p = lookup[id]
   if (!intersects(atScreen(p), -22)) fly(p.x, p.y, z)
 }
@@ -896,7 +886,6 @@ function openLink(id) {
   inspected = id
   present()
   draw()
-  revealExcerpt()
 }
 function home() {
   clear()
@@ -980,7 +969,6 @@ canvas.addEventListener(
   'wheel',
   (e) => {
     if (!e.deltaY) return
-    if (!immersive() && !e.ctrlKey) return
     if (e.deltaY > 0 && z <= 1 && !e.ctrlKey) return
     e.preventDefault()
     const a = local(e)
@@ -1023,7 +1011,7 @@ canvas.onkeydown = (e) => {
   e.preventDefault()
 }
 
-// 点题字选读，点关系线对读两端。沿用普通页的出处、附表和旁证。
+// 点题字选读，点关系线对读两端。
 function excerpt(id) {
   const container = document.createElement('section')
   for (const el of n[id].entry.querySelectorAll('.excerpt,.source-link'))
@@ -1073,36 +1061,6 @@ function present() {
   story.replaceChildren(pair, explanation)
   reader.scrollTop = 0
 }
-function immersive() {
-  return root.classList.contains('immersive')
-}
-
-// 常规页只让出一小段空间给原文开头，保持选点附近仍可见。
-function revealExcerpt() {
-  if (immersive() || detail.hidden) return
-  const area = detail.getBoundingClientRect()
-  const reveal = min(innerHeight * 0.27, 175)
-  const scrollBy = area.top + reveal - innerHeight
-  if (scrollBy > 0) window.scrollBy({ top: scrollBy, behavior: reduced() ? 'instant' : 'smooth' })
-  else if (area.top < 0)
-    window.scrollBy({ top: area.top - 20, behavior: reduced() ? 'instant' : 'smooth' })
-}
-let priorScroll = 0
-function toggleMode(next) {
-  if (next) priorScroll = window.scrollY
-  if (!next && document.fullscreenElement) document.exitFullscreen().catch(() => {})
-  root.classList.toggle('immersive', next)
-  $('#mode').setAttribute('aria-pressed', next)
-  $('#guide .desktop').textContent = next ? '滚轮缩放，拖动平移' : 'Ctrl + 滚轮缩放，拖动平移'
-  if (!next) window.scrollTo({ top: priorScroll, behavior: 'instant' })
-}
-$('.miniature').append($('body>.mast .signature').cloneNode(true))
-$('#mode').onclick = () => toggleMode(!immersive())
-$('#night').onclick = () => {
-  const theme = dark ? 'light' : 'dark'
-  getDefaultStore().set(themeAtom, theme)
-  changePageTheme(theme)
-}
 new MutationObserver(() => {
   if (dark === (root.dataset.theme === 'dark')) return
   color()
@@ -1114,61 +1072,10 @@ $('#dismiss').onclick = () => {
   canvas.focus({ preventScroll: true })
 }
 document.addEventListener('keydown', (e) => {
-  if (
-    e.key !== 'Escape' ||
-    e.defaultPrevented ||
-    document.fullscreenElement ||
-    (!immersive() && !atlas.contains(e.target) && e.target !== document.body)
-  )
-    return
-  if (!detail.hidden) $('#dismiss').click()
-  else if (immersive()) {
-    $('#mode').click()
-    $('#mode').focus({ preventScroll: true })
+  if (e.key === 'Escape' && !e.defaultPrevented && !document.fullscreenElement && !detail.hidden) {
+    $('#dismiss').click()
   }
 })
-const full = $('#full')
-full.hidden = !document.fullscreenEnabled || !root.requestFullscreen
-full.onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen()
-    else await root.requestFullscreen()
-  } catch {
-    full.hidden = true
-  }
-}
-document.addEventListener('fullscreenchange', () => {
-  full.title = document.fullscreenElement ? '退出浏览器全屏' : '浏览器全屏'
-  full.setAttribute('aria-label', full.title)
-})
-
-// 常规页提供可搜索的作品索引，也是键盘浏览和无脚本阅读的入口。
-const search = $('#find-idea')
-const origins = Array.from(years.querySelectorAll('.origin'))
-const normalize = (text) => text.toLowerCase().replace(/\s/g, '')
-function filterIndex() {
-  const query = normalize(search.value)
-  for (const origin of origins) {
-    const matchesWork = normalize(origin.querySelector('h2').textContent).includes(query)
-    const entries = origin.querySelectorAll('article')
-    for (const entry of entries)
-      entry.hidden =
-        !matchesWork && !normalize(entry.textContent + ' ' + entry.dataset.short).includes(query)
-    origin.hidden = !matchesWork && !origin.querySelector('article:not([hidden])')
-  }
-  $('#no-result').hidden = origins.some((o) => !o.hidden)
-  $('#wander').disabled = !years.querySelector('article:not([hidden])')
-}
-search.oninput = filterIndex
-$('#wander').onclick = () => {
-  const ids = Object.keys(n).filter((id) => !n[id].entry.hidden)
-  if (ids.length > 1 && ids.includes(fixed)) ids.splice(ids.indexOf(fixed), 1)
-  if (ids.length) openIdea(ids[Math.floor(Math.random() * ids.length)])
-}
-function openIdea(id) {
-  if (!immersive()) toggleMode(true)
-  select(id)
-}
 atlas.addEventListener('click', (event) => {
   const link = event.target.closest('[data-ref]')
   if (
@@ -1182,28 +1089,16 @@ atlas.addEventListener('click', (event) => {
   )
     return
   event.preventDefault()
-  if (years.contains(link)) openIdea(link.dataset.ref)
-  else select(link.dataset.ref)
+  select(link.dataset.ref)
   if (event.detail === 0) reader.focus({ preventScroll: true })
 })
 function navigate() {
-  const hash = location.hash.slice(1)
-  if (hash === 'years' || hash.startsWith('work-')) {
-    toggleMode(false)
-    years.open = true
-    search.value = ''
-    filterIndex()
-    const target = origins.find((el) => el.id === hash) ?? years
-    target.scrollIntoView({ behavior: 'instant' })
-  } else if (hash.startsWith('idea-') && n[hash.slice(5)]) openIdea(hash.slice(5))
-  else if (hash === 'atlas') toggleMode(true)
+  const id = location.hash.slice(6)
+  if (location.hash.startsWith('#idea-') && n[id]) select(id)
 }
 window.addEventListener('hashchange', navigate)
 if (Object.keys(n).length) {
   $('#spread').hidden = false
-  $('.maptools').hidden = false
-  $('.lookup').hidden = false
-  toggleMode(true)
   resize()
   rebuild()
   const terrain = surveyTerrain(points, segments, W, H)

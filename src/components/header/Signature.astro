@@ -1,0 +1,24 @@
+---
+import { site } from '@/config.json'
+---
+
+<span class="signature">
+  <span class="name"
+    ><img
+      fetchpriority="high"
+      src="/ink/logotype.png"
+      alt={site.title}
+      width="598"
+      height="175"
+    /></span
+  >
+  <svg class="seal" viewBox="0 0 32 32" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M2 2Q4 .6 9 1.2L28 .8Q31 1 31 4L30.5 28Q30.5 31 28 31L4 30.7Q.5 31 1 28L.8 5Q.7 3 2 2"
+    ></path>
+    <g fill="none" stroke="var(--paper)" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M9.7 5h12.9l-.2 8.6H9.8zM4.7 17.7h9.5v9H5ZM18 17.6l9.1-.2-.1 9.1-9.2.1Z"></path>
+    </g>
+  </svg>
+</span>

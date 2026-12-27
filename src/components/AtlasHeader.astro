@@ -1,0 +1,197 @@
+---
+import { site } from '@/config.json'
+import AtlasTabs from './AtlasTabs.astro'
+import Signature from './header/Signature.astro'
+
+interface Props {
+  title: '思想' | '经历'
+}
+const { title } = Astro.props
+---
+
+<header id="atlas-header">
+  <div class="crest">
+    <a href="/" class="mast mini" aria-label={site.title + '首页'}><Signature /></a>
+    <h1>图谱<span class="sr-only"> · {title}</span></h1>
+  </div>
+  <AtlasTabs />
+  <div class="atlas-tools">
+    <button id="inkmode" title="切换亮暗" aria-label="切换亮暗" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><circle cx="12" cy="12" r="9"></circle><path
+          d="M12 3a9 9 0 0 1 0 18Z"
+          fill="currentColor"
+          stroke="none"></path></svg
+      >
+    </button>
+    <button id="enlarge" title="浏览器全屏" aria-label="浏览器全屏" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="expand" d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"></path>
+        <path class="shrink" d="M3 9H9V3 M15 3V9H21 M21 15H15V21 M9 21V15H3"></path>
+      </svg>
+    </button>
+    <a class="to-blog" href="/"
+      >返回博客 <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M5 19L18 6M6 6H18V18"></path></svg
+      ></a
+    >
+  </div>
+</header>
+<script>
+  import '@/utils/atlasHeader.js'
+</script>
+<style is:global>
+  /* 两页共用同一版心，保留窄屏上的返回入口。 */
+  #map,
+  #journey {
+    --edge: clamp(22px, 3.5vw, 58px);
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: max(env(safe-area-inset-left), var(--edge))
+      max(env(safe-area-inset-right), var(--edge));
+    padding-top: env(safe-area-inset-top);
+  }
+  #atlas-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 74px;
+    color: var(--ink);
+  }
+  #journey #atlas-header {
+    box-shadow: inset 0 -1px var(--rule);
+  }
+  #atlas-header :is(.crest, .atlas-tools, .to-blog, button) {
+    display: flex;
+    align-items: center;
+  }
+  #atlas-header .crest {
+    gap: 18px;
+  }
+  #atlas-header .mini {
+    min-height: 0;
+    width: auto;
+    border: 0;
+  }
+  #atlas-header .signature {
+    gap: 4px;
+  }
+  #atlas-header .name {
+    width: 118px;
+  }
+  #atlas-header .seal {
+    width: 18px;
+    height: 18px;
+    margin-top: 6px;
+  }
+  #atlas-header h1 {
+    font-size: 21px;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    padding-left: 18px;
+    border-left: 1px solid var(--rule);
+  }
+  #atlas-header .atlas-tools {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  #atlas-header button {
+    justify-content: center;
+    width: 36px;
+    height: 38px;
+  }
+  #atlas-header button[hidden],
+  #atlas-header .shrink,
+  :fullscreen #atlas-header .expand {
+    display: none;
+  }
+  :fullscreen #atlas-header .shrink {
+    display: block;
+  }
+  #atlas-header svg:not(.seal) {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  #atlas-header #inkmode svg {
+    width: 21px;
+    height: 21px;
+  }
+  [data-theme='dark'] #inkmode svg {
+    transform: rotate(180deg);
+  }
+  #atlas-header .to-blog {
+    gap: 6px;
+    white-space: nowrap;
+    border-left: 1px solid var(--rule);
+    line-height: 1.25;
+    font-size: 15px;
+    padding-left: 18px;
+    margin-left: 10px;
+  }
+  @media (max-width: 860px) {
+    #map,
+    #journey {
+      --edge: 18px;
+    }
+    #atlas-header {
+      min-height: 60px;
+    }
+    #atlas-header .name {
+      display: none;
+    }
+    #atlas-header .crest {
+      gap: 7px;
+    }
+    #atlas-header h1 {
+      font-size: 17px;
+      padding-left: 0;
+      border: 0;
+    }
+    #atlas-header .seal {
+      width: 21px;
+      height: 21px;
+      margin: 0;
+    }
+    #atlas-header .to-blog {
+      padding-left: 10px;
+      margin-left: 3px;
+      font-size: 14px;
+    }
+    #atlas-header .atlas-tools {
+      gap: 2px;
+    }
+  }
+  @media (max-width: 520px) {
+    #map,
+    #journey {
+      --edge: 13px;
+    }
+    #atlas-header {
+      grid-template-columns: auto 1fr auto;
+    }
+    #atlas-header button {
+      width: 32px;
+    }
+    #atlas-header .to-blog {
+      gap: 2px;
+      padding-left: 8px;
+    }
+  }
+  @media (max-width: 395px) {
+    #atlas-header h1 {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      overflow: hidden;
+    }
+  }
+  @media (max-height: 540px) and (orientation: landscape) {
+    #atlas-header {
+      min-height: 46px;
+    }
+  }
+</style>

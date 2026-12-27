@@ -15,6 +15,7 @@ import codeStyles from '@/styles/shiki.css?raw'
 import Analytics from '@vercel/analytics/astro'
 
 export interface Props {
+  atlas?: boolean
   features?: { katex: boolean; shiki: boolean; mermaid: boolean }
   title?: string
   author?: string
@@ -22,7 +23,7 @@ export interface Props {
   image?: string
 }
 
-const { title, author, description, image, features } = Astro.props
+const { title, author, description, image, features, atlas } = Astro.props
 ---
 
 <!doctype html>
@@ -55,8 +56,9 @@ const { title, author, description, image, features } = Astro.props
     </script>
   </head>
   <body id="top">
-    <Masthead />
+    <a class="skip" href="#main">跳到正文</a>
+    {!atlas && <Masthead />}
     <main id="main"><slot /></main>
-    <Footer />
+    {!atlas && <Footer />}
   </body>
 </html>

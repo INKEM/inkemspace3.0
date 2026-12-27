@@ -1,0 +1,219 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import AtlasHeader from '@/components/AtlasHeader.astro'
+import Arrow from '@/components/Arrow.astro'
+import { getSortedNotes } from '@/utils/content'
+import { workTitle, workDate, workNumber } from '@/utils/works'
+import { inAtlas, indexThoughts } from '@/utils/thoughts'
+import { epochs, threads } from '@/data/experiences'
+import { indexExperiences, timeline } from '@/utils/experiences'
+import '@/styles/experiences.css'
+
+const works = await Promise.all(
+  (await getSortedNotes()).filter(inAtlas).map(async (note) => {
+    const { remarkPluginFrontmatter } = await note.render()
+    return {
+      note,
+      title: workTitle(note),
+      serial: workNumber(note),
+      date: workDate(note.data.date),
+      url: '/notes/' + note.slug + '/',
+      paragraphs: remarkPluginFrontmatter.thoughtParagraphs,
+    }
+  }),
+)
+const ideas = indexThoughts(works)
+const events = indexExperiences(works)
+const periods = timeline()
+const names: Record<string, string> = {
+  '0-前言': '我 · 前言',
+  'amphibious-robot-project': '大创纪实',
+  'reflections-at-twenty': '20岁沉思录',
+  'a-year-of-blogging': '我写博客的这一年',
+  '2025-in-review': '2025年度总结',
+  'march-rhapsody': '三月狂想录',
+}
+---
+
+<PageLayout
+  atlas
+  title="经历 · 图谱"
+  description="沿着练琴、写作、求学与相遇的线索，读一杯为品在作品里写过的往事。"
+>
+  <section
+    id="journey"
+    data-pagefind-ignore
+    data-records={JSON.stringify({
+      events: periods,
+      threads,
+      epochs: epochs.map(({ id, title, start }) => ({ id, title, start })),
+    })}
+  >
+    <AtlasHeader title="经历" />
+    <div class="journey-bar" hidden>
+      <div class="views">
+        <button data-mode="lines"
+          ><svg viewBox="0 0 24 24"
+            ><path d="M3 2V22H5V2ZM19 2V22H21V2ZM5 5H19M5 19H19M5 14Q9 9 12 12T19 11"></path></svg
+          >线索</button
+        ><button data-mode="years"
+          ><svg viewBox="0 0 24 24"
+            ><path d="M2 5H5M2 12H5M2 19H5M9 5H22M9 12H22M9 19H22"></path></svg
+          >年谱</button
+        >
+      </div>
+      <div class="eras">
+        <button data-era="">全程</button>{
+          epochs.map((e) => <button data-era={e.id}>{e.title}</button>)
+        }
+      </div>
+      <div class="axis-tools">
+        <div class="axis-zoom" role="group" aria-label="横轴缩放">
+          <button data-zoom="out" aria-label="缩小横轴" title="缩小横轴（−）"
+            ><svg viewBox="0 0 20 20"><path d="M3 10H17"></path></svg></button
+          >
+          <button
+            data-zoom="reset"
+            aria-label="恢复原比例并定位选中经历"
+            title="恢复原比例并定位选中经历（0）">100%</button
+          >
+          <button data-zoom="in" aria-label="放大横轴" title="放大横轴（+）"
+            ><svg viewBox="0 0 20 20"><path d="M3 10H17M10 3V17"></path></svg></button
+          >
+          <button data-zoom="fit" title="显示当前范围的全部经历（Home）">全图</button>
+        </div>
+        <label class="pick-line"
+          ><select aria-label="选择一条线索"
+            ><option value="">全部线索</option>{
+              threads.map((t) => <option value={t.id}>{t.name}</option>)
+            }</select
+          ><svg viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"></path></svg></label
+        >
+      </div>
+    </div>
+    <div class="journey-frame" hidden>
+      <div
+        id="railway"
+        tabindex="0"
+        aria-label="经历线索，滚轮或加减键缩放横轴，0 键复原。拖动平移，选择题字读经历"
+      >
+        <div id="weave"></div>
+      </div>
+      {
+        ['', 'right', 'bottom', 'bottom right'].map((cls) => (
+          <svg class={'corner ' + cls} viewBox="0 0 44 34" aria-hidden="true">
+            <path d="M0 34V0H44 M0 24H10V0 M0 12H21V0" />
+          </svg>
+        ))
+      }
+    </div>
+    <div class="journey-key" hidden>
+      <div class="routes"></div>
+      <div class="signs">
+        <span><i></i>确日</span><span><i></i>时期</span><span><i></i>相对时间</span><span
+          ><i></i>交织</span
+        ><span><i></i>相隔一段</span><span>疏密不计时长</span>
+      </div>
+    </div>
+    <div id="annals">
+      {
+        epochs.map((era) => (
+          <section data-year={era.id}>
+            <>
+              <h2>{era.title}</h2>
+              <div>
+                {events
+                  .filter((_, i) => periods[i].epoch === era.id)
+                  .map((e) => (
+                    <a href={'#' + e.id} data-event={e.id}>
+                      <span>{e.when}</span>
+                      {e.title}
+                      <Arrow />
+                    </a>
+                  ))}
+              </div>
+            </>
+          </section>
+        ))
+      }
+    </div>
+    <div id="read-space">
+      <div id="episodes" aria-live="polite">
+        {
+          events.map((e) => {
+            const idea = e.idea && ideas.find((i) => i.id === e.idea)
+            const icon =
+              e.icon ?? works.find((w) => w.note.slug === e.sources[0][0])?.note.data.icon ?? 'cup'
+            const refs = e.references.filter(
+              (s, i) => e.references.findIndex((u) => u.slug === s.slug) === i,
+            )
+            return (
+              <article id={e.id}>
+                <div class="entry-title">
+                  <>
+                    <h2>{e.title}</h2>
+                    <span>{e.when}</span>
+                  </>
+                </div>
+                <div class="scene">
+                  <>
+                    <p>{e.summary}</p>
+                    <img
+                      class="small"
+                      src={'/ink/' + icon + '.svg'}
+                      alt=""
+                      width="108"
+                      height="90"
+                    />
+                  </>
+                </div>
+                <div class="evidence">
+                  {refs.map((ref) => (
+                    <span class="source-group">
+                      <a target="_blank" rel="noreferrer" href={ref.url}>
+                        《{names[ref.slug] || ref.title}》<time>记于 {ref.date}</time>
+                        <svg viewBox="0 0 24 24">
+                          <path d="M5 19L18 6M6 6H18V18" />
+                        </svg>
+                      </a>
+                      {e.references
+                        .filter((p) => p.slug === ref.slug && p.url !== ref.url)
+                        .map((p, i) => (
+                          <a
+                            class="next-ref"
+                            target="_blank"
+                            rel="noreferrer"
+                            href={p.url}
+                            aria-label={ref.title + '，相关段落 ' + (i + 2)}
+                          >
+                            第 {i + 2} 处
+                          </a>
+                        ))}
+                    </span>
+                  ))}
+                </div>
+                {idea && (
+                  <a class="into-idea" href={'/thoughts/#idea-' + idea.id}>
+                    <em>思想</em>
+                    {idea.title}
+                    <Arrow />
+                  </a>
+                )}
+              </article>
+            )
+          })
+        }
+        <div class="stepper" hidden>
+          <button data-step="-1" aria-label="上一件经历"><Arrow /></button><button
+            data-step="1"
+            aria-label="下一件经历"><Arrow /></button
+          >
+        </div>
+      </div>
+      <aside id="related-events" hidden></aside>
+    </div>
+  </section>
+</PageLayout>
+<script>
+  import '@/utils/experienceView.js'
+</script>

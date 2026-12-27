@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro'
+import AtlasHeader from '@/components/AtlasHeader.astro'
 import Arrow from '@/components/Arrow.astro'
 import { getSortedNotes } from '@/utils/content'
 import { workDate, workNumber, workTitle } from '@/utils/works'
@@ -43,41 +44,13 @@ const caption = (id: string, title: string) =>
 ---
 
 <PageLayout
+  atlas
   title="思想空间"
   description="沿着作品中的思想与联系漫游，从无聊的四个象限到爱情中的目的性，回到每一处原文。"
 >
-  <section id="map" class="wrap" data-pagefind-ignore data-layout={JSON.stringify(layout)}>
-    <div class="bar">
-      <div class="heading">
-        <div class="mast miniature" aria-hidden="true"></div><h1>思想空间</h1>
-      </div>
-      <div class="maptools" hidden>
-        <button id="night" aria-label="切换亮暗" title="切换亮暗"
-          ><svg viewBox="0 0 24 24"
-            ><circle cx="12" cy="12" r="9"></circle><path
-              d="M12 3a9 9 0 0 1 0 18Z"
-              fill="currentColor"
-              stroke="none"></path></svg
-          ></button
-        >
-        <button id="full" aria-label="浏览器全屏" title="浏览器全屏" hidden
-          ><svg viewBox="0 0 24 24"
-            ><path class="expand" d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"></path><path
-              class="shrink"
-              d="M3 9H9V3 M15 3V9H21 M21 15H15V21 M9 21V15H3"></path></svg
-          ></button
-        >
-        <button id="mode" aria-pressed="true">
-          <svg viewBox="0 0 24 24" class="enter"
-            ><path d="M3 10V4H9 M15 20H21V14 M3 4L10 11 M14 13L21 20"></path></svg
-          >
-          <svg viewBox="0 0 24 24" class="leave"
-            ><path d="M10 4V11H3 M21 13H14V20 M3 4L10 11 M14 13L21 20"></path></svg
-          >
-          <span class="enter">沉浸看图</span><span class="leave">返回页面</span>
-        </button>
-      </div>
-    </div>
+  <section id="map" data-pagefind-ignore data-layout={JSON.stringify(layout)}>
+    <AtlasHeader title="思想" />
+    <noscript>查看思想地图需要启用 JavaScript。</noscript>
     <div id="spread" hidden>
       <div id="scroll">
         <div
@@ -123,116 +96,86 @@ const caption = (id: string, title: string) =>
       </aside>
     </div>
 
-    <details id="years">
-      <summary>按作品查阅</summary>
-      <div class="lookup" hidden>
-        <input
-          id="find-idea"
-          type="search"
-          placeholder="搜索思想、原文与作品"
-          aria-label="搜索思想、原文与作品"
-        />
-        <button id="wander">随读一则</button>
-      </div>
-      <p id="no-result" hidden>没有找到相应的思想或原句。</p>
-      {
-        works.map((w) => {
-          const items = ideas.filter((i) => i.work === w)
-          return (
-            <section class="origin" id={'work-' + w.serial}>
-              <h2>
-                <>
-                  <time>{w.date}</time>
-                  <a href={w.url}>
-                    Nº {w.serial}　{w.title} <Arrow />
-                  </a>
-                </>
-              </h2>
-              {items.map((idea) => (
-                <article
-                  class="entry"
-                  id={'idea-' + idea.id}
-                  data-idea={idea.id}
-                  data-kind={idea.kind}
-                  data-short={caption(idea.id, idea.title)}
-                >
-                  <h3>
-                    <a href={'#idea-' + idea.id} data-ref={idea.id}>
-                      {idea.title}
-                    </a>
-                    <small>{idea.kind}</small>
-                  </h3>
-                  <p class="excerpt">{idea.sources[0].text}</p>
-                  <a
-                    class="source-link"
-                    href={w.url + '#' + idea.sources[0].id}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <em>Nº {w.serial}</em>
-                    <span>{w.title}</span>
-                    <Arrow />
-                  </a>
-                  {(matrices[idea.id] || idea.id === 'purpose' || idea.sources.length > 1) && (
-                    <details class="supplement">
-                      <summary>
-                        {matrices[idea.id]
-                          ? '查看四象限与原文'
-                          : idea.id === 'purpose'
-                            ? '查看解读与原文'
-                            : '更多原文'}
-                      </summary>
-                      {matrices[idea.id] && (
-                        <figure>
-                          <table aria-label={idea.title}>
-                            <tbody>
-                              {matrices[idea.id].map((row, r) => (
-                                <tr>
-                                  {row.map((cell, c) =>
-                                    r === 0 || c === 0 ? (
-                                      <th scope={r ? 'row' : 'col'}>{cell}</th>
-                                    ) : (
-                                      <td>{cell}</td>
-                                    ),
-                                  )}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                          <figcaption>据正文整理，格内文字为概括</figcaption>
-                        </figure>
-                      )}
-                      {idea.id === 'purpose' && (
-                        <p class="digest">
-                          文中担心，在小而固定的社交圈里，想找伴侣的人可能还没来得及认识对方，就先问起两件事。她适合我吗？我要怎样表现，才能让她也觉得我合适？前一个问题改变了观察对方的眼光，后一个问题改变了呈现自己的方式。
-                        </p>
-                      )}
+    {
+      ideas.map((idea) => {
+        const w = idea.work
+        return (
+          <article
+            hidden
+            id={'idea-' + idea.id}
+            data-idea={idea.id}
+            data-kind={idea.kind}
+            data-title={idea.title}
+            data-short={caption(idea.id, idea.title)}
+          >
+            <p class="excerpt">{idea.sources[0].text}</p>
+            <a
+              class="source-link"
+              href={w.url + '#' + idea.sources[0].id}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <em>Nº {w.serial}</em>
+              <span>{w.title}</span>
+              <Arrow />
+            </a>
+            {(matrices[idea.id] || idea.id === 'purpose' || idea.sources.length > 1) && (
+              <details class="supplement">
+                <summary>
+                  {matrices[idea.id]
+                    ? '查看四象限与原文'
+                    : idea.id === 'purpose'
+                      ? '查看解读与原文'
+                      : '更多原文'}
+                </summary>
+                {matrices[idea.id] && (
+                  <figure>
+                    <table aria-label={idea.title}>
+                      <tbody>
+                        {matrices[idea.id].map((row, r) => (
+                          <tr>
+                            {row.map((cell, c) =>
+                              r === 0 || c === 0 ? (
+                                <th scope={r ? 'row' : 'col'}>{cell}</th>
+                              ) : (
+                                <td>{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <figcaption>据正文整理，格内文字为概括</figcaption>
+                  </figure>
+                )}
+                {idea.id === 'purpose' && (
+                  <p class="digest">
+                    文中担心，在小而固定的社交圈里，想找伴侣的人可能还没来得及认识对方，就先问起两件事。她适合我吗？我要怎样表现，才能让她也觉得我合适？前一个问题改变了观察对方的眼光，后一个问题改变了呈现自己的方式。
+                  </p>
+                )}
 
-                      {idea.sources.slice(1).map((p: { id: string; text: string }) => (
-                        <a href={w.url + '#' + p.id} target="_blank" rel="noopener noreferrer">
-                          {p.text} <Arrow />
-                        </a>
-                      ))}
-                    </details>
-                  )}
-                  <div class="links">
-                    {idea.related.map(({ target, why }: { target: typeof idea; why: string }) => (
-                      <a href={'#idea-' + target.id} data-ref={target.id}>
-                        <strong>
-                          {target.title}
-                          <Arrow />
-                        </strong>
-                        <small>{why}</small>
-                      </a>
-                    ))}
-                  </div>
-                </article>
+                {idea.sources.slice(1).map((p: { id: string; text: string }) => (
+                  <a href={w.url + '#' + p.id} target="_blank" rel="noopener noreferrer">
+                    {p.text} <Arrow />
+                  </a>
+                ))}
+              </details>
+            )}
+            <div class="links">
+              {idea.related.map(({ target, why }: { target: typeof idea; why: string }) => (
+                <a href={'#idea-' + target.id} data-ref={target.id}>
+                  <strong>
+                    {target.title}
+                    <Arrow />
+                  </strong>
+                  <small>{why}</small>
+                </a>
               ))}
-            </section>
-          )
-        })
-      }
-    </details>
+            </div>
+          </article>
+        )
+      })
+    }
   </section>
 </PageLayout>
 <script>
