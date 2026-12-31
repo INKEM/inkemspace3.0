@@ -1,21 +1,30 @@
 ---
+import { first, second, type Book } from '@/data/collections'
+import { poems } from '@/data/volume-02'
 import Arrow from '@/components/Arrow.astro'
 import { preface, main, unfinished, gifts } from '@/data/lanshan'
 
 interface Props {
   slug: string
+  book?: Book
 }
-const { slug } = Astro.props
+const { slug, book = first } = Astro.props
+const sequence =
+  book.path === second.path
+    ? poems
+    : [
+        ...preface,
+        ...main,
+        { slug: 'gleanings', title: '拾遗', href: '/lanshan/gleanings/' },
+        ...unfinished,
+        { slug: 'playful', title: '戏作', href: '/lanshan/playful/' },
+        ...gifts,
+      ]
 const pages = [
-  { slug: 'cover', title: '封面', href: '/lanshan/' },
-  ...preface,
-  ...main,
-  { slug: 'gleanings', title: '拾遗', href: '/lanshan/gleanings/' },
-  ...unfinished,
-  { slug: 'playful', title: '戏作', href: '/lanshan/playful/' },
-  ...gifts,
-  { slug: 'letters', title: '卷末留言', href: '/lanshan/letters/' },
-  { slug: 'home', title: '回到选读', href: '/' },
+  { slug: 'cover', title: '封面', href: book.path + '/' },
+  ...sequence,
+  { slug: 'letters', title: '卷末留言', href: book.path + '/letters/' },
+  { slug: 'home', title: '返回文集', href: '/collections/' },
 ]
 const index = pages.findIndex((page) => page.slug === slug)
 const previous = pages[index - 1]

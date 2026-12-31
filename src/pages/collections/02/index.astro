@@ -1,0 +1,33 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import MoonWindow from '@/components/lanshan/MoonWindow.astro'
+import Arrow from '@/components/Arrow.astro'
+import { second } from '@/data/collections'
+import { poems } from '@/data/volume-02'
+import { excerpt } from '@/utils/lanshan'
+
+const { quote } = excerpt('zuigaolou', '也无妨，灯下影，镜中身。')
+---
+
+<BookLayout book={second}>
+  <section class="jacket open-volume">
+    <div class="jacket-left">
+      <a href="/collections/" class="bookno" aria-label="返回文集">
+        <span>文集</span>
+        <i lang="en">Collection</i>
+        <b>02</b>
+      </a>
+      <div class="inscription">
+        <h1><span class="sr-only">文集 </span>02</h1>
+        <span>一杯为品<span>著</span></span>
+      </div>
+      <div class="span-years" aria-label="始于 2025 年">2025 <span></span></div>
+    </div>
+    <figure><MoonWindow /><figcaption>{quote}</figcaption></figure>
+  </section>
+  <nav class="entry" aria-label="文集入口">
+    <a href={poems[0].href}>开始阅读 <Arrow /></a>
+    <a href={second.path + '/contents/'}>编年目录 <Arrow /></a>
+    <a href={second.path + '/letters/'}>卷末留言 <Arrow /></a>
+  </nav>
+</BookLayout>

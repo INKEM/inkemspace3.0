@@ -1,5 +1,7 @@
 import type { APIContext } from 'astro'
 import rss from '@astrojs/rss'
+import { poems } from '@/data/volume-02'
+import { manuscript } from '@/utils/lanshan'
 import { site } from '@/config.json'
 import { getLegacyEssayPath, getNewestPosts, getNoteExcerpt, getSortedNotes } from '@/utils/content'
 
@@ -13,6 +15,15 @@ export async function GET(context: APIContext) {
   const [posts, notes] = await Promise.all([getNewestPosts(), getSortedNotes()])
 
   const items = [
+    ...poems
+      .filter((work) => !work.reprint)
+      .map((work) => ({
+        link: work.href,
+        customData: guid(work.href.slice(0, -1)),
+        title: work.hint ? `${work.title}（${work.hint}）` : work.title,
+        pubDate: new Date(work.date.replaceAll('.', '-')),
+        description: manuscript(work).split('\n')[0],
+      })),
     ...posts.map((post) => ({
       link: `/posts/${post.slug}`,
       customData: guid(`/posts/${post.slug}`),

@@ -216,7 +216,8 @@
 .ygroup h2 {
   font: 400 clamp(60px, 6.6vw, 92px)/1 var(--latin);
   letter-spacing: -0.055em;
-  color: var(--pale);
+  color: var(--sub);
+  color: color-mix(in srgb, var(--ink) 50%, var(--paper));
   margin-left: -0.04em;
   font-variant-numeric: lining-nums;
 }
@@ -561,7 +562,7 @@
   .inscription > span {
     font-size: 13px;
   }
-  .span-years {
+  .jacket .span-years {
     position: absolute;
     top: 64%;
     left: 2%;
@@ -733,6 +734,8 @@
     margin-bottom: 42px;
   }
   .turn a {
+    max-width: none;
+    text-wrap: balance;
     gap: 7px;
     letter-spacing: 0.03em;
   }
@@ -1033,5 +1036,269 @@
   .subtoc,
   .entry {
     display: none;
+  }
+}
+
+/* 两册同置于一张对页，窄屏从上至下阅读。 */
+.volumes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: clamp(42px, 7vh, 84px) auto clamp(60px, 10vh, 112px);
+}
+.volume {
+  --gutter: clamp(32px, 4.8vw, 74px);
+  --column: min(100%, 460px);
+  position: relative;
+  padding: 10px var(--gutter);
+  min-width: 0;
+}
+.volume + .volume {
+  border-inline-start: 1px solid var(--rule);
+}
+.spread {
+  display: grid;
+  gap: clamp(20px, 3.8vh, 48px);
+  position: relative;
+  margin: auto;
+  max-width: var(--column);
+}
+.edition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.edition h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  color: var(--red);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+}
+.edition h2 span {
+  font: 400 26px/1 var(--latin);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.015em;
+}
+.edition .span-years {
+  font-size: 18px;
+  gap: 10px;
+  color: var(--sub);
+}
+.edition .span-years span {
+  width: 35px;
+}
+.spread-art {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  aspect-ratio: 1.54;
+}
+.spread-art .night {
+  width: 82%;
+}
+.book-title,
+.untitled {
+  position: absolute;
+  left: 1%;
+  pointer-events: none;
+}
+.book-title {
+  writing-mode: vertical-rl;
+  font-size: clamp(42px, 4.3vw, 65px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.1;
+  padding-top: 0.22em;
+  color: var(--ink);
+}
+.untitled {
+  font: 400 26cqi/1 var(--latin);
+  font-variant-numeric: lining-nums;
+  color: var(--pale);
+  letter-spacing: -0.04em;
+  left: -1%;
+}
+.spread-art .moon-window {
+  position: relative;
+  width: 77%;
+  translate: 3% 0;
+}
+.spread blockquote {
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: 0.09em;
+  font-size: clamp(16px, 1.38vw, 20px);
+  line-height: 2;
+  min-height: 4em;
+  display: grid;
+  align-content: center;
+}
+.read-volume,
+.to-contents {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  font-size: 16px;
+  gap: 12px;
+  min-height: 44px;
+  letter-spacing: 0.1em;
+}
+.read-volume {
+  color: var(--red);
+  font-weight: 600;
+}
+.to-contents {
+  position: absolute;
+  bottom: 10px;
+  right: var(--gutter);
+}
+.spread:hover .read-volume {
+  color: var(--deep);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spread-art .night {
+    transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .spread:is(:focus-visible, :hover) .night {
+    transform: translateY(-5px);
+  }
+}
+.open-volume .inscription h1 {
+  writing-mode: horizontal-tb;
+  color: var(--pale);
+  font: 400 clamp(150px, 17vw, 236px)/1.15 var(--latin);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.04em;
+  margin-left: -0.055em;
+}
+.open-volume .inscription {
+  gap: 26px;
+}
+.open-volume .inscription > span {
+  margin-bottom: 1em;
+}
+.open-volume .span-years span {
+  width: 72px;
+}
+.open-volume figure {
+  width: 56%;
+}
+.ordinal {
+  color: var(--red);
+  white-space: nowrap;
+}
+.rhyme {
+  font: 400 16px var(--serif);
+  letter-spacing: 0.17em;
+}
+.second-volume.wide-ci .ci-line {
+  display: block;
+}
+@media (max-width: 460px) {
+  .ci-line {
+    display: block;
+  }
+  .ci-line + br {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  .volume {
+    --gutter: 3.3vw;
+  }
+  .read-volume,
+  .to-contents {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .spread-art .night:not(.moon-window) {
+    width: 79%;
+  }
+  .open-volume .inscription {
+    gap: 12px;
+  }
+  .open-volume .inscription > span {
+    font-size: 14px;
+    margin-bottom: 0.7em;
+  }
+}
+@media (max-width: 690px) {
+  .volumes {
+    grid-template-columns: 1fr;
+    margin: 0 auto 24px;
+    max-width: 440px;
+  }
+  .volume {
+    --gutter: 4px;
+    padding: 28px var(--gutter) 20px;
+  }
+  .volume + .volume {
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .spread {
+    gap: 14px;
+  }
+  .edition h2 {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .edition h2 span {
+    font-size: 21px;
+  }
+  .edition .span-years {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .spread-art {
+    justify-self: center;
+    width: min(94%, 340px);
+    aspect-ratio: 1.65;
+  }
+  .book-title {
+    font-size: clamp(38px, 10.5vw, 50px);
+  }
+  .spread blockquote {
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 0;
+  }
+  .to-contents {
+    bottom: 20px;
+  }
+  .open-volume .inscription {
+    top: 27%;
+  }
+  .open-volume .inscription h1 {
+    font-size: clamp(72px, 21vw, 116px);
+  }
+  .open-volume .inscription > span {
+    margin: 0;
+    font-size: 12px;
+  }
+  .open-volume .night {
+    width: 67%;
+    right: -2%;
+  }
+  .open-volume .span-years span {
+    width: 42px;
+  }
+  .open-volume .span-years {
+    top: 60%;
+  }
+  .open-volume + .entry {
+    display: flex;
+  }
+  .open-volume + .entry a {
+    width: auto;
+  }
+  .second-volume article {
+    padding-top: 42px;
+  }
+  .rhyme {
+    font-size: 14px;
   }
 }

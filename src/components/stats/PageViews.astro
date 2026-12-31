@@ -1,5 +1,11 @@
+---
+interface Props {
+  counterPath?: string
+}
+---
+
 <span class="page-views" data-pagefind-ignore hidden>
-  <span data-page-views></span> 次浏览
+  <span data-page-views={Astro.props.counterPath ?? ''}></span> 次浏览
 </span>
 <style>
   .page-views {

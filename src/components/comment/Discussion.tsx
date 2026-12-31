@@ -143,7 +143,7 @@ export function Discussion({ thread }: { thread: string }) {
     <section className="cm cm-reader" aria-label="读者留言">
       <div className="cm-heading">
         <h2>
-          {thread === 'collection:lanshan' ? '读者来信' : '留言'}{' '}
+          {thread.startsWith('collection:') ? '读者来信' : '留言'}{' '}
           <small>{page ? String(page.items.length).padStart(2, '0') : '…'}</small>
         </h2>
         {local && (

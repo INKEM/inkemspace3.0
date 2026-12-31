@@ -1,5 +1,6 @@
 ---
 import BookLayout from '@/layouts/BookLayout.astro'
+import YearGroups from '@/components/lanshan/YearGroups.astro'
 import Row from '@/components/lanshan/ContentsRow.astro'
 import Arrow from '@/components/Arrow.astro'
 import { entries, preface, main, playful, unfinished, gifts } from '@/data/lanshan'
@@ -24,20 +25,7 @@ const years = [...new Set(main.map((work) => work.date.slice(0, 4)))]
     <a href="#gleanings">拾遗</a><a href="#friends">友人赠作</a>
   </nav>
   <section class="ygroup intro"><h2>卷首</h2><div><Row entry={preface[0]} /></div></section>
-  {
-    years.map((year) => (
-      <section class="ygroup" id={'y' + year}>
-        <h2>{year}</h2>
-        <div>
-          {main
-            .filter((work) => work.date.startsWith(year))
-            .map((entry) => (
-              <Row entry={entry} />
-            ))}
-        </div>
-      </section>
-    ))
-  }
+  <YearGroups works={main} />
   <section class="ygroup friends" id="gleanings">
     <h2><a href="/lanshan/gleanings/">拾遗 <Arrow /></a></h2>
     <div>

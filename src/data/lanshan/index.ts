@@ -1,40 +1,10 @@
-// 各部分按这里的次序编排，保留不可考的原始日期。调整篇序不会改变网址。
-type Manuscript = {
-  slug: string
-  title: string
-  date: string
-  hint?: string
-  kind: 'verse' | 'shi' | 'ci' | 'prose' | 'fiction' | 'drama' | 'suite' | 'group'
-}
+import { first, section } from '../collections'
 
-export const sections = {
-  preface: '卷首',
-  main: '正编',
-  unfinished: '未竟',
-  playful: '戏作',
-  gifts: '友人赠作',
-} as const
-
-function section(part: keyof typeof sections, manuscripts: Manuscript[]) {
-  return manuscripts.map((work, i) => ({
-    ...work,
-    part,
-    author: part === 'gifts' ? '徐陌筱' : '一杯为品',
-    number: part === 'preface' ? '' : String(i + 1).padStart(2, '0'),
-    href: part === 'playful' ? `/lanshan/playful/#${work.slug}` : `/lanshan/${work.slug}/`,
-  }))
-}
-export type Entry = ReturnType<typeof section>[number]
-
-export function dateLabel(date: string) {
-  return date === '2018/9.??.??' ? '2018 或 2019 年' : date.split('.?')[0]
-}
-
-export const preface = section('preface', [
+export const preface = section(first, 'preface', [
   { slug: 'preface', title: '【阑珊处】序', date: '2023.01.19', kind: 'verse' },
 ])
 
-export const main = section('main', [
+export const main = section(first, 'main', [
   { slug: 'huazhichan-1', title: '卜算子·花枝颤（其一）', date: '2019.07.17', kind: 'ci' },
   { slug: 'wuzhi', title: '无知', date: '2019.??.??', kind: 'shi' },
   { slug: 'suye', title: '苏夜行', date: '2020.07.05', kind: 'shi' },
@@ -67,11 +37,9 @@ export const main = section('main', [
   { slug: 'spring-2', title: '春天（二）', date: '2022.12.22', kind: 'verse' },
   { slug: 'seventeen', title: '十七岁的挽歌', date: '2023.01.17', kind: 'verse' },
   { slug: 'zeng-zhang-jun', title: '诉衷情·赠张君', date: '2023.04.11', kind: 'ci' },
-  { slug: 'zuigaolou', title: '醉高楼', date: '2025.03.01', kind: 'ci' },
-  { slug: 'shifeng', title: '西江月·始丰湖夜游', date: '2025.08.21', kind: 'ci' },
 ])
 
-export const unfinished = section('unfinished', [
+export const unfinished = section(first, 'unfinished', [
   { slug: 'moon-tragedy', title: '月亮悲剧（废稿）', date: '2018/9.??.??', kind: 'drama' },
   { slug: 'shaoguang', title: '无题（废稿）', date: '2019.??.??', kind: 'shi', hint: '四言诗' },
   {
@@ -83,13 +51,13 @@ export const unfinished = section('unfinished', [
   },
 ])
 
-export const playful = section('playful', [
+export const playful = section(first, 'playful', [
   { slug: 'friends', title: '假如朋友欺骗了你', date: '2017.??.??', kind: 'verse' },
   { slug: 'jueju', title: '绝句', date: '2022.08.01', kind: 'shi' },
   { slug: 'nanshou', title: '难受', date: '2022.12.26', kind: 'shi' },
 ])
 
-export const gifts = section('gifts', [
+export const gifts = section(first, 'gifts', [
   { slug: 'yongyule', title: '永遇乐·辛丑寿望平津', date: '2022.01.16', kind: 'ci' },
   { slug: 'gift-wuti', title: '无题', date: '2023.12.04', kind: 'shi' },
   { slug: 'wang-gong', title: '与王公十三首', date: '2025.01.17', kind: 'group' },

@@ -1,5 +1,7 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro'
+import MoonWindow from '@/components/lanshan/MoonWindow.astro'
+import { second } from '@/data/collections'
 import Lantern from '@/components/lanshan/Lantern.astro'
 import { excerpt } from '@/utils/lanshan'
 import Emblem from '@/components/notes/Emblem.astro'
@@ -16,9 +18,8 @@ const selections = (picks.length ? picks : notes.slice(0, 6)).map((note) => ({
   quote: note.data.quote ?? getNoteExcerpt(note),
 }))
 const featured = [
-  ...selections.slice(0, 1),
-  excerpt('zuigaolou', '也无妨，灯下影，镜中身。'),
-  ...selections.slice(1),
+  excerpt('linjiangxian', '终日不餐风与月，遑言笔下山河。'),
+  ...selections,
   excerpt('years', '我却接不出下一句诗\n关于描写丰收的诗\n关于描写你我的诗'),
 ]
 ---
@@ -46,14 +47,20 @@ const featured = [
                     <span>{item.note.data.series}</span>
                   </>
                 ) : (
-                  <span>阑珊处</span>
+                  <span>{item.book.label}</span>
                 )}
                 <span>·</span>
                 <span>{item.title}</span>
                 <Arrow />
               </div>
             </div>
-            {'note' in item ? <Emblem note={item.note} /> : <Lantern />}
+            {'note' in item ? (
+              <Emblem note={item.note} />
+            ) : item.book.path === second.path ? (
+              <MoonWindow />
+            ) : (
+              <Lantern />
+            )}
           </a>
         </li>
       ))

@@ -1,9 +1,11 @@
 ---
+import { first, type Book } from '@/data/collections'
 import PageLayout from './PageLayout.astro'
 import Arrow from '@/components/Arrow.astro'
 import '@/styles/lanshan.css'
 
 interface Props {
+  book?: Book
   title?: string
   description?: string
   author?: string
@@ -11,27 +13,28 @@ interface Props {
   directory?: boolean
 }
 
-const { title, description, author, item, directory } = Astro.props
-const pageTitle = !title ? '阑珊处' : title.includes('阑珊处') ? title : `${title} · 阑珊处`
+const { book = first, title, description, author, item, directory } = Astro.props
+const pageTitle = !title
+  ? book.label
+  : title.includes(book.label)
+    ? title
+    : `${title} · ${book.label}`
 ---
 
-<PageLayout
-  title={pageTitle}
-  author={author}
-  description={description ??
-    '一杯为品的文集《阑珊处》，收录 2017 至 2025 年的诗词、辞赋、微小说与友人赠作。'}
->
+<PageLayout title={pageTitle} author={author} description={description ?? book.description}>
   <div class="bookwrap">
     {
       title && (
         <nav class="booknav" aria-label="文集导航">
-          <a class="back" href="/lanshan/">
+          <a class="back" href={book.path + '/'}>
             <Arrow />
-            阑珊处
+            {book.label}
           </a>
           <a
             href={
-              directory ? '/lanshan/letters/' : '/lanshan/contents/' + (item ? '#item-' + item : '')
+              directory
+                ? book.path + '/letters/'
+                : book.path + '/contents/' + (item ? '#item-' + item : '')
             }
           >
             <svg

@@ -1,0 +1,83 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import Lantern from '@/components/lanshan/Lantern.astro'
+import MoonWindow from '@/components/lanshan/MoonWindow.astro'
+import Arrow from '@/components/Arrow.astro'
+import { first, second } from '@/data/collections'
+import { preface } from '@/data/lanshan'
+import { excerpt, manuscript } from '@/utils/lanshan'
+import '@/styles/lanshan.css'
+
+const volumes = [
+  {
+    book: first,
+    number: '01',
+    start: '2017',
+    end: '2023',
+    Art: Lantern,
+    lines: manuscript(preface[0]).split('\n').slice(-2),
+  },
+  {
+    book: second,
+    number: '02',
+    start: '2025',
+    end: '',
+    Art: MoonWindow,
+    lines: [excerpt('zuigaolou', '也无妨，灯下影，镜中身。').quote],
+  },
+]
+---
+
+<PageLayout title="文集" description="一杯为品的两册诗文。第一册《阑珊处》，第二册自 2025 年起。">
+  <div class="bookwrap">
+    <h1 class="sr-only">文集</h1>
+    <div class="volumes">
+      {
+        volumes.map(({ book, number, start, end, Art, lines }) => (
+          <section class="volume">
+            <a class="spread" href={book.path + '/'} aria-label={'阅读' + book.label}>
+              <div class="edition">
+                <h2>
+                  文集 <span>{number}</span>
+                </h2>
+                <div
+                  class="span-years"
+                  aria-label={end ? start + ' 至 ' + end + ' 年' : '始于 ' + start + ' 年'}
+                >
+                  {start}
+                  <span />
+                  {end}
+                </div>
+              </div>
+              <div class="spread-art">
+                {book === first ? (
+                  <span class="book-title">{book.label}</span>
+                ) : (
+                  <span class="untitled" aria-hidden="true">
+                    02
+                  </span>
+                )}
+                <Art />
+              </div>
+              <blockquote>
+                {lines.map((line) => (
+                  <span>{line}</span>
+                ))}
+              </blockquote>
+              <span class="read-volume">
+                阅读文集 <Arrow />
+              </span>
+            </a>
+            <a
+              class="to-contents"
+              href={book.path + '/contents/'}
+              aria-label={book.label + '编年目录'}
+            >
+              编年目录 <Arrow />
+            </a>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</PageLayout>

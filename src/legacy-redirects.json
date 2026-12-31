@@ -7,6 +7,8 @@
     "a-year-of-blogging": "/posts/个人随笔/千粉纪念我写博客的这一年"
   },
   "paths": {
+    "/lanshan/zuigaolou": "/collections/02/zuigaolou",
+    "/lanshan/shifeng": "/collections/02/shifeng",
     "/notes/0": "/notes",
     "/notes/1": "/notes",
     "/notes/tags/公告": "/notes",

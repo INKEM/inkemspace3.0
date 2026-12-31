@@ -1,7 +1,12 @@
-import { entries, type Entry } from '@/data/lanshan'
+import { entries } from '@/data/lanshan'
+import { poems } from '@/data/volume-02'
+import type { Entry } from '@/data/collections'
+
+const all = [...entries, ...poems]
+const sourcePath = (work: Entry) => `../data/${work.book.folder}/${work.slug}.txt`
 
 // 正文只在构建端读取。纯文本保留诗行、空行及原稿中的 ** 等符号。
-const sources = import.meta.glob<string>('../data/lanshan/*.txt', {
+const sources = import.meta.glob<string>(['../data/lanshan/*.txt', '../data/volume-02/*.txt'], {
   eager: true,
   import: 'default',
   query: '?raw',
@@ -9,18 +14,18 @@ const sources = import.meta.glob<string>('../data/lanshan/*.txt', {
 
 // 在构建时防止同名文件覆盖页面，以及录入正文后漏列目录。
 const slugs = new Set(['index', 'contents', 'gleanings', 'playful', 'letters'])
-for (const work of entries) {
-  if (slugs.has(work.slug)) throw new Error(`《阑珊处》网址重复：${work.slug}`)
+for (const work of all) {
+  if (slugs.has(work.slug)) throw new Error(`文集篇目标识重复：${work.slug}`)
   slugs.add(work.slug)
 }
 for (const path of Object.keys(sources)) {
-  if (!entries.some((work) => path.endsWith('/' + work.slug + '.txt'))) {
-    throw new Error(`《阑珊处》目录中没有对应的篇目：${path}`)
+  if (!all.some((work) => path === sourcePath(work))) {
+    throw new Error(`文集目录中没有对应的篇目：${path}`)
   }
 }
 
 export function manuscript(work: Entry) {
-  const source = sources[`../data/lanshan/${work.slug}.txt`]?.trim()
+  const source = sources[sourcePath(work)]?.trim()
   if (!source) throw new Error(`《${work.title}》缺少正文`)
   return source.replace(/\r\n/g, '\n')
 }
@@ -33,8 +38,8 @@ export function wordCount(works: Entry[]) {
 }
 
 export function excerpt(slug: string, quote: string) {
-  const work = entries.find((entry) => entry.slug === slug && entry.part === 'main')
-  if (!work || !manuscript(work).includes(quote)) throw new Error(`请核对《阑珊处》摘句：${slug}`)
+  const work = all.find((entry) => entry.slug === slug && entry.part === 'main')
+  if (!work || !manuscript(work).includes(quote)) throw new Error(`请核对文集摘句：${slug}`)
   return { ...work, quote }
 }
 

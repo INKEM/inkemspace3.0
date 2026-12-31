@@ -4,14 +4,16 @@ import { useEffect, useState } from 'react'
 import { useDebounceValue } from '@/hooks/useDebounceValue'
 import type { SearchWork } from './SearchButton'
 
-import { entries, sections, dateLabel } from '@/data/lanshan'
+import { entries } from '@/data/lanshan'
+import { poems } from '@/data/volume-02'
+import { sections, dateLabel } from '@/data/collections'
 
 // 和搜索面板一起按需加载篇目，正文由 Pagefind 建索引。
-const bookWorks = entries.map((entry) => ({
+const bookWorks = [...entries, ...poems].map((entry) => ({
   href: entry.href,
   title: entry.title,
   serial: entry.number,
-  series: '阑珊处 · ' + sections[entry.part],
+  series: entry.book.label + ' · ' + sections[entry.part],
   credit: [entry.slug === 'wuti' ? '' : entry.author, dateLabel(entry.date), entry.hint]
     .filter(Boolean)
     .join('　'),

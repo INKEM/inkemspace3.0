@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro'
+import ReadingSheet from '@/components/lanshan/ReadingSheet.astro'
+import { poems } from '@/data/volume-02'
+
+export const getStaticPaths = (() =>
+  poems.map((work) => ({
+    params: { slug: work.slug },
+    props: { work },
+  }))) satisfies GetStaticPaths
+---
+
+<ReadingSheet work={Astro.props.work} />

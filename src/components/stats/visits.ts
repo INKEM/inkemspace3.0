@@ -34,7 +34,7 @@ export async function countVisit(target: HTMLElement) {
   )
     return
   const article = document.querySelector<HTMLElement>('[data-page-views]')
-  const page = article ? location.pathname : null
+  const page = article ? article.dataset.pageViews || location.pathname : null
   let readOnly = true
   try {
     readOnly = isExcluded()

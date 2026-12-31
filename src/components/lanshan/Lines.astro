@@ -1,8 +1,9 @@
 ---
 interface Props {
   lines: string[]
+  bySentence?: boolean
 }
-const { lines } = Astro.props
+const { lines, bySentence } = Astro.props
 ---
 
 <p>
@@ -10,7 +11,9 @@ const { lines } = Astro.props
     lines.map((line, i) => (
       <>
         {i > 0 && <br />}
-        {line}
+        {bySentence
+          ? line.split(/(?<=[。！？])/u).map((sentence) => <span class="ci-line">{sentence}</span>)
+          : line}
       </>
     ))
   }

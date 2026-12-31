@@ -1,0 +1,21 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import YearGroups from '@/components/lanshan/YearGroups.astro'
+import Arrow from '@/components/Arrow.astro'
+import { second } from '@/data/collections'
+import { poems } from '@/data/volume-02'
+import { wordCount } from '@/utils/lanshan'
+import { formatWords } from '@/utils/workStats'
+---
+
+<BookLayout book={second} title="编年目录" directory>
+  <div class="toc-title">
+    <h1>编年目录</h1>
+    <p>全卷 {poems.length} 篇　{formatWords(wordCount(poems))}</p>
+  </div>
+  <YearGroups works={poems} />
+  <nav class="turn">
+    <a href={second.path + '/'} class="back"><Arrow />返回封面</a>
+    <a href={poems[0].href}>开始阅读 <Arrow /></a>
+  </nav>
+</BookLayout>

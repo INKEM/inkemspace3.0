@@ -1,0 +1,108 @@
+<svg
+  class="night moon-window"
+  viewBox="0 0 600 480"
+  fill="none"
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- 窗内的月色，和第一册灯后的圆月同一尺度。 -->
+  <circle cx="306" cy="221" r="180" fill="var(--mist)"></circle>
+  <circle cx="342" cy="157" r="55" fill="var(--ruby)"></circle>
+  <g stroke="var(--paper)" stroke-width="2" stroke-linecap="round">
+    <path d="M280 182h32m8 0h22m11-9h52m-13-10h11m-66 31h56"></path>
+  </g>
+  <g stroke="var(--ink)" stroke-linecap="round" stroke-width="1.8">
+    <path
+      d="M285 245c45-6 63-35 104-34s35 11 63 13M147 210c28-15 61-18 100 2s51 16 67 13"
+      stroke-dasharray="1 6"
+      opacity=".47"></path>
+    <path d="m211 163 10 3 6-9m-23-27 14 4 9-11m17 25 8 2 5-7"></path>
+    <path
+      d="M113 269h372m-293 16h61m41 7h47m-218 12h55m198-25h60m-150 29h33m59-10h36m-198-21h23m34 0h17m-100 17h20"
+    ></path>
+    <path
+      d="M146 278h22m52 20h48m77-11h11m-15 19h22m76-21h21m-278-11h9m122 7h15m-46 20h26m54-28h27"
+      stroke-width="1"></path>
+  </g>
+  <path
+    d="M138 269l56-28 21 4 18-5 32 13 42 16zm216 0 40-12 33-17 20 5 12-4 18 28z"
+    fill="var(--ink)"></path>
+  <path
+    d="M328 269h30m-24 7h16m-24 6h37m-27 7h19m-27 9h11"
+    stroke="var(--ruby)"
+    stroke-width="2.75"
+    stroke-linecap="round"></path>
+  <!-- 斜光穿过两扇窗，在桌面留下窗格。 -->
+  <g fill="var(--light)">
+    <path
+      d="M148 331h108l-73 53H68zm121 0h151l-67 53H195zm-210 60h114l-77 55H-1zm127 0h158l-71 55H109z"
+      transform="translate(38 0) skewX(-4)"></path>
+  </g>
+  <g stroke="var(--ink)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M135 325V69H465V325M43 325H551" stroke-width="3.5"></path>
+    <path d="M147 324V80H453V324M158 325V91H442V325" stroke-width="2"></path>
+    <path d="M264 93v231M156 193h108m150-101v231m1-130h27" stroke-width="5"></path>
+    <path
+      d="M175 93v18h70V93m-87 35h18v47h-18m106-47h-18v47h18M174 194v-18h72v18M158 216h17v86h-17m106-86h-18v86h18M175 323v-21h71v21M282 93v17h23m91-17v17h-18M415 112h26"
+      stroke-width="2.2"></path>
+    <path d="M116 333h70m-114 0h26m114 0h23m165 0h123M82 80h31m383 197h39" stroke-width="1.55"
+    ></path>
+  </g>
+  <g fill="var(--ink)">
+    <path
+      d="M101 150q14 0 14-17 0 17 14 17-14 0-14 17 0-17-14-17m378 64q10 0 10-13 0 13 10 13-10 0-10 13 0-13-10-13M392 46q7 0 7-9 0 9 7 9-7 0-7 9 0-9-7-9"
+    ></path>
+    <circle cx="71" cy="233" r="2.5"></circle><circle cx="518" cy="129" r="2.8"></circle>
+    <circle cx="199" cy="49" r="2.5"></circle>
+    <path d="M117 320h366v6H117zM75 359h70v1H75zm320 32h69v1h-69zm79 0h22v1h-22z"></path>
+  </g>
+  <circle cx="507" cy="181" r="3.1" fill="var(--ruby)"></circle>
+  <g class="teacup">
+    <ellipse cx="365" cy="375" rx="70" ry="4" fill="var(--ink)"></ellipse>
+    <path d="M376 330h14c22 0 19 27-16 26" stroke="var(--ink)" stroke-width="5"></path>
+    <path d="M322 321q1 52 33 52t32-52zM338 368h33v7h-33z" fill="var(--ink)"></path>
+    <ellipse
+      cx="354.5"
+      cy="321"
+      rx="32.5"
+      ry="5"
+      fill="var(--paper)"
+      stroke="var(--ink)"
+      stroke-width="2.5"></ellipse>
+    <ellipse cx="354.5" cy="322" rx="26" ry="2.8" fill="var(--ruby)"></ellipse>
+    <path d="M331 334q1 15 12 23" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round"
+    ></path>
+    <path
+      d="M354 307c36-34-35-49-3-81"
+      stroke="var(--paper)"
+      stroke-width="6"
+      stroke-linecap="round"></path>
+    <path
+      d="M354 307c36-34-35-49-3-81"
+      stroke="var(--ink)"
+      stroke-width="1.7"
+      stroke-linecap="round"></path>
+  </g>
+</svg>
+<style>
+  .moon-window {
+    --mist: #f1ebe0;
+    --light: #efe4d2;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  :global([data-theme='dark']) .moon-window {
+    --mist: #1d1d1d;
+    --light: #2a2525;
+  }
+  :global(.pick) .moon-window {
+    max-width: 225px;
+  }
+  @media (max-width: 690px) {
+    :global(.pick) .moon-window {
+      max-width: 126px;
+      margin-left: auto;
+    }
+  }
+</style>

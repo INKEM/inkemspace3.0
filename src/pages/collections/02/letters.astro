@@ -1,0 +1,15 @@
+---
+import BookLayout from '@/layouts/BookLayout.astro'
+import Turns from '@/components/lanshan/Turns.astro'
+import { Comments } from '@/components/comment'
+import { second } from '@/data/collections'
+---
+
+<BookLayout book={second} title="卷末留言">
+  <section class="letters">
+    <div class="overline">{second.label}　／　卷末</div>
+    <h1>卷末留言</h1>
+    <Comments thread="collection:02" title={second.label + ' · 卷末留言'} />
+  </section>
+  <Turns book={second} slug="letters" />
+</BookLayout>

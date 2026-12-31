@@ -11,9 +11,11 @@ const quote = manuscript(preface[0]).split('\n').slice(-2)
 <BookLayout>
   <section class="jacket">
     <div class="jacket-left">
-      <div class="bookno"><span>文集</span> <i lang="en">Collection</i> <b>01</b></div>
+      <a href="/collections/" class="bookno" aria-label="返回文集"
+        ><span>文集</span> <i lang="en">Collection</i> <b>01</b></a
+      >
       <div class="inscription"><h1>阑珊处</h1><span>一杯为品<span>著</span></span></div>
-      <div class="span-years" aria-label="2017 至 2025 年">2017 <span></span> 2025</div>
+      <div class="span-years" aria-label="2017 至 2023 年">2017 <span></span> 2023</div>
     </div>
     <figure><Lantern /><figcaption>{quote[0]}<br />{quote[1]}</figcaption></figure>
   </section>
